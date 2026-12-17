@@ -245,48 +245,47 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 border-t border-purple-950/10 py-16 sm:py-20 dark:border-white/10"
+      className="scroll-mt-16 px-5 py-14 sm:px-8 lg:px-12"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl">
         <RevealOnScroll>
           <SectionHeading
-            index="06"
+            index="07"
             label="Contact"
             title="Get in Touch"
-            description={`Send a message directly to ${personal.email} or use any contact channel below.`}
+            description={`Messages sent here are delivered directly to ${personal.email}.`}
           />
         </RevealOnScroll>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Direct Channels */}
           <div className="lg:col-span-5">
-            <div className="surface-card overflow-hidden rounded-2xl border border-purple-950/10 dark:border-white/10">
-              <div className="border-b border-purple-950/8 px-6 py-4 dark:border-white/8">
-                <h3 className="text-sm font-semibold text-[#120d21] dark:text-white">
-                  Direct Contact
-                </h3>
+            <div className="tech-panel overflow-hidden rounded-xl border border-slate-900/10 dark:border-white/[0.08]">
+              <div className="border-b border-slate-900/8 bg-[#f6f8fa] px-5 py-3 font-mono text-[11px] text-[#57606a] dark:border-white/[0.08] dark:bg-[#151b24]/60 dark:text-[#8b949e]">
+                direct_channels
               </div>
 
-              <div className="divide-y divide-purple-950/8 dark:divide-white/8">
+              <div className="divide-y divide-slate-900/8 dark:divide-white/[0.06]">
                 {contactItems.map((item) => {
                   const Icon = item.icon;
                   const isCopied = copiedKey === item.key;
                   return (
-                    <div key={item.key} className="px-6 py-4">
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#5a5270] dark:text-[#a89ec0]">
-                        <Icon className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
+                    <div key={item.key} className="px-5 py-3.5">
+                      <div className="flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-[#57606a] uppercase dark:text-[#8b949e]">
+                        <Icon className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                         <span>{item.label}</span>
                       </div>
                       <div className="mt-1.5 flex items-center justify-between gap-2">
                         <a
                           href={item.href}
-                          className="link-slide truncate font-mono text-xs font-medium text-[#120d21] hover:text-purple-600 dark:text-white dark:hover:text-purple-400"
+                          className="link-slide truncate font-mono text-xs font-medium text-[#0d1117] hover:text-emerald-700 dark:text-[#f0f6fc] dark:hover:text-emerald-400"
                         >
                           {item.value}
                         </a>
                         <button
                           type="button"
                           onClick={() => handleCopy(item.key, item.value)}
-                          className="btn-nudge inline-flex shrink-0 items-center gap-1 rounded-md border border-purple-950/12 bg-[#f7f5fc] px-2.5 py-1 text-[11px] font-medium text-[#5a5270] hover:border-purple-500 hover:text-purple-600 dark:border-white/12 dark:bg-[#0e091b] dark:text-[#a89ec0] dark:hover:border-purple-400 dark:hover:text-purple-300"
+                          className="btn-nudge inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-900/10 bg-[#f6f8fa] px-2 py-1 font-mono text-[10px] text-[#57606a] hover:border-emerald-500 hover:text-emerald-700 dark:border-white/10 dark:bg-[#090b0f] dark:text-[#8b949e] dark:hover:border-emerald-400 dark:hover:text-emerald-400"
                         >
                           {isCopied ? (
                             <>
@@ -305,8 +304,8 @@ export function ContactSection() {
                   );
                 })}
 
-                <div className="flex items-center gap-2 px-6 py-4 text-xs text-[#5a5270] dark:text-[#a89ec0]">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-purple-600 dark:text-purple-400" />
+                <div className="flex items-center gap-2 px-5 py-3.5 font-mono text-xs text-[#57606a] dark:text-[#8b949e]">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   <span>
                     {personal.shortLocation} ({personal.timezoneLabel})
                   </span>
@@ -314,7 +313,7 @@ export function ContactSection() {
               </div>
 
               {socialLinks.length > 0 && (
-                <div className="flex flex-wrap gap-2 border-t border-purple-950/8 px-6 py-4 dark:border-white/8">
+                <div className="flex flex-wrap gap-2 border-t border-slate-900/8 px-5 py-3.5 dark:border-white/[0.06]">
                   {socialLinks.map((social) => {
                     const Icon = social.icon;
                     return (
@@ -323,7 +322,7 @@ export function ContactSection() {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-nudge inline-flex items-center gap-1.5 rounded-lg border border-purple-950/12 bg-[#f7f5fc] px-3 py-1.5 text-xs font-medium text-[#120d21] hover:border-purple-500 dark:border-white/12 dark:bg-[#0e091b] dark:text-white dark:hover:border-purple-400"
+                        className="btn-nudge inline-flex items-center gap-1.5 rounded-md border border-slate-900/10 bg-[#f6f8fa] px-3 py-1.5 text-xs font-medium text-[#0d1117] hover:border-emerald-500 dark:border-white/10 dark:bg-[#090b0f] dark:text-[#f0f6fc] dark:hover:border-emerald-400"
                       >
                         <Icon className="h-3.5 w-3.5" />
                         <span>{social.label}</span>
@@ -336,9 +335,10 @@ export function ContactSection() {
             </div>
           </div>
 
+          {/* Message Form */}
           <div className="lg:col-span-7">
-            <div className="surface-card rounded-2xl border border-purple-950/10 p-6 sm:p-8 dark:border-white/10">
-              <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="tech-panel rounded-xl border border-slate-900/10 p-5 sm:p-6 dark:border-white/[0.08]">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <input
                   type="text"
                   name="website"
@@ -354,7 +354,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="mb-1.5 block text-xs font-medium text-[#5a5270] dark:text-[#a89ec0]"
+                      className="mb-1.5 block font-mono text-[10px] tracking-wider text-[#57606a] uppercase dark:text-[#8b949e]"
                     >
                       Name *
                     </label>
@@ -368,13 +368,13 @@ export function ContactSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full rounded-lg border border-purple-950/12 bg-[#f7f5fc] px-3.5 py-2.5 text-sm text-[#120d21] transition-colors placeholder:text-[#5a5270]/55 focus:border-purple-600 focus:bg-white focus:outline-none dark:border-white/12 dark:bg-[#0e091b] dark:text-white dark:placeholder:text-[#a89ec0]/45 dark:focus:border-purple-400 dark:focus:bg-[#171128]"
+                      className="w-full rounded-lg border border-slate-900/12 bg-[#f6f8fa] px-3.5 py-2.5 text-sm text-[#0d1117] transition-colors placeholder:text-[#57606a]/55 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#090b0f] dark:text-[#f0f6fc] dark:placeholder:text-[#8b949e]/45 dark:focus:border-emerald-400 dark:focus:bg-[#151b24]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="mb-1.5 block text-xs font-medium text-[#5a5270] dark:text-[#a89ec0]"
+                      className="mb-1.5 block font-mono text-[10px] tracking-wider text-[#57606a] uppercase dark:text-[#8b949e]"
                     >
                       Email *
                     </label>
@@ -387,7 +387,7 @@ export function ContactSection() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-lg border border-purple-950/12 bg-[#f7f5fc] px-3.5 py-2.5 text-sm text-[#120d21] transition-colors placeholder:text-[#5a5270]/55 focus:border-purple-600 focus:bg-white focus:outline-none dark:border-white/12 dark:bg-[#0e091b] dark:text-white dark:placeholder:text-[#a89ec0]/45 dark:focus:border-purple-400 dark:focus:bg-[#171128]"
+                      className="w-full rounded-lg border border-slate-900/12 bg-[#f6f8fa] px-3.5 py-2.5 text-sm text-[#0d1117] transition-colors placeholder:text-[#57606a]/55 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#090b0f] dark:text-[#f0f6fc] dark:placeholder:text-[#8b949e]/45 dark:focus:border-emerald-400 dark:focus:bg-[#151b24]"
                     />
                   </div>
                 </div>
@@ -395,7 +395,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="mb-1.5 block text-xs font-medium text-[#5a5270] dark:text-[#a89ec0]"
+                    className="mb-1.5 block font-mono text-[10px] tracking-wider text-[#57606a] uppercase dark:text-[#8b949e]"
                   >
                     Subject
                   </label>
@@ -406,15 +406,15 @@ export function ContactSection() {
                     maxLength={150}
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    placeholder="What is this regarding?"
-                    className="w-full rounded-lg border border-purple-950/12 bg-[#f7f5fc] px-3.5 py-2.5 text-sm text-[#120d21] transition-colors placeholder:text-[#5a5270]/55 focus:border-purple-600 focus:bg-white focus:outline-none dark:border-white/12 dark:bg-[#0e091b] dark:text-white dark:placeholder:text-[#a89ec0]/45 dark:focus:border-purple-400 dark:focus:bg-[#171128]"
+                    placeholder="Subject"
+                    className="w-full rounded-lg border border-slate-900/12 bg-[#f6f8fa] px-3.5 py-2.5 text-sm text-[#0d1117] transition-colors placeholder:text-[#57606a]/55 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#090b0f] dark:text-[#f0f6fc] dark:placeholder:text-[#8b949e]/45 dark:focus:border-emerald-400 dark:focus:bg-[#151b24]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="mb-1.5 block text-xs font-medium text-[#5a5270] dark:text-[#a89ec0]"
+                    className="mb-1.5 block font-mono text-[10px] tracking-wider text-[#57606a] uppercase dark:text-[#8b949e]"
                   >
                     Message *
                   </label>
@@ -428,7 +428,7 @@ export function ContactSection() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Write your message..."
-                    className="w-full resize-none rounded-lg border border-purple-950/12 bg-[#f7f5fc] px-3.5 py-3 text-sm text-[#120d21] transition-colors placeholder:text-[#5a5270]/55 focus:border-purple-600 focus:bg-white focus:outline-none dark:border-white/12 dark:bg-[#0e091b] dark:text-white dark:placeholder:text-[#a89ec0]/45 dark:focus:border-purple-400 dark:focus:bg-[#171128]"
+                    className="w-full resize-none rounded-lg border border-slate-900/12 bg-[#f6f8fa] px-3.5 py-2.5 text-sm text-[#0d1117] transition-colors placeholder:text-[#57606a]/55 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#090b0f] dark:text-[#f0f6fc] dark:placeholder:text-[#8b949e]/45 dark:focus:border-emerald-400 dark:focus:bg-[#151b24]"
                   />
                 </div>
 
@@ -444,7 +444,7 @@ export function ContactSection() {
                     {lastMailtoHref && (
                       <a
                         href={lastMailtoHref}
-                        className="link-slide inline-flex items-center gap-1 font-medium"
+                        className="link-slide inline-flex items-center gap-1 font-mono text-[11px] font-semibold"
                       >
                         <span>Open in Email App</span>
                         <ArrowUpRight className="h-3 w-3" />
@@ -465,7 +465,7 @@ export function ContactSection() {
                     {lastMailtoHref && (
                       <a
                         href={lastMailtoHref}
-                        className="link-slide inline-flex items-center gap-1 font-medium"
+                        className="link-slide inline-flex items-center gap-1 font-mono text-[11px] font-semibold"
                       >
                         <span>Open in Email App</span>
                         <ArrowUpRight className="h-3 w-3" />
@@ -478,7 +478,7 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="btn-tactile group inline-flex items-center gap-2 rounded-lg bg-purple-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-purple-500 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="btn-tactile group inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-emerald-500 dark:text-[#090b0f] dark:hover:bg-emerald-400"
                   >
                     <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     <span>

@@ -56,8 +56,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f5fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0714" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f8fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#090b0f" },
   ],
 };
 
@@ -90,7 +90,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-[#f7f5fc] text-[#120d21] antialiased dark:bg-[#0b0714] dark:text-[#f8f6ff]">
+      <body className="min-h-screen bg-[#f6f8fa] text-[#0d1117] antialiased dark:bg-[#090b0f] dark:text-[#f0f6fc]">
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

@@ -3,31 +3,27 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-page: #f7f5fc;
-  --bg-card: #ffffff;
-  --bg-subtle: #efebf9;
-  --text-main: #120d21;
-  --text-muted: #5a5270;
-  --border-subtle: rgba(18, 13, 33, 0.1);
-  --accent: #7c3aed;
-  --accent-bright: #9333ea;
-  --accent-soft: rgba(124, 58, 237, 0.1);
-  --grid-line: rgba(124, 58, 237, 0.05);
-  --watermark-stroke: rgba(124, 58, 237, 0.13);
+  --bg-page: #f6f8fa;
+  --bg-panel: #ffffff;
+  --bg-subtle: #eef2f6;
+  --text-main: #0d1117;
+  --text-muted: #57606a;
+  --border-subtle: rgba(13, 17, 23, 0.1);
+  --accent: #059669;
+  --accent-bright: #10b981;
+  --grid-line: rgba(13, 17, 23, 0.045);
 }
 
 .dark {
-  --bg-page: #0b0714;
-  --bg-card: #140e24;
-  --bg-subtle: #1b1330;
-  --text-main: #f8f6ff;
-  --text-muted: #a89ec0;
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --accent: #9333ea;
-  --accent-bright: #a855f7;
-  --accent-soft: rgba(147, 51, 234, 0.16);
-  --grid-line: rgba(168, 85, 247, 0.06);
-  --watermark-stroke: rgba(255, 255, 255, 0.12);
+  --bg-page: #090b0f;
+  --bg-panel: #0f131a;
+  --bg-subtle: #151b24;
+  --text-main: #f0f6fc;
+  --text-muted: #8b949e;
+  --border-subtle: rgba(240, 246, 252, 0.09);
+  --accent: #10b981;
+  --accent-bright: #34d399;
+  --grid-line: rgba(240, 246, 252, 0.035);
 }
 
 html {
@@ -45,33 +41,26 @@ body {
 }
 
 ::selection {
-  background-color: rgba(147, 51, 234, 0.28);
+  background-color: rgba(16, 185, 129, 0.25);
   color: inherit;
 }
 
-/* Subtle dot & grid textures */
-.bg-swiss-grid {
+/* Technical Blueprint Grid */
+.bg-tech-grid {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: 48px 48px;
 }
 
-.bg-gallery-dots {
+.bg-tech-dots {
   background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-size: 18px 18px;
 }
 
-/* Clean Obsidian Card Surface */
-.surface-card {
-  background-color: var(--bg-card);
-}
-
-/* Reference Hollow Outlined Watermark Display Text ("HELLO") */
-.text-outline-watermark {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--watermark-stroke);
-  user-select: none;
+/* Engineering Surface Panel */
+.tech-panel {
+  background-color: var(--bg-panel);
 }
 
 /* ============================================================================
@@ -118,12 +107,12 @@ body {
 
 .btn-tactile:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -10px rgba(147, 51, 234, 0.52);
+  box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.48);
 }
 
 .btn-tactile:active:not(:disabled) {
   transform: translateY(0);
-  box-shadow: 0 4px 12px -6px rgba(147, 51, 234, 0.35);
+  box-shadow: 0 4px 10px -6px rgba(16, 185, 129, 0.3);
 }
 
 .btn-nudge {
@@ -131,8 +120,7 @@ body {
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 200ms ease,
     border-color 200ms ease,
-    color 200ms ease,
-    box-shadow 200ms ease;
+    color 200ms ease;
 }
 
 .btn-nudge:hover:not(:disabled) {
@@ -146,29 +134,29 @@ body {
 /* 3. Card Lift */
 .card-lift {
   transition:
-    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 240ms ease;
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
   will-change: transform;
 }
 
 .card-lift:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 34px -18px rgba(124, 58, 237, 0.24);
+  box-shadow: 0 16px 32px -18px rgba(13, 17, 23, 0.16);
 }
 
 .dark .card-lift:hover {
-  box-shadow: 0 20px 38px -18px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(168, 85, 247, 0.22);
+  box-shadow: 0 20px 36px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(52, 211, 153, 0.22);
 }
 
 /* 4. 3D Scroll Reveal */
 .reveal-base {
   opacity: 0;
-  transform: perspective(1000px) translate3d(0, 18px, -16px) rotateX(4deg);
+  transform: perspective(1000px) translate3d(0, 16px, -14px) rotateX(3.5deg);
   transform-origin: center top;
   transition:
-    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -189,7 +177,7 @@ body {
 }
 
 .animate-modal-3d {
-  animation: modal3dIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modal3dIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes float3d {
@@ -209,7 +197,7 @@ body {
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -218,7 +206,7 @@ body {
 }
 
 .animate-fade-up {
-  animation: fadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes pulseSoft {
@@ -227,7 +215,7 @@ body {
     opacity: 1;
   }
   50% {
-    opacity: 0.4;
+    opacity: 0.38;
   }
 }
 
@@ -280,12 +268,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(147, 51, 234, 0.28);
+  background: rgba(16, 185, 129, 0.26);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(168, 85, 247, 0.55);
+  background: rgba(52, 211, 153, 0.5);
 }
 
 /* Print Stylesheet for Printable CV Export */
@@ -297,7 +285,7 @@ body {
 
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #0d1117 !important;
   }
 
   .no-print {
@@ -308,7 +296,7 @@ body {
     display: block !important;
     position: static !important;
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #0d1117 !important;
     box-shadow: none !important;
     border: none !important;
     padding: 0 !important;

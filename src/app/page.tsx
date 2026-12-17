@@ -1,19 +1,20 @@
 import { AboutSection } from "@/components/AboutSection";
-import { CompanyVisitView } from "@/components/CompanyVisitView";
+import { BackgroundSection } from "@/components/BackgroundSection";
 import { ContactSection } from "@/components/ContactSection";
-import { HomeView } from "@/components/HomeView";
+import { HeroBanner } from "@/components/HeroBanner";
+import { SkillsSection } from "@/components/SkillsSection";
 import { TourCertificatesSection } from "@/components/TourCertificatesSection";
 import { TourDocumentsSection } from "@/components/TourDocumentsSection";
-import { portfolioData } from "@/data/portfolio";
+import { TourVisitsSection } from "@/components/TourVisitsSection";
 
 export default function HomePage() {
   return (
     <>
-      <HomeView />
+      <HeroBanner />
       <AboutSection />
-      {portfolioData.tourJournals.map((entry) => (
-        <CompanyVisitView key={entry.id} entry={entry} />
-      ))}
+      <SkillsSection />
+      <BackgroundSection />
+      <TourVisitsSection />
       <TourCertificatesSection />
       <TourDocumentsSection />
       <ContactSection />

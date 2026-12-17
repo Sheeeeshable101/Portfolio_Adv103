@@ -18,10 +18,10 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          backgroundColor: "#0b0714",
-          color: "#f8f6ff",
-          fontFamily: "sans-serif",
-          border: "12px solid #9333ea",
+          backgroundColor: "#090b0f",
+          color: "#f0f6fc",
+          fontFamily: "monospace",
+          border: "10px solid #10b981",
         }}
       >
         <div
@@ -30,12 +30,12 @@ export default function OpenGraphImage() {
             alignItems: "center",
             justifyContent: "space-between",
             fontSize: "20px",
-            letterSpacing: "0.14em",
-            color: "#a89ec0",
+            letterSpacing: "0.1em",
+            color: "#8b949e",
           }}
         >
-          <span style={{ fontWeight: 700, color: "#ffffff" }}>
-            {personal.brandMark} {"//"} {personal.edition}
+          <span style={{ fontWeight: 700, color: "#34d399" }}>
+            ~/portfolio/{personal.brandMark.toLowerCase()}
           </span>
           <span>{personal.shortLocation}</span>
         </div>
@@ -52,29 +52,31 @@ export default function OpenGraphImage() {
               fontSize: "22px",
               fontWeight: 600,
               letterSpacing: "0.12em",
-              color: "#a855f7",
+              color: "#10b981",
             }}
           >
             BSIT STUDENT · ASPIRING DEVELOPER
           </div>
           <div
             style={{
-              fontSize: "74px",
+              fontSize: "72px",
               fontWeight: 800,
-              lineHeight: 1.02,
-              letterSpacing: "-0.04em",
-              color: "#ffffff",
+              lineHeight: 1.04,
+              letterSpacing: "-0.03em",
+              color: "#f0f6fc",
+              fontFamily: "sans-serif",
             }}
           >
             {personal.fullName}
           </div>
           <div
             style={{
-              fontSize: "26px",
-              color: "#c4b8df",
+              fontSize: "24px",
+              color: "#8b949e",
+              fontFamily: "sans-serif",
             }}
           >
-            Jairosoft Inc. · PLDT VITRO Inc. · Educational Tour Portfolio
+            Jairosoft Inc. · PLDT VITRO Inc. · Davao Educational Tour Archive
           </div>
         </div>
 
@@ -84,9 +86,9 @@ export default function OpenGraphImage() {
             alignItems: "center",
             justifyContent: "space-between",
             paddingTop: "24px",
-            borderTop: "2px solid rgba(255,255,255,0.12)",
-            fontSize: "20px",
-            color: "#a89ec0",
+            borderTop: "2px solid rgba(240,246,252,0.12)",
+            fontSize: "18px",
+            color: "#8b949e",
           }}
         >
           <span>Holy Cross of Davao College</span>

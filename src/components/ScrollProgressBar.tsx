@@ -32,7 +32,7 @@ export function ScrollProgressBar() {
       className="no-print pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent"
     >
       <div
-        className="h-full bg-purple-600 transition-[width] duration-75 ease-out dark:bg-purple-500"
+        className="h-full bg-emerald-600 transition-[width] duration-75 ease-out dark:bg-emerald-400"
         style={{ width: `${progress}%` }}
       />
     </div>

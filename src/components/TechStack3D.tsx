@@ -172,7 +172,7 @@ function TechStack3DCard({ item, index }: { item: TechStackItem; index: number }
             ? "transform 90ms ease-out, box-shadow 220ms ease, border-color 220ms ease"
             : "transform 440ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms ease, border-color 260ms ease",
         }}
-        className="surface-card group relative flex flex-col items-center rounded-2xl border border-purple-950/10 px-4 pt-6 pb-5 text-center select-none dark:border-white/10"
+        className="tech-panel group relative flex flex-col items-center rounded-xl border border-slate-900/10 px-4 pt-6 pb-5 text-center select-none dark:border-white/[0.08]"
       >
         {/* Sculpted 3D Keycap Pedestal */}
         <div
@@ -196,10 +196,10 @@ function TechStack3DCard({ item, index }: { item: TechStackItem; index: number }
 
         {/* Typography */}
         <div style={{ transform: "translateZ(14px)" }} className="relative z-10">
-          <div className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-[#120d21] dark:text-white">
+          <div className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-[#0d1117] dark:text-[#f0f6fc]">
             {item.name}
           </div>
-          <div className="mt-0.5 font-mono text-[10px] text-[#5a5270] dark:text-[#a89ec0]">
+          <div className="mt-0.5 font-mono text-[10px] text-[#57606a] dark:text-[#8b949e]">
             {item.category}
           </div>
         </div>
@@ -214,7 +214,7 @@ interface TechStack3DProps {
 
 export function TechStack3D({ items }: TechStack3DProps) {
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
       {items.map((item, index) => (
         <TechStack3DCard key={item.name} item={item} index={index} />
       ))}

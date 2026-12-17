@@ -5,10 +5,10 @@ import { CheckCircle2 } from "lucide-react";
 import { CommandPalette } from "./CommandPalette";
 import { Footer } from "./Footer";
 import { LoadingScreen } from "./LoadingScreen";
-import { Navbar } from "./Navbar";
 import { PortfolioContext } from "./PortfolioContext";
 import { PrintCvModal } from "./PrintCvModal";
 import { ScrollProgressBar } from "./ScrollProgressBar";
+import { SidebarNav } from "./SidebarNav";
 
 interface SiteShellProps {
   children: React.ReactNode;
@@ -81,20 +81,26 @@ export function SiteShell({ children }: SiteShellProps) {
     <PortfolioContext.Provider value={contextValue}>
       <div
         id="top"
-        className="relative flex min-h-screen flex-col overflow-x-clip bg-[#f7f5fc] text-[#120d21] transition-colors duration-300 dark:bg-[#0b0714] dark:text-[#f8f6ff]"
+        className="relative min-h-screen bg-[#f6f8fa] text-[#0d1117] transition-colors duration-300 dark:bg-[#090b0f] dark:text-[#f0f6fc]"
       >
         <LoadingScreen />
         <ScrollProgressBar />
 
-        <Navbar
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onOpenCommandPalette={() => setPaletteOpen(true)}
-        />
+        {/* Scalable Split-Pane Engineering Workspace */}
+        <div className="mx-auto flex min-h-screen max-w-[1400px] flex-col lg:flex-row">
+          <SidebarNav
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onOpenCommandPalette={() => setPaletteOpen(true)}
+            onOpenPrintCv={() => setPrintCvOpen(true)}
+            onNotify={notify}
+          />
 
-        <main className="no-print relative z-10 flex-1 pt-16">{children}</main>
-
-        <Footer />
+          <div className="no-print flex min-w-0 flex-1 flex-col">
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </div>
 
         <PrintCvModal
           isOpen={printCvOpen}
@@ -116,8 +122,8 @@ export function SiteShell({ children }: SiteShellProps) {
             aria-live="polite"
             className="no-print animate-fade-up fixed bottom-6 left-1/2 z-[80] -translate-x-1/2"
           >
-            <div className="inline-flex items-center gap-2 rounded-lg border border-purple-500/30 bg-[#140e24] px-4 py-2 font-mono text-xs text-white shadow-xl dark:border-purple-400/30 dark:bg-white dark:text-[#120d21]">
-              <CheckCircle2 className="h-3.5 w-3.5 text-purple-400 dark:text-purple-600" />
+            <div className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/35 bg-[#0f131a] px-4 py-2 font-mono text-xs text-white shadow-xl dark:bg-[#f0f6fc] dark:text-[#090b0f]">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
               <span>{toast}</span>
             </div>
           </div>

@@ -83,15 +83,15 @@ export function LightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label={activeItem.title || activeItem.alt}
-      className="no-print fixed inset-0 z-[70] flex items-center justify-center bg-[#0b0714]/92 p-3 backdrop-blur-lg sm:p-5"
+      className="no-print fixed inset-0 z-[70] flex items-center justify-center bg-[#090b0f]/92 p-3 backdrop-blur-lg sm:p-5"
       onClick={handleClose}
     >
       <div
-        className="animate-modal-3d relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#140e24] text-white shadow-2xl shadow-black/80"
+        className="animate-modal-3d relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0f131a] text-[#f0f6fc] shadow-2xl shadow-black/80"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0e091b] px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#090b0f] px-4 py-3 sm:px-5">
           <div className="min-w-0">
             <div className="truncate font-[family-name:var(--font-space-grotesk)] text-sm font-semibold text-white sm:text-base">
               {activeItem.title || activeItem.alt}
@@ -108,7 +108,7 @@ export function LightboxModal({
               type="button"
               onClick={() => setZoomed((z) => !z)}
               aria-label={zoomed ? "Zoom out" : "Zoom in"}
-              className="btn-nudge inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-[11px] text-white hover:border-purple-400 hover:bg-purple-600/30"
+              className="btn-nudge inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-[11px] text-white hover:border-emerald-400 hover:bg-emerald-500/20"
             >
               {zoomed ? (
                 <>
@@ -146,7 +146,7 @@ export function LightboxModal({
 
         {/* Viewport Canvas */}
         <div
-          className={`relative flex flex-1 items-center justify-center bg-[#0b0714] p-3 ${
+          className={`relative flex flex-1 items-center justify-center bg-[#090b0f] p-3 ${
             zoomed ? "overflow-auto" : "overflow-hidden"
           }`}
           style={{ minHeight: "340px", maxHeight: "66vh" }}
@@ -171,7 +171,7 @@ export function LightboxModal({
                 type="button"
                 onClick={showPrev}
                 aria-label="Previous item"
-                className="btn-nudge absolute left-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#140e24]/85 text-white backdrop-blur-md hover:border-purple-400 hover:bg-purple-600"
+                className="btn-nudge absolute left-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#0f131a]/85 text-white backdrop-blur-md hover:border-emerald-400 hover:bg-emerald-500 hover:text-[#090b0f]"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -179,7 +179,7 @@ export function LightboxModal({
                 type="button"
                 onClick={showNext}
                 aria-label="Next item"
-                className="btn-nudge absolute right-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#140e24]/85 text-white backdrop-blur-md hover:border-purple-400 hover:bg-purple-600"
+                className="btn-nudge absolute right-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#0f131a]/85 text-white backdrop-blur-md hover:border-emerald-400 hover:bg-emerald-500 hover:text-[#090b0f]"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -188,7 +188,7 @@ export function LightboxModal({
         </div>
 
         {/* Caption & Thumbnail Filmstrip */}
-        <div className="border-t border-white/10 bg-[#0e091b] px-4 py-3 sm:px-5">
+        <div className="border-t border-white/10 bg-[#090b0f] px-4 py-3 sm:px-5">
           {activeItem.caption ? (
             <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
               {activeItem.caption}
@@ -210,7 +210,7 @@ export function LightboxModal({
                     aria-label={`View ${thumb.title || `item ${idx + 1}`}`}
                     className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
                       isActive
-                        ? "border-purple-400 ring-2 ring-purple-500/40"
+                        ? "border-emerald-400 ring-2 ring-emerald-500/40"
                         : "border-white/10 opacity-55 hover:opacity-100"
                     }`}
                   >

@@ -42,20 +42,20 @@ export function TourDocumentsSection() {
   return (
     <section
       id="documents"
-      className="scroll-mt-20 border-t border-purple-950/10 py-16 sm:py-20 dark:border-white/10"
+      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-14 sm:px-8 lg:px-12 dark:border-white/[0.08]"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl">
         <RevealOnScroll>
           <SectionHeading
-            index="05"
-            label="ADV103 Requirements"
+            index="06"
+            label="ADV103 Documents"
             title="Journal, Evaluation & Permit"
-            description="HCDC Learning Journal scans, tour evaluation confirmation, and validated final exam permit."
+            description="HCDC Learning Journal scans, evaluation survey confirmation, and validated final exam permit."
             aside={
               <div
                 role="tablist"
                 aria-label="Filter tour documents"
-                className="inline-flex flex-wrap rounded-xl border border-purple-950/10 bg-white p-1 dark:border-white/10 dark:bg-[#140e24]"
+                className="inline-flex flex-wrap rounded-lg border border-slate-900/10 bg-white p-1 dark:border-white/10 dark:bg-[#0f131a]"
               >
                 {FILTER_TABS.map((tab) => {
                   const selected = activeTab === tab;
@@ -69,14 +69,13 @@ export function TourDocumentsSection() {
                         setActiveTab(tab);
                         setLightboxIndex(null);
                       }}
-                      className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`rounded-md px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
                         selected
-                          ? "bg-purple-600 text-white"
-                          : "text-[#5a5270] hover:text-[#120d21] dark:text-[#a89ec0] dark:hover:text-white"
+                          ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-[#090b0f]"
+                          : "text-[#57606a] hover:text-[#0d1117] dark:text-[#8b949e] dark:hover:text-[#f0f6fc]"
                       }`}
                     >
-                      {tab}{" "}
-                      <span className="opacity-70">({getCount(tab)})</span>
+                      {tab} <span className="opacity-70">({getCount(tab)})</span>
                     </button>
                   );
                 })}
@@ -85,58 +84,58 @@ export function TourDocumentsSection() {
           />
         </RevealOnScroll>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredDocs.map((doc, idx) => (
             <article
               key={doc.id}
-              className="card-lift surface-card group flex flex-col overflow-hidden rounded-2xl border border-purple-950/10 hover:border-purple-500/50 dark:border-white/10 dark:hover:border-purple-400/50"
+              className="card-lift tech-panel group flex flex-col overflow-hidden rounded-xl border border-slate-900/10 hover:border-emerald-500/50 dark:border-white/[0.08] dark:hover:border-emerald-400/50"
             >
               <button
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
-                className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-purple-950/10 bg-[#efebf9] p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 dark:border-white/10 dark:bg-[#171128]"
+                className="bg-tech-dots relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-slate-900/10 bg-[#eef2f6] p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-white/[0.08] dark:bg-[#151b24]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={doc.image}
                   alt={doc.title}
-                  className="h-full w-full rounded-md border border-purple-950/10 bg-white object-contain shadow-sm transition-transform duration-500 ease-out group-hover:scale-[1.025] dark:border-white/15"
+                  className="h-full w-full rounded border border-slate-900/10 bg-white object-contain shadow-sm transition-transform duration-500 ease-out group-hover:scale-[1.025] dark:border-white/15"
                 />
 
-                <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-lg bg-[#0b0714]/85 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-[#090b0f]/85 px-2 py-1 font-mono text-[10px] font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                   <Expand className="h-3 w-3" />
                   Zoom
                 </span>
               </button>
 
-              <div className="flex flex-1 flex-col justify-between p-5">
+              <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
-                  <div className="text-[11px] font-medium text-purple-600 dark:text-purple-400">
+                  <div className="font-mono text-[10px] font-medium text-emerald-700 uppercase dark:text-emerald-400">
                     {doc.subtitle}
                   </div>
-                  <h3 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-base font-semibold tracking-tight text-[#120d21] dark:text-white">
+                  <h3 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-sm font-semibold tracking-tight text-[#0d1117] sm:text-base dark:text-[#f0f6fc]">
                     {doc.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#5a5270] dark:text-[#a89ec0]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#57606a] dark:text-[#8b949e]">
                     {doc.description}
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-purple-950/8 pt-3.5 dark:border-white/8">
+                <div className="mt-4 flex items-center justify-between border-t border-slate-900/8 pt-3 dark:border-white/[0.06]">
                   <button
                     type="button"
                     onClick={() => setLightboxIndex(idx)}
-                    className="link-slide text-xs font-medium text-[#120d21] hover:text-purple-600 dark:text-white dark:hover:text-purple-400"
+                    className="link-slide font-mono text-[11px] font-medium text-[#0d1117] hover:text-emerald-700 dark:text-[#f0f6fc] dark:hover:text-emerald-400"
                   >
                     View Full
                   </button>
                   <a
                     href={doc.image}
                     download
-                    className="inline-flex items-center gap-1 text-xs text-[#5a5270] transition-colors hover:text-purple-600 dark:text-[#a89ec0] dark:hover:text-purple-400"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] text-[#57606a] transition-colors hover:text-emerald-700 dark:text-[#8b949e] dark:hover:text-emerald-400"
                   >
-                    <Download className="h-3.5 w-3.5" />
-                    Download
+                    <Download className="h-3 w-3" />
+                    Save
                   </a>
                 </div>
               </div>

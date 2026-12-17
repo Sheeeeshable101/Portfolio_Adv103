@@ -2,9 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowUpRight,
   Award,
+  Briefcase,
   Building2,
+  Code2,
   Copy,
   FileText,
   Home,
@@ -49,7 +50,7 @@ export function CommandPalette({
   const inputRef = useRef<HTMLInputElement>(null);
 
   const actions = useMemo<CommandAction[]>(() => {
-    const { personal } = portfolioData;
+    const { personal, tourJournals } = portfolioData;
 
     const jumpTo = (id: string) => {
       onClose();
@@ -64,35 +65,43 @@ export function CommandPalette({
       {
         id: "sec-top",
         group: "Sections",
-        label: "Back to Top",
+        label: "Overview (Top)",
         hint: "#top",
-        keywords: "home top start overview",
+        keywords: "home top overview start",
         perform: () => jumpTo("top"),
       },
       {
         id: "sec-about",
         group: "Sections",
-        label: "About, Tech Stack, Experience & CV",
+        label: "Profile & Curriculum Vitae",
         hint: "#about",
-        keywords: "about bio cv tech stack html css javascript c++ github librarian clerk education",
+        keywords: "about bio profile cv personal data",
         perform: () => jumpTo("about"),
       },
       {
-        id: "sec-jairosoft",
+        id: "sec-skills",
         group: "Sections",
-        label: "Jairosoft Inc. — Visit, Photos & Reflection",
-        hint: "#jairosoft",
-        keywords: "jairosoft bubble claude ai r&d photos reflection visit",
-        perform: () => jumpTo("jairosoft"),
+        label: "Tech Stack (3D)",
+        hint: "#skills",
+        keywords: "tech stack skills html css javascript c++ github",
+        perform: () => jumpTo("skills"),
       },
       {
-        id: "sec-pldt",
+        id: "sec-background",
         group: "Sections",
-        label: "PLDT VITRO Inc. — Visit, Photos & Reflection",
-        hint: "#pldt",
-        keywords: "pldt vitro data center ups cooling fire security photos reflection visit",
-        perform: () => jumpTo("pldt"),
+        label: "Experience & Education",
+        hint: "#background",
+        keywords: "experience school librarian clerk education holy cross bsit",
+        perform: () => jumpTo("background"),
       },
+      ...tourJournals.map((visit) => ({
+        id: `visit-${visit.id}`,
+        group: "Sections" as const,
+        label: `${visit.title} — Visit, Photos & Reflection`,
+        hint: `#${visit.id}`,
+        keywords: `${visit.title} ${visit.subtitle} ${visit.location} photos reflection`,
+        perform: () => jumpTo(visit.id),
+      })),
       {
         id: "sec-certificate",
         group: "Sections",
@@ -104,9 +113,9 @@ export function CommandPalette({
       {
         id: "sec-documents",
         group: "Sections",
-        label: "Journal, Evaluation & Exam Permit",
+        label: "Journal, Evaluation & Permit",
         hint: "#documents",
-        keywords: "documents learning journal handwritten notes evaluation survey permit hcdc",
+        keywords: "documents learning journal handwritten notes evaluation survey permit",
         perform: () => jumpTo("documents"),
       },
       {
@@ -221,52 +230,41 @@ export function CommandPalette({
 
   const renderIcon = (action: CommandAction, selected: boolean) => {
     const cls = selected
-      ? "h-4 w-4 text-white"
-      : "h-4 w-4 text-purple-600 dark:text-purple-400";
-    switch (action.id) {
-      case "sec-top":
-        return <Home className={cls} />;
-      case "sec-about":
-        return <User className={cls} />;
-      case "sec-jairosoft":
-      case "sec-pldt":
-        return <Building2 className={cls} />;
-      case "sec-certificate":
-        return <Award className={cls} />;
-      case "sec-documents":
-        return <FileText className={cls} />;
-      case "sec-contact":
-        return <Mail className={cls} />;
-      case "act-print-cv":
-        return <Printer className={cls} />;
-      case "pref-theme":
-        return theme === "dark" ? (
-          <Sun className={selected ? "h-4 w-4 text-white" : "h-4 w-4 text-amber-300"} />
-        ) : (
-          <Moon className={cls} />
-        );
-      case "act-email":
-      case "act-phone":
-        return <Copy className={cls} />;
-      default:
-        return <ArrowUpRight className={cls} />;
+      ? "h-4 w-4 text-[#090b0f]"
+      : "h-4 w-4 text-emerald-600 dark:text-emerald-400";
+    if (action.id === "sec-top") return <Home className={cls} />;
+    if (action.id === "sec-about") return <User className={cls} />;
+    if (action.id === "sec-skills") return <Code2 className={cls} />;
+    if (action.id === "sec-background") return <Briefcase className={cls} />;
+    if (action.id.startsWith("visit-")) return <Building2 className={cls} />;
+    if (action.id === "sec-certificate") return <Award className={cls} />;
+    if (action.id === "sec-documents") return <FileText className={cls} />;
+    if (action.id === "sec-contact") return <Mail className={cls} />;
+    if (action.id === "act-print-cv") return <Printer className={cls} />;
+    if (action.id === "pref-theme") {
+      return theme === "dark" ? (
+        <Sun className={selected ? "h-4 w-4 text-[#090b0f]" : "h-4 w-4 text-amber-300"} />
+      ) : (
+        <Moon className={cls} />
+      );
     }
+    return <Copy className={cls} />;
   };
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Quick index palette"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#0b0714]/70 px-4 pt-[12vh] backdrop-blur-sm"
+      aria-label="Quick command palette"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#090b0f]/75 px-4 pt-[12vh] backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="animate-modal-3d w-full max-w-lg overflow-hidden rounded-2xl border border-purple-950/15 bg-white shadow-2xl dark:border-white/15 dark:bg-[#140e24]"
+        className="animate-modal-3d w-full max-w-lg overflow-hidden rounded-xl border border-slate-900/15 bg-white shadow-2xl dark:border-white/15 dark:bg-[#0f131a]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-purple-950/10 px-4 py-3.5 dark:border-white/10">
-          <Search className="h-4 w-4 text-purple-600 dark:text-purple-400" />
+        <div className="flex items-center gap-3 border-b border-slate-900/10 px-4 py-3.5 dark:border-white/10">
+          <Search className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           <input
             ref={inputRef}
             type="text"
@@ -275,14 +273,14 @@ export function CommandPalette({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Jump to any section or action..."
-            className="w-full bg-transparent text-sm text-[#120d21] placeholder:text-[#5a5270]/60 focus:outline-none dark:text-white dark:placeholder:text-[#a89ec0]/60"
+            placeholder="Jump to a section or command..."
+            className="w-full bg-transparent font-mono text-xs text-[#0d1117] placeholder:text-[#57606a]/65 focus:outline-none dark:text-[#f0f6fc] dark:placeholder:text-[#8b949e]/65"
           />
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close quick index"
-            className="rounded-md p-1 text-[#5a5270] hover:bg-purple-950/5 hover:text-[#120d21] dark:text-[#a89ec0] dark:hover:bg-white/10 dark:hover:text-white"
+            aria-label="Close palette"
+            className="rounded-md p-1 text-[#57606a] hover:bg-slate-100 hover:text-[#0d1117] dark:text-[#8b949e] dark:hover:bg-white/10 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -290,7 +288,7 @@ export function CommandPalette({
 
         <div className="max-h-80 overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <div className="py-10 text-center font-mono text-xs text-[#5a5270] dark:text-[#a89ec0]">
+            <div className="py-10 text-center font-mono text-xs text-[#57606a] dark:text-[#8b949e]">
               No matches for &ldquo;{query}&rdquo;
             </div>
           ) : (
@@ -302,19 +300,19 @@ export function CommandPalette({
                   type="button"
                   onMouseEnter={() => setSelectedIndex(idx)}
                   onClick={action.perform}
-                  className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors ${
+                  className={`flex w-full items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors ${
                     isSelected
-                      ? "bg-purple-600 text-white"
-                      : "text-[#120d21] hover:bg-purple-600/8 dark:text-[#d1c8e6] dark:hover:bg-white/5"
+                      ? "bg-emerald-500 font-medium text-[#090b0f]"
+                      : "text-[#0d1117] hover:bg-slate-900/[0.04] dark:text-[#c9d1d9] dark:hover:bg-white/[0.05]"
                   }`}
                 >
                   <span className="flex items-center gap-3">
                     {renderIcon(action, isSelected)}
-                    <span className="font-medium">{action.label}</span>
+                    <span>{action.label}</span>
                   </span>
                   <span
                     className={`font-mono text-[11px] ${
-                      isSelected ? "text-purple-100" : "text-[#5a5270] dark:text-[#a89ec0]"
+                      isSelected ? "text-[#090b0f]/75" : "text-[#57606a] dark:text-[#8b949e]"
                     }`}
                   >
                     {action.hint}
@@ -325,15 +323,13 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-purple-950/10 bg-[#f7f5fc] px-4 py-2.5 font-mono text-[10px] text-[#5a5270] dark:border-white/10 dark:bg-[#0e091b] dark:text-[#a89ec0]">
+        <div className="flex items-center justify-between border-t border-slate-900/10 bg-[#f6f8fa] px-4 py-2 font-mono text-[10px] text-[#57606a] dark:border-white/10 dark:bg-[#090b0f] dark:text-[#8b949e]">
           <div className="flex items-center gap-3">
-            <span>↑↓ Move</span>
-            <span>↵ Jump</span>
+            <span>↑↓ Navigate</span>
+            <span>↵ Select</span>
             <span>ESC Close</span>
           </div>
-          <span>
-            {portfolioData.personal.brandMark} · {portfolioData.personal.edition}
-          </span>
+          <span>~/toong</span>
         </div>
       </div>
     </div>

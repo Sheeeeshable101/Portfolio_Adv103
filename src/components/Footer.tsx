@@ -2,37 +2,44 @@
 
 import { ArrowUp } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
-import { NAV_SECTIONS } from "./Navbar";
 
 export function Footer() {
   const { personal } = portfolioData;
 
   return (
-    <footer className="no-print border-t border-purple-950/10 bg-[#f7f5fc] py-8 dark:border-white/10 dark:bg-[#0b0714]">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
-        <p className="text-xs text-[#5a5270] dark:text-[#a89ec0]">
+    <footer className="no-print border-t border-slate-900/10 px-5 py-7 sm:px-8 lg:px-12 dark:border-white/[0.08]">
+      <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 sm:flex-row">
+        <p className="font-mono text-xs text-[#57606a] dark:text-[#8b949e]">
           © {new Date().getFullYear()} {personal.fullName} · {personal.shortLocation}
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-[#5a5270] dark:text-[#a89ec0]">
-          {[...NAV_SECTIONS, { id: "contact", label: "Contact" }].map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className="link-slide hover:text-[#120d21] dark:hover:text-white"
-            >
-              {item.label}
-            </a>
-          ))}
+        <div className="flex items-center gap-4 font-mono text-xs text-[#57606a] dark:text-[#8b949e]">
+          <a href="#about" className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]">
+            CV
+          </a>
+          <a href="#visits" className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]">
+            Visits
+          </a>
+          <a
+            href="#certificate"
+            className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]"
+          >
+            Certificate
+          </a>
+          <a
+            href="#documents"
+            className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]"
+          >
+            Documents
+          </a>
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="btn-nudge inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-900/10 bg-white text-[#57606a] hover:border-emerald-500 hover:text-emerald-600 dark:border-white/10 dark:bg-[#0f131a] dark:text-[#8b949e] dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+          >
+            <ArrowUp className="h-3.5 w-3.5" />
+          </a>
         </div>
-
-        <a
-          href="#top"
-          aria-label="Back to top"
-          className="btn-nudge inline-flex h-8 w-8 items-center justify-center rounded-lg border border-purple-950/12 bg-white text-[#5a5270] hover:border-purple-500 hover:text-purple-600 dark:border-white/12 dark:bg-[#140e24] dark:text-[#a89ec0] dark:hover:border-purple-400 dark:hover:text-purple-400"
-        >
-          <ArrowUp className="h-3.5 w-3.5" />
-        </a>
       </div>
     </footer>
   );
