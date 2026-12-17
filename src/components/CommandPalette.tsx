@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Award,
@@ -45,6 +46,7 @@ export function CommandPalette({
   onOpenPrintCv,
   onNotify,
 }: CommandPaletteProps) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -54,6 +56,10 @@ export function CommandPalette({
 
     const jumpTo = (id: string) => {
       onClose();
+      if (window.location.pathname !== "/") {
+        router.push(`/#${id}`);
+        return;
+      }
       if (id === "top") {
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
@@ -181,7 +187,7 @@ export function CommandPalette({
     }
 
     return list;
-  }, [onClose, onNotify, onOpenPrintCv, onToggleTheme, theme]);
+  }, [onClose, onNotify, onOpenPrintCv, onToggleTheme, router, theme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

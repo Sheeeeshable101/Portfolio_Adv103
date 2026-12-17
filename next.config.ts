@@ -3,6 +3,16 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/about", destination: "/#about", permanent: false },
+      { source: "/jairosoft", destination: "/#jairosoft", permanent: false },
+      { source: "/pldt", destination: "/#pldt", permanent: false },
+      { source: "/certificate", destination: "/#certificate", permanent: false },
+      { source: "/documents", destination: "/#documents", permanent: false },
+      { source: "/contact", destination: "/#contact", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

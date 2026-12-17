@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
@@ -14,31 +15,31 @@ export function Footer() {
         </p>
 
         <div className="flex items-center gap-4 font-mono text-xs text-[#57606a] dark:text-[#8b949e]">
-          <a href="#about" className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]">
+          <Link href="/#about" className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]">
             CV
-          </a>
-          <a href="#visits" className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]">
+          </Link>
+          <Link href="/#visits" className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]">
             Visits
-          </a>
-          <a
-            href="#certificate"
+          </Link>
+          <Link
+            href="/#certificate"
             className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]"
           >
             Certificate
-          </a>
-          <a
-            href="#documents"
+          </Link>
+          <Link
+            href="/#documents"
             className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]"
           >
             Documents
-          </a>
-          <a
-            href="#top"
+          </Link>
+          <Link
+            href="/#top"
             aria-label="Back to top"
             className="btn-nudge inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-900/10 bg-white text-[#57606a] hover:border-emerald-500 hover:text-emerald-600 dark:border-white/10 dark:bg-[#0f131a] dark:text-[#8b949e] dark:hover:border-emerald-400 dark:hover:text-emerald-400"
           >
             <ArrowUp className="h-3.5 w-3.5" />
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

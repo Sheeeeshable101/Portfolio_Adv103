@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   Check,
@@ -118,14 +119,14 @@ export function SidebarNav({
       {/* Mobile / Tablet Sticky Header (< lg) */}
       <header className="no-print sticky top-0 z-40 border-b border-slate-900/10 bg-[#f6f8fa]/92 backdrop-blur-xl lg:hidden dark:border-white/[0.08] dark:bg-[#090b0f]/92">
         <div className="flex h-15 items-center justify-between px-4 sm:px-6">
-          <a href="#top" className="flex items-center gap-2.5">
+          <Link href="/#top" className="flex items-center gap-2.5">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-500/35 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
               AT
             </span>
             <span className="font-mono text-xs font-semibold tracking-wider text-[#0d1117] dark:text-[#f0f6fc]">
               ~/toong
             </span>
-          </a>
+          </Link>
 
           <div className="flex items-center gap-1.5">
             <button
@@ -170,9 +171,9 @@ export function SidebarNav({
                 const active =
                   sec.id === "visits" ? isVisitActive : activeId === sec.id;
                 return (
-                  <a
+                  <Link
                     key={sec.id}
-                    href={`#${sec.id}`}
+                    href={`/#${sec.id}`}
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                       active
@@ -182,7 +183,7 @@ export function SidebarNav({
                   >
                     <span>{sec.label}</span>
                     <span className="font-mono text-[11px] opacity-70">{sec.index}</span>
-                  </a>
+                  </Link>
                 );
               })}
             </div>
@@ -209,7 +210,7 @@ export function SidebarNav({
       >
         {/* Top Identity Block */}
         <div className="min-h-0 flex-1 overflow-y-auto pr-1">
-          <a href="#top" className="group block">
+          <Link href="/#top" className="group block">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/10 font-mono text-sm font-bold text-emerald-700 transition-colors group-hover:border-emerald-500 group-hover:bg-emerald-600 group-hover:text-white dark:text-emerald-400 dark:group-hover:bg-emerald-500 dark:group-hover:text-[#090b0f]">
                 AT
@@ -223,7 +224,7 @@ export function SidebarNav({
                 </div>
               </div>
             </div>
-          </a>
+          </Link>
 
           {/* Telemetry Status Pill */}
           <div className="mt-5 flex items-center justify-between rounded-lg border border-slate-900/10 bg-white px-3 py-2 font-mono text-[11px] text-[#57606a] dark:border-white/[0.08] dark:bg-[#0f131a] dark:text-[#8b949e]">
@@ -250,8 +251,8 @@ export function SidebarNav({
 
                 return (
                   <li key={sec.id}>
-                    <a
-                      href={`#${sec.id}`}
+                    <Link
+                      href={`/#${sec.id}`}
                       className={`group flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-[13px] font-medium transition-all ${
                         active
                           ? "border-emerald-600 bg-emerald-500/10 text-[#0d1117] dark:border-emerald-400 dark:bg-emerald-500/12 dark:text-[#f0f6fc]"
@@ -268,7 +269,7 @@ export function SidebarNav({
                       >
                         {sec.index}
                       </span>
-                    </a>
+                    </Link>
 
                     {/* Dynamic Scalable Sub-Tree for Company Visits */}
                     {sec.id === "visits" && tourJournals.length > 0 && (
@@ -277,8 +278,8 @@ export function SidebarNav({
                           const subActive = activeId === visit.id;
                           return (
                             <li key={visit.id}>
-                              <a
-                                href={`#${visit.id}`}
+                              <Link
+                                href={`/#${visit.id}`}
                                 className={`block rounded-md px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
                                   subActive
                                     ? "font-semibold text-emerald-700 dark:text-emerald-400"
@@ -286,7 +287,7 @@ export function SidebarNav({
                                 }`}
                               >
                                 {visit.title}
-                              </a>
+                              </Link>
                             </li>
                           );
                         })}
