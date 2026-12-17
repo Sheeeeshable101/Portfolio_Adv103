@@ -42,20 +42,20 @@ export function TourDocumentsSection() {
   return (
     <section
       id="documents"
-      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-14 sm:px-8 lg:px-12 dark:border-white/[0.08]"
+      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-14 sm:px-8 lg:px-12 dark:border-cyan-400/14"
     >
       <div className="mx-auto max-w-4xl">
         <RevealOnScroll>
           <SectionHeading
             index="06"
-            label="ADV103 Documents"
+            label="documents.dir"
             title="Journal, Evaluation & Permit"
             description="HCDC Learning Journal scans, evaluation survey confirmation, and validated final exam permit."
             aside={
               <div
                 role="tablist"
                 aria-label="Filter tour documents"
-                className="inline-flex flex-wrap rounded-lg border border-slate-900/10 bg-white p-1 dark:border-white/10 dark:bg-[#0f131a]"
+                className="inline-flex flex-wrap rounded-lg border border-slate-900/10 bg-white p-1 dark:border-cyan-400/20 dark:bg-[#0b111d]"
               >
                 {FILTER_TABS.map((tab) => {
                   const selected = activeTab === tab;
@@ -71,8 +71,8 @@ export function TourDocumentsSection() {
                       }}
                       className={`rounded-md px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
                         selected
-                          ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-[#090b0f]"
-                          : "text-[#57606a] hover:text-[#0d1117] dark:text-[#8b949e] dark:hover:text-[#f0f6fc]"
+                          ? "bg-cyan-600 text-white dark:bg-cyan-400 dark:text-[#05080f]"
+                          : "text-[#4b5870] hover:text-[#0a101f] dark:text-[#8496b2] dark:hover:text-[#edf4ff]"
                       }`}
                     >
                       {tab} <span className="opacity-70">({getCount(tab)})</span>
@@ -88,12 +88,12 @@ export function TourDocumentsSection() {
           {filteredDocs.map((doc, idx) => (
             <article
               key={doc.id}
-              className="card-lift tech-panel group flex flex-col overflow-hidden rounded-xl border border-slate-900/10 hover:border-emerald-500/50 dark:border-white/[0.08] dark:hover:border-emerald-400/50"
+              className="card-lift tech-panel group flex flex-col overflow-hidden rounded-xl border border-slate-900/10 hover:border-cyan-500/60 dark:border-cyan-400/18 dark:hover:border-cyan-400/60"
             >
               <button
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
-                className="bg-tech-dots relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-slate-900/10 bg-[#eef2f6] p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-white/[0.08] dark:bg-[#151b24]"
+                className="bg-tech-dots relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-slate-900/10 bg-[#e9eff7] p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-cyan-400/14 dark:bg-[#0e1626]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -102,7 +102,11 @@ export function TourDocumentsSection() {
                   className="h-full w-full rounded border border-slate-900/10 bg-white object-contain shadow-sm transition-transform duration-500 ease-out group-hover:scale-[1.025] dark:border-white/15"
                 />
 
-                <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-[#090b0f]/85 px-2 py-1 font-mono text-[10px] font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <span className="absolute bottom-2 left-2 rounded border border-cyan-400/35 bg-[#05080f]/85 px-2 py-0.5 font-mono text-[9px] font-medium text-cyan-300 backdrop-blur-sm">
+                  DOC_0{idx + 1}
+                </span>
+
+                <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-cyan-500/95 px-2 py-1 font-mono text-[10px] font-semibold text-[#05080f] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                   <Expand className="h-3 w-3" />
                   Zoom
                 </span>
@@ -110,29 +114,29 @@ export function TourDocumentsSection() {
 
               <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
-                  <div className="font-mono text-[10px] font-medium text-emerald-700 uppercase dark:text-emerald-400">
+                  <div className="font-mono text-[10px] font-medium text-cyan-700 uppercase dark:text-cyan-400">
                     {doc.subtitle}
                   </div>
-                  <h3 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-sm font-semibold tracking-tight text-[#0d1117] sm:text-base dark:text-[#f0f6fc]">
+                  <h3 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-sm font-semibold tracking-tight text-[#0a101f] sm:text-base dark:text-[#edf4ff]">
                     {doc.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#57606a] dark:text-[#8b949e]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#4b5870] dark:text-[#8496b2]">
                     {doc.description}
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-slate-900/8 pt-3 dark:border-white/[0.06]">
+                <div className="mt-4 flex items-center justify-between border-t border-slate-900/8 pt-3 dark:border-cyan-400/10">
                   <button
                     type="button"
                     onClick={() => setLightboxIndex(idx)}
-                    className="link-slide font-mono text-[11px] font-medium text-[#0d1117] hover:text-emerald-700 dark:text-[#f0f6fc] dark:hover:text-emerald-400"
+                    className="link-slide font-mono text-[11px] font-medium text-[#0a101f] hover:text-cyan-700 dark:text-[#edf4ff] dark:hover:text-cyan-300"
                   >
-                    View Full
+                    Inspect
                   </button>
                   <a
                     href={doc.image}
                     download
-                    className="inline-flex items-center gap-1 font-mono text-[11px] text-[#57606a] transition-colors hover:text-emerald-700 dark:text-[#8b949e] dark:hover:text-emerald-400"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] text-[#4b5870] transition-colors hover:text-cyan-700 dark:text-[#8496b2] dark:hover:text-cyan-300"
                   >
                     <Download className="h-3 w-3" />
                     Save

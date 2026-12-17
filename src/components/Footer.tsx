@@ -8,35 +8,35 @@ export function Footer() {
   const { personal } = portfolioData;
 
   return (
-    <footer className="no-print border-t border-slate-900/10 px-5 py-7 sm:px-8 lg:px-12 dark:border-white/[0.08]">
+    <footer className="no-print border-t border-slate-900/10 px-5 py-7 sm:px-8 lg:px-12 dark:border-cyan-400/14">
       <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 sm:flex-row">
-        <p className="font-mono text-xs text-[#57606a] dark:text-[#8b949e]">
-          © {new Date().getFullYear()} {personal.fullName} · {personal.shortLocation}
+        <p className="font-mono text-xs text-[#4b5870] dark:text-[#8496b2]">
+          <span className="text-cyan-700 dark:text-cyan-400">$</span> © {new Date().getFullYear()} {personal.fullName} · {personal.shortLocation}
         </p>
 
-        <div className="flex items-center gap-4 font-mono text-xs text-[#57606a] dark:text-[#8b949e]">
-          <Link href="/#about" className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]">
+        <div className="flex items-center gap-4 font-mono text-xs text-[#4b5870] dark:text-[#8496b2]">
+          <Link href="/#about" className="link-slide hover:text-[#0a101f] dark:hover:text-[#edf4ff]">
             CV
           </Link>
-          <Link href="/#visits" className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]">
+          <Link href="/#visits" className="link-slide hover:text-[#0a101f] dark:hover:text-[#edf4ff]">
             Visits
           </Link>
           <Link
             href="/#certificate"
-            className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]"
+            className="link-slide hover:text-[#0a101f] dark:hover:text-[#edf4ff]"
           >
             Certificate
           </Link>
           <Link
             href="/#documents"
-            className="link-slide hover:text-[#0d1117] dark:hover:text-[#f0f6fc]"
+            className="link-slide hover:text-[#0a101f] dark:hover:text-[#edf4ff]"
           >
             Documents
           </Link>
           <Link
             href="/#top"
             aria-label="Back to top"
-            className="btn-nudge inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-900/10 bg-white text-[#57606a] hover:border-emerald-500 hover:text-emerald-600 dark:border-white/10 dark:bg-[#0f131a] dark:text-[#8b949e] dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            className="btn-nudge inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-900/10 bg-white text-[#4b5870] hover:border-cyan-500 hover:text-cyan-600 dark:border-cyan-400/20 dark:bg-[#0b111d] dark:text-[#8496b2] dark:hover:border-cyan-400 dark:hover:text-cyan-300"
           >
             <ArrowUp className="h-3.5 w-3.5" />
           </Link>

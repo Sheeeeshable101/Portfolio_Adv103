@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import {
   Check,
   Copy,
+  Cpu,
   Menu,
   Moon,
   Printer,
@@ -24,14 +25,14 @@ interface SidebarNavProps {
 }
 
 export const WORKSPACE_SECTIONS = [
-  { id: "top", index: "00", label: "Overview" },
-  { id: "about", index: "01", label: "Profile & CV" },
-  { id: "skills", index: "02", label: "Tech Stack" },
-  { id: "background", index: "03", label: "Experience & Education" },
-  { id: "visits", index: "04", label: "Tour Visits" },
-  { id: "certificate", index: "05", label: "Certificate" },
-  { id: "documents", index: "06", label: "Documents" },
-  { id: "contact", index: "07", label: "Contact" },
+  { id: "top", index: "00", label: "Overview", ext: "sys" },
+  { id: "about", index: "01", label: "Profile & CV", ext: "json" },
+  { id: "skills", index: "02", label: "Tech Stack", ext: "3d" },
+  { id: "background", index: "03", label: "Experience & Education", ext: "log" },
+  { id: "visits", index: "04", label: "Tour Visits", ext: "dir" },
+  { id: "certificate", index: "05", label: "Certificate", ext: "cert" },
+  { id: "documents", index: "06", label: "Documents", ext: "docs" },
+  { id: "contact", index: "07", label: "Contact", ext: "sh" },
 ] as const;
 
 export function SidebarNav({
@@ -44,7 +45,7 @@ export function SidebarNav({
   const { personal, tourJournals } = portfolioData;
   const [activeId, setActiveId] = useState<string>("top");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [localTime, setLocalTime] = useState("--:--");
+  const [localTime, setLocalTime] = useState("--:--:--");
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
@@ -55,15 +56,16 @@ export function SidebarNav({
             timeZone: personal.timezone || "Asia/Manila",
             hour: "2-digit",
             minute: "2-digit",
+            second: "2-digit",
             hour12: false,
           }).format(new Date())
         );
       } catch {
-        setLocalTime("--:--");
+        setLocalTime("--:--:--");
       }
     };
     updateClock();
-    const timer = window.setInterval(updateClock, 15000);
+    const timer = window.setInterval(updateClock, 1000);
     return () => window.clearInterval(timer);
   }, [personal.timezone]);
 
@@ -116,15 +118,15 @@ export function SidebarNav({
 
   return (
     <>
-      {/* Mobile / Tablet Sticky Header (< lg) */}
-      <header className="no-print sticky top-0 z-40 border-b border-slate-900/10 bg-[#f6f8fa]/92 backdrop-blur-xl lg:hidden dark:border-white/[0.08] dark:bg-[#090b0f]/92">
+      {/* Mobile / Tablet Top Tech Bar (< lg) */}
+      <header className="no-print sticky top-0 z-40 border-b border-cyan-900/12 bg-[#f3f6fb]/92 backdrop-blur-xl lg:hidden dark:border-cyan-400/15 dark:bg-[#05080f]/92">
         <div className="flex h-15 items-center justify-between px-4 sm:px-6">
           <Link href="/#top" className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-500/35 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 font-mono text-xs font-bold text-cyan-700 dark:text-cyan-400">
               AT
             </span>
-            <span className="font-mono text-xs font-semibold tracking-wider text-[#0d1117] dark:text-[#f0f6fc]">
-              ~/toong
+            <span className="font-mono text-xs font-semibold tracking-wider text-[#0a101f] dark:text-[#edf4ff]">
+              TOONG.DEV
             </span>
           </Link>
 
@@ -133,7 +135,7 @@ export function SidebarNav({
               type="button"
               onClick={onOpenCommandPalette}
               aria-label="Quick search"
-              className="btn-nudge inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-900/10 bg-white text-[#57606a] dark:border-white/10 dark:bg-[#0f131a] dark:text-[#8b949e]"
+              className="btn-nudge inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-900/10 bg-white text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#8496b2]"
             >
               <Search className="h-4 w-4" />
             </button>
@@ -141,12 +143,12 @@ export function SidebarNav({
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="btn-nudge inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-900/10 bg-white text-[#0d1117] dark:border-white/10 dark:bg-[#0f131a] dark:text-[#f0f6fc]"
+              className="btn-nudge inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-900/10 bg-white text-[#0a101f] dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#edf4ff]"
             >
               {theme === "dark" ? (
                 <Sun className="h-4 w-4 text-amber-300" />
               ) : (
-                <Moon className="h-4 w-4 text-emerald-600" />
+                <Moon className="h-4 w-4 text-cyan-700" />
               )}
             </button>
             <button
@@ -154,7 +156,7 @@ export function SidebarNav({
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={mobileOpen}
-              className="btn-nudge inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-900/10 bg-white text-[#0d1117] dark:border-white/10 dark:bg-[#0f131a] dark:text-[#f0f6fc]"
+              className="btn-nudge inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-900/10 bg-white text-[#0a101f] dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#edf4ff]"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -164,7 +166,7 @@ export function SidebarNav({
         {mobileOpen && (
           <nav
             aria-label="Mobile section navigation"
-            className="border-t border-slate-900/10 bg-[#f6f8fa] px-4 py-4 dark:border-white/[0.08] dark:bg-[#090b0f]"
+            className="border-t border-slate-900/10 bg-[#f3f6fb] px-4 py-4 dark:border-cyan-400/15 dark:bg-[#05080f]"
           >
             <div className="space-y-1">
               {WORKSPACE_SECTIONS.map((sec) => {
@@ -177,12 +179,12 @@ export function SidebarNav({
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                       active
-                        ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400"
-                        : "text-[#57606a] hover:bg-slate-900/[0.04] hover:text-[#0d1117] dark:text-[#8b949e] dark:hover:bg-white/[0.04] dark:hover:text-[#f0f6fc]"
+                        ? "bg-cyan-500/12 text-cyan-700 dark:text-cyan-300"
+                        : "text-[#4b5870] hover:bg-slate-900/[0.04] hover:text-[#0a101f] dark:text-[#8496b2] dark:hover:bg-white/[0.04] dark:hover:text-[#edf4ff]"
                     }`}
                   >
                     <span>{sec.label}</span>
-                    <span className="font-mono text-[11px] opacity-70">{sec.index}</span>
+                    <span className="font-mono text-[10px] opacity-75">.{sec.ext}</span>
                   </Link>
                 );
               })}
@@ -194,54 +196,75 @@ export function SidebarNav({
                 setMobileOpen(false);
                 onOpenPrintCv();
               }}
-              className="btn-tactile mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-[#090b0f]"
+              className="btn-tactile mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-600 px-4 py-2.5 font-mono text-xs font-semibold text-white hover:bg-cyan-500 dark:bg-cyan-400 dark:text-[#05080f]"
             >
               <Printer className="h-3.5 w-3.5" />
-              <span>Print / Save CV (PDF)</span>
+              <span>Export CV (PDF)</span>
             </button>
           </nav>
         )}
       </header>
 
-      {/* Desktop Sticky Left Engineering Sidebar (>= lg) */}
+      {/* Desktop Sticky Left IDE / Systems Sidebar (>= lg) */}
       <aside
         aria-label="Portfolio navigation sidebar"
-        className="no-print hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-72 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-slate-900/10 lg:bg-[#f6f8fa] lg:px-6 lg:py-8 xl:w-80 dark:lg:border-white/[0.08] dark:lg:bg-[#090b0f]"
+        className="no-print hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-72 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-slate-900/10 lg:bg-[#f3f6fb] lg:px-5 lg:py-6 xl:w-80 dark:lg:border-cyan-400/14 dark:lg:bg-[#070b14]"
       >
-        {/* Top Identity Block */}
         <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+          {/* IDE Chrome Mini Bar */}
+          <div className="mb-5 flex items-center justify-between rounded-lg border border-slate-900/10 bg-white px-3 py-2 font-mono text-[10px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#8496b2]">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-rose-400/80" />
+              <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+              <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+            </div>
+            <span className="font-semibold tracking-wider text-cyan-700 dark:text-cyan-400">
+              TOONG.DEV
+            </span>
+          </div>
+
+          {/* Identity Header */}
           <Link href="/#top" className="group block">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/10 font-mono text-sm font-bold text-emerald-700 transition-colors group-hover:border-emerald-500 group-hover:bg-emerald-600 group-hover:text-white dark:text-emerald-400 dark:group-hover:bg-emerald-500 dark:group-hover:text-[#090b0f]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-500/40 bg-cyan-500/10 font-mono text-sm font-bold text-cyan-700 shadow-[0_0_18px_-6px_rgba(34,211,238,0.65)] transition-colors group-hover:bg-cyan-500 group-hover:text-[#05080f] dark:text-cyan-300">
                 AT
               </span>
               <div className="min-w-0">
-                <div className="truncate font-[family-name:var(--font-space-grotesk)] text-base font-bold tracking-tight text-[#0d1117] dark:text-[#f0f6fc]">
+                <div className="truncate font-[family-name:var(--font-space-grotesk)] text-[15px] font-bold tracking-tight text-[#0a101f] dark:text-[#edf4ff]">
                   {personal.fullName}
                 </div>
-                <div className="truncate font-mono text-[11px] text-[#57606a] dark:text-[#8b949e]">
-                  BSIT · Aspiring Developer
+                <div className="truncate font-mono text-[10px] tracking-wide text-cyan-700 dark:text-cyan-400">
+                  BSIT {"//"} ASPIRING DEVELOPER
                 </div>
               </div>
             </div>
           </Link>
 
-          {/* Telemetry Status Pill */}
-          <div className="mt-5 flex items-center justify-between rounded-lg border border-slate-900/10 bg-white px-3 py-2 font-mono text-[11px] text-[#57606a] dark:border-white/[0.08] dark:bg-[#0f131a] dark:text-[#8b949e]">
-            <span className="inline-flex items-center gap-2 truncate">
-              <span className="animate-pulse-soft h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
-              <span className="truncate">Davao City</span>
-            </span>
-            <span className="shrink-0 tabular-nums text-[#0d1117] dark:text-[#f0f6fc]">
-              {localTime} {personal.timezoneLabel}
-            </span>
+          {/* Live System Telemetry HUD */}
+          <div className="mt-4 rounded-xl border border-slate-900/10 bg-white p-3 font-mono text-[10px] dark:border-cyan-400/15 dark:bg-[#0b111d]">
+            <div className="flex items-center justify-between text-[#4b5870] dark:text-[#8496b2]">
+              <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+                <span className="animate-pulse-soft h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                STATUS: ONLINE
+              </span>
+              <Cpu className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
+            </div>
+            <div className="mt-2 flex items-center justify-between border-t border-slate-900/8 pt-2 text-[#4b5870] dark:border-white/[0.06] dark:text-[#8496b2]">
+              <span>DAVAO_PH</span>
+              <span className="tabular-nums text-[#0a101f] dark:text-[#edf4ff]">
+                {localTime} {personal.timezoneLabel}
+              </span>
+            </div>
           </div>
 
-          {/* Scroll-Spy Section Index */}
-          <nav aria-label="Section index" className="mt-7">
-            <div className="mb-2.5 flex items-center gap-1.5 px-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#57606a] uppercase dark:text-[#8b949e]">
-              <Terminal className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-              <span>Workspace Index</span>
+          {/* Explorer File-Tree Navigation */}
+          <nav aria-label="Module explorer" className="mt-6">
+            <div className="mb-2 flex items-center justify-between px-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#4b5870] uppercase dark:text-[#8496b2]">
+              <span className="inline-flex items-center gap-1.5">
+                <Terminal className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
+                <span>Explorer</span>
+              </span>
+              <span className="opacity-60">v2.6</span>
             </div>
 
             <ul className="space-y-0.5">
@@ -255,38 +278,49 @@ export function SidebarNav({
                       href={`/#${sec.id}`}
                       className={`group flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-[13px] font-medium transition-all ${
                         active
-                          ? "border-emerald-600 bg-emerald-500/10 text-[#0d1117] dark:border-emerald-400 dark:bg-emerald-500/12 dark:text-[#f0f6fc]"
-                          : "border-transparent text-[#57606a] hover:bg-slate-900/[0.04] hover:text-[#0d1117] dark:text-[#8b949e] dark:hover:bg-white/[0.04] dark:hover:text-[#f0f6fc]"
+                          ? "border-cyan-500 bg-cyan-500/12 text-[#0a101f] dark:border-cyan-400 dark:bg-cyan-400/10 dark:text-[#edf4ff]"
+                          : "border-transparent text-[#4b5870] hover:bg-slate-900/[0.04] hover:text-[#0a101f] dark:text-[#8496b2] dark:hover:bg-white/[0.04] dark:hover:text-[#edf4ff]"
                       }`}
                     >
-                      <span>{sec.label}</span>
+                      <span className="flex items-center gap-2 truncate">
+                        <span
+                          className={`font-mono text-[10px] ${
+                            active
+                              ? "text-cyan-700 dark:text-cyan-400"
+                              : "text-[#4b5870]/55 dark:text-[#8496b2]/55"
+                          }`}
+                        >
+                          {sec.index}
+                        </span>
+                        <span className="truncate">{sec.label}</span>
+                      </span>
                       <span
                         className={`font-mono text-[10px] ${
                           active
-                            ? "text-emerald-700 dark:text-emerald-400"
-                            : "text-[#57606a]/60 group-hover:text-[#57606a] dark:text-[#8b949e]/60 dark:group-hover:text-[#8b949e]"
+                            ? "text-cyan-700 dark:text-cyan-300"
+                            : "text-[#4b5870]/45 group-hover:text-[#4b5870] dark:text-[#8496b2]/45 dark:group-hover:text-[#8496b2]"
                         }`}
                       >
-                        {sec.index}
+                        .{sec.ext}
                       </span>
                     </Link>
 
-                    {/* Dynamic Scalable Sub-Tree for Company Visits */}
+                    {/* Scalable Nested Tree for Company Visits */}
                     {sec.id === "visits" && tourJournals.length > 0 && (
-                      <ul className="mt-0.5 ml-4 space-y-0.5 border-l border-slate-900/10 pl-3 dark:border-white/[0.08]">
+                      <ul className="mt-0.5 ml-4 space-y-0.5 border-l border-cyan-500/20 pl-3">
                         {tourJournals.map((visit) => {
                           const subActive = activeId === visit.id;
                           return (
                             <li key={visit.id}>
                               <Link
                                 href={`/#${visit.id}`}
-                                className={`block rounded-md px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
+                                className={`block rounded-md px-2 py-1.5 font-mono text-[11px] transition-colors ${
                                   subActive
-                                    ? "font-semibold text-emerald-700 dark:text-emerald-400"
-                                    : "text-[#57606a] hover:text-[#0d1117] dark:text-[#8b949e] dark:hover:text-[#f0f6fc]"
+                                    ? "font-semibold text-cyan-700 dark:text-cyan-300"
+                                    : "text-[#4b5870] hover:text-[#0a101f] dark:text-[#8496b2] dark:hover:text-[#edf4ff]"
                                 }`}
                               >
-                                {visit.title}
+                                ↳ {visit.title}
                               </Link>
                             </li>
                           );
@@ -300,15 +334,15 @@ export function SidebarNav({
           </nav>
         </div>
 
-        {/* Bottom Utility Dock */}
-        <div className="mt-6 space-y-2.5 border-t border-slate-900/10 pt-5 dark:border-white/[0.08]">
+        {/* Bottom Command Dock */}
+        <div className="mt-5 space-y-2 border-t border-slate-900/10 pt-4 dark:border-cyan-400/14">
           <button
             type="button"
             onClick={onOpenPrintCv}
-            className="btn-tactile inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-[#090b0f] dark:hover:bg-emerald-400"
+            className="btn-tactile inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-600 px-4 py-2.5 font-mono text-xs font-semibold text-white hover:bg-cyan-500 dark:bg-cyan-400 dark:text-[#05080f] dark:hover:bg-cyan-300"
           >
             <Printer className="h-3.5 w-3.5" />
-            <span>Print / Save CV (PDF)</span>
+            <span>export_cv --pdf</span>
           </button>
 
           <div className="grid grid-cols-3 gap-2">
@@ -316,7 +350,7 @@ export function SidebarNav({
               type="button"
               onClick={onToggleTheme}
               title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="btn-nudge inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-900/10 bg-white py-2 font-mono text-[11px] text-[#0d1117] hover:border-emerald-500/60 dark:border-white/10 dark:bg-[#0f131a] dark:text-[#f0f6fc] dark:hover:border-emerald-400/60"
+              className="btn-nudge inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-900/10 bg-white py-2 font-mono text-[10px] text-[#0a101f] hover:border-cyan-500/60 dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#edf4ff] dark:hover:border-cyan-400/60"
             >
               {theme === "dark" ? (
                 <>
@@ -325,7 +359,7 @@ export function SidebarNav({
                 </>
               ) : (
                 <>
-                  <Moon className="h-3.5 w-3.5 text-emerald-600" />
+                  <Moon className="h-3.5 w-3.5 text-cyan-700" />
                   <span>Dark</span>
                 </>
               )}
@@ -334,10 +368,10 @@ export function SidebarNav({
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              title="Quick Jump (Ctrl + K)"
-              className="btn-nudge inline-flex items-center justify-center gap-1 rounded-lg border border-slate-900/10 bg-white py-2 font-mono text-[11px] text-[#57606a] hover:border-emerald-500/60 hover:text-[#0d1117] dark:border-white/10 dark:bg-[#0f131a] dark:text-[#8b949e] dark:hover:border-emerald-400/60 dark:hover:text-[#f0f6fc]"
+              title="Command Palette (Ctrl + K)"
+              className="btn-nudge inline-flex items-center justify-center gap-1 rounded-lg border border-slate-900/10 bg-white py-2 font-mono text-[10px] text-[#4b5870] hover:border-cyan-500/60 hover:text-[#0a101f] dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#8496b2] dark:hover:border-cyan-400/60 dark:hover:text-[#edf4ff]"
             >
-              <Search className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Search className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
               <span>Ctrl K</span>
             </button>
 
@@ -345,17 +379,17 @@ export function SidebarNav({
               type="button"
               onClick={handleCopyEmail}
               title={`Copy ${personal.email}`}
-              className="btn-nudge inline-flex items-center justify-center gap-1 rounded-lg border border-slate-900/10 bg-white py-2 font-mono text-[11px] text-[#57606a] hover:border-emerald-500/60 hover:text-[#0d1117] dark:border-white/10 dark:bg-[#0f131a] dark:text-[#8b949e] dark:hover:border-emerald-400/60 dark:hover:text-[#f0f6fc]"
+              className="btn-nudge inline-flex items-center justify-center gap-1 rounded-lg border border-slate-900/10 bg-white py-2 font-mono text-[10px] text-[#4b5870] hover:border-cyan-500/60 hover:text-[#0a101f] dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#8496b2] dark:hover:border-cyan-400/60 dark:hover:text-[#edf4ff]"
             >
               {copiedEmail ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-500" />
+                  <Check className="h-3 w-3 text-emerald-500" />
                   <span>Done</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>Email</span>
+                  <Copy className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
+                  <span>Mail</span>
                 </>
               )}
             </button>

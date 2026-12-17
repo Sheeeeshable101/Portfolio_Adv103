@@ -1,14 +1,43 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight, Printer, Terminal } from "lucide-react";
+import { useState } from "react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Printer,
+  Terminal,
+} from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { usePortfolio } from "./PortfolioContext";
 
 export function HeroBanner() {
-  const { personal, tourJournals, tourCertificates, tourDocuments } = portfolioData;
-  const { openPrintCv } = usePortfolio();
+  const { personal, experience, techStack, tourJournals, tourCertificates, tourDocuments } =
+    portfolioData;
+  const { openPrintCv, notify } = usePortfolio();
+  const [copiedCode, setCopiedCode] = useState(false);
 
   const totalPhotos = tourJournals.reduce((sum, entry) => sum + entry.photos.length, 0);
+
+  const profileSnippet = `export const developer = {
+  name: "${personal.fullName}",
+  program: "BSIT @ HCDC",
+  roles: [${experience.map((e) => `"${e.role}"`).join(", ")}],
+  stack: [${techStack.map((t) => `"${t.name}"`).join(", ")}],
+  visits: [${tourJournals.map((j) => `"${j.title}"`).join(", ")}],
+};`;
+
+  const handleCopyCode = async () => {
+    try {
+      await navigator.clipboard?.writeText(profileSnippet);
+      setCopiedCode(true);
+      notify("Copied profile.config.ts");
+      window.setTimeout(() => setCopiedCode(false), 1800);
+    } catch {
+      notify("Copy unavailable");
+    }
+  };
 
   const telemetryCards = [
     {
@@ -18,19 +47,19 @@ export function HeroBanner() {
       href: "#visits",
     },
     {
-      code: "PHOTOS",
+      code: "FIELD_IMGS",
       value: String(totalPhotos).padStart(2, "0"),
       detail: "On-site archive",
       href: "#jairosoft",
     },
     {
-      code: "CERT",
+      code: "CREDENTIAL",
       value: String(tourCertificates.length).padStart(2, "0"),
-      detail: "Verified credential",
+      detail: "Tour certificate",
       href: "#certificate",
     },
     {
-      code: "DOCS",
+      code: "DOCUMENTS",
       value: String(tourDocuments.length).padStart(2, "0"),
       detail: "Journal · Permit",
       href: "#documents",
@@ -38,86 +67,177 @@ export function HeroBanner() {
   ];
 
   return (
-    <section className="bg-tech-grid relative border-b border-slate-900/10 px-5 py-12 sm:px-8 sm:py-16 lg:px-12 dark:border-white/[0.08]">
-      <div className="mx-auto max-w-4xl">
-        {/* Terminal Breadcrumb */}
-        <div className="animate-fade-up flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#57606a] dark:text-[#8b949e]">
-          <span className="inline-flex items-center gap-2 rounded-md border border-slate-900/10 bg-white px-2.5 py-1 text-[#0d1117] dark:border-white/10 dark:bg-[#0f131a] dark:text-[#f0f6fc]">
-            <Terminal className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>~/portfolio/toong</span>
+    <section className="bg-tech-grid relative overflow-hidden border-b border-slate-900/10 px-5 py-12 sm:px-8 sm:py-16 lg:px-12 dark:border-cyan-400/14">
+      {/* Subtle Cyber Cyan Horizon Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 right-[14%] h-[300px] w-[360px] rounded-full bg-cyan-500/10 blur-[120px] dark:bg-cyan-500/16"
+      />
+
+      <div className="relative z-10 mx-auto max-w-4xl">
+        {/* Top System Command Bar */}
+        <div className="animate-fade-up flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-[#4b5870] dark:text-[#8496b2]">
+          <span className="inline-flex items-center gap-2 rounded-md border border-cyan-600/25 bg-white px-2.5 py-1 text-[#0a101f] dark:border-cyan-400/25 dark:bg-[#0b111d] dark:text-[#edf4ff]">
+            <Terminal className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
+            <span>SYS://PORTFOLIO/TOONG</span>
           </span>
-          <span className="text-[11px]">HCDC · BSIT · ADV103</span>
+          <span className="inline-flex items-center gap-2 text-[10px] tracking-wider uppercase">
+            <span className="animate-pulse-soft h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span>HCDC · BSIT · ADV103</span>
+          </span>
         </div>
 
-        {/* Main Display Title */}
-        <div className="animate-fade-up mt-7" style={{ animationDelay: "50ms" }}>
-          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl leading-[1.06] font-bold tracking-[-0.03em] text-[#0d1117] sm:text-5xl dark:text-[#f0f6fc]">
-            {personal.fullName}
-          </h1>
-          <p className="mt-2 font-mono text-sm font-medium text-emerald-700 dark:text-emerald-400">
-            {personal.role}
-          </p>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#57606a] sm:text-[15px] dark:text-[#8b949e]">
-            Bachelor of Science in Information Technology student at Holy Cross of Davao College. Scroll through this workspace to inspect my curriculum vitae, technical stack, work experience, and Davao Educational Tour documentation.
-          </p>
+        {/* Two-Column Tech Hero: Left Masthead + Right Live Code Config Window */}
+        <div className="animate-fade-up mt-8 grid grid-cols-1 items-center gap-8 xl:grid-cols-12">
+          <div className="xl:col-span-6">
+            <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl leading-[1.05] font-bold tracking-[-0.03em] text-[#0a101f] sm:text-5xl dark:text-[#edf4ff]">
+              {personal.fullName}
+            </h1>
+
+            <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-cyan-700 sm:text-sm dark:text-cyan-400">
+              <span className="opacity-70">&gt;</span>
+              <span>{personal.role}</span>
+              <span
+                aria-hidden="true"
+                className="animate-caret inline-block h-4 w-2 bg-cyan-600 dark:bg-cyan-400"
+              />
+            </p>
+
+            <p className="mt-4 text-sm leading-relaxed text-[#4b5870] dark:text-[#8496b2]">
+              Bachelor of Science in Information Technology student at Holy Cross of Davao College. Scroll down to inspect my curriculum vitae, 3D technical stack, experience, and Davao Educational Tour archive.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <a
+                href="#visits"
+                className="btn-tactile group inline-flex items-center gap-2 rounded-lg bg-cyan-600 px-4 py-2.5 font-mono text-xs font-semibold text-white hover:bg-cyan-500 dark:bg-cyan-400 dark:text-[#05080f] dark:hover:bg-cyan-300"
+              >
+                <span>inspect_tour()</span>
+                <ArrowDownRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </a>
+
+              <a
+                href="#about"
+                className="btn-nudge inline-flex items-center gap-2 rounded-lg border border-slate-900/12 bg-white px-4 py-2.5 font-mono text-xs font-semibold text-[#0a101f] hover:border-cyan-500 hover:text-cyan-700 dark:border-cyan-400/20 dark:bg-[#0b111d] dark:text-[#edf4ff] dark:hover:border-cyan-400 dark:hover:text-cyan-300"
+              >
+                <span>profile.cv</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={openPrintCv}
+                className="btn-nudge inline-flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-2.5 font-mono text-xs text-[#4b5870] hover:text-[#0a101f] lg:hidden dark:text-[#8496b2] dark:hover:text-[#edf4ff]"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                <span>CV PDF</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Right: Interactive Syntax-Highlighted IDE Window (Zero Tour Photos) */}
+          <div className="xl:col-span-6">
+            <div className="tech-panel tech-brackets overflow-hidden rounded-xl border border-slate-900/12 shadow-lg dark:border-cyan-400/22 dark:shadow-[0_20px_50px_-24px_rgba(6,182,212,0.28)]">
+              <div className="flex items-center justify-between border-b border-slate-900/10 bg-[#e9eff7] px-4 py-2.5 font-mono text-[11px] dark:border-cyan-400/15 dark:bg-[#0e1626]">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-rose-400/80" />
+                  <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+                  <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+                  <span className="ml-1.5 text-[#0a101f] dark:text-[#c9d6ea]">
+                    profile.config.ts
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyCode}
+                  aria-label="Copy profile config"
+                  className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] text-[#4b5870] transition-colors hover:bg-slate-900/5 hover:text-cyan-700 dark:text-[#8496b2] dark:hover:bg-white/5 dark:hover:text-cyan-300"
+                >
+                  {copiedCode ? (
+                    <>
+                      <Check className="h-3 w-3 text-emerald-500" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="overflow-x-auto bg-[#090f1a] p-4 font-mono text-xs leading-6 text-[#c9d6ea]">
+                <div>
+                  <span className="mr-4 select-none text-slate-600">01</span>
+                  <span className="text-cyan-400">export const</span>{" "}
+                  <span className="text-sky-200">developer</span>{" "}
+                  <span className="text-slate-400">= &#123;</span>
+                </div>
+                <div>
+                  <span className="mr-4 select-none text-slate-600">02</span>
+                  <span className="pl-3 text-slate-400">name:</span>{" "}
+                  <span className="text-emerald-300">&quot;{personal.fullName}&quot;</span>,
+                </div>
+                <div>
+                  <span className="mr-4 select-none text-slate-600">03</span>
+                  <span className="pl-3 text-slate-400">program:</span>{" "}
+                  <span className="text-emerald-300">&quot;BSIT @ HCDC&quot;</span>,
+                </div>
+                <div>
+                  <span className="mr-4 select-none text-slate-600">04</span>
+                  <span className="pl-3 text-slate-400">roles:</span>{" "}
+                  <span className="text-amber-200">
+                    [{experience.map((e) => `"${e.role}"`).join(", ")}]
+                  </span>
+                  ,
+                </div>
+                <div>
+                  <span className="mr-4 select-none text-slate-600">05</span>
+                  <span className="pl-3 text-slate-400">stack:</span>{" "}
+                  <span className="text-cyan-300">
+                    [{techStack.map((t) => `"${t.name}"`).join(", ")}]
+                  </span>
+                  ,
+                </div>
+                <div>
+                  <span className="mr-4 select-none text-slate-600">06</span>
+                  <span className="pl-3 text-slate-400">visits:</span>{" "}
+                  <span className="text-emerald-300">
+                    [{tourJournals.map((j) => `"${j.title}"`).join(", ")}]
+                  </span>
+                  ,
+                </div>
+                <div>
+                  <span className="mr-4 select-none text-slate-600">07</span>
+                  <span className="text-slate-400">&#125;;</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Action Row */}
-        <div
-          className="animate-fade-up mt-7 flex flex-wrap items-center gap-2.5"
-          style={{ animationDelay: "90ms" }}
-        >
-          <a
-            href="#visits"
-            className="btn-tactile group inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-[#090b0f] dark:hover:bg-emerald-400"
-          >
-            <span>Explore Tour Visits</span>
-            <ArrowDownRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-          </a>
-
-          <a
-            href="#about"
-            className="btn-nudge inline-flex items-center gap-2 rounded-lg border border-slate-900/12 bg-white px-4 py-2.5 text-xs font-semibold text-[#0d1117] hover:border-emerald-500/60 hover:text-emerald-700 dark:border-white/12 dark:bg-[#0f131a] dark:text-[#f0f6fc] dark:hover:border-emerald-400/60 dark:hover:text-emerald-400"
-          >
-            <span>Profile &amp; CV</span>
-          </a>
-
-          <a
-            href="#contact"
-            className="btn-nudge inline-flex items-center gap-2 rounded-lg border border-slate-900/12 bg-white px-4 py-2.5 text-xs font-semibold text-[#0d1117] hover:border-emerald-500/60 hover:text-emerald-700 dark:border-white/12 dark:bg-[#0f131a] dark:text-[#f0f6fc] dark:hover:border-emerald-400/60 dark:hover:text-emerald-400"
-          >
-            <span>Contact</span>
-          </a>
-
-          <button
-            type="button"
-            onClick={openPrintCv}
-            className="btn-nudge inline-flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-2.5 font-mono text-xs text-[#57606a] hover:text-[#0d1117] lg:hidden dark:text-[#8b949e] dark:hover:text-[#f0f6fc]"
-          >
-            <Printer className="h-3.5 w-3.5" />
-            <span>CV PDF</span>
-          </button>
-        </div>
-
-        {/* 4-Cell Engineering Telemetry Strip (Zero Photos) */}
+        {/* 4-Cell Tech Telemetry HUD Bar (Zero Photos) */}
         <div
           className="animate-fade-up mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4"
-          style={{ animationDelay: "130ms" }}
+          style={{ animationDelay: "110ms" }}
         >
           {telemetryCards.map((card) => (
             <a
               key={card.code}
               href={card.href}
-              className="card-lift tech-panel group rounded-xl border border-slate-900/10 p-4 hover:border-emerald-500/50 dark:border-white/[0.08] dark:hover:border-emerald-400/50"
+              className="card-lift tech-panel group rounded-xl border border-slate-900/10 p-4 hover:border-cyan-500/60 dark:border-cyan-400/15 dark:hover:border-cyan-400/60"
             >
-              <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-[#57606a] uppercase dark:text-[#8b949e]">
-                <span>{card.code}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-500 group-hover:opacity-100" />
+              <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-[#4b5870] uppercase dark:text-[#8496b2]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-500/70 transition-colors group-hover:bg-cyan-400" />
+                  {card.code}
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-400 group-hover:opacity-100" />
               </div>
-              <div className="mt-2 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight text-[#0d1117] transition-colors group-hover:text-emerald-700 dark:text-[#f0f6fc] dark:group-hover:text-emerald-400">
+              <div className="mt-2 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight text-[#0a101f] transition-colors group-hover:text-cyan-700 dark:text-[#edf4ff] dark:group-hover:text-cyan-300">
                 {card.value}
               </div>
-              <div className="mt-0.5 text-xs text-[#57606a] dark:text-[#8b949e]">
+              <div className="mt-0.5 font-mono text-[11px] text-[#4b5870] dark:text-[#8496b2]">
                 {card.detail}
               </div>
             </a>

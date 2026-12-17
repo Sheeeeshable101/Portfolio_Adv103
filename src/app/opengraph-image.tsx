@@ -18,10 +18,10 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          backgroundColor: "#090b0f",
-          color: "#f0f6fc",
+          backgroundColor: "#05080f",
+          color: "#edf4ff",
           fontFamily: "monospace",
-          border: "10px solid #10b981",
+          border: "8px solid #06b6d4",
         }}
       >
         <div
@@ -31,11 +31,11 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
             fontSize: "20px",
             letterSpacing: "0.1em",
-            color: "#8b949e",
+            color: "#8496b2",
           }}
         >
-          <span style={{ fontWeight: 700, color: "#34d399" }}>
-            ~/portfolio/{personal.brandMark.toLowerCase()}
+          <span style={{ fontWeight: 700, color: "#22d3ee" }}>
+            SYS://PORTFOLIO/{personal.brandMark}
           </span>
           <span>{personal.shortLocation}</span>
         </div>
@@ -52,10 +52,10 @@ export default function OpenGraphImage() {
               fontSize: "22px",
               fontWeight: 600,
               letterSpacing: "0.12em",
-              color: "#10b981",
+              color: "#22d3ee",
             }}
           >
-            BSIT STUDENT · ASPIRING DEVELOPER
+            &gt; BSIT STUDENT · ASPIRING DEVELOPER
           </div>
           <div
             style={{
@@ -63,7 +63,7 @@ export default function OpenGraphImage() {
               fontWeight: 800,
               lineHeight: 1.04,
               letterSpacing: "-0.03em",
-              color: "#f0f6fc",
+              color: "#edf4ff",
               fontFamily: "sans-serif",
             }}
           >
@@ -72,7 +72,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "24px",
-              color: "#8b949e",
+              color: "#8496b2",
               fontFamily: "sans-serif",
             }}
           >
@@ -86,13 +86,13 @@ export default function OpenGraphImage() {
             alignItems: "center",
             justifyContent: "space-between",
             paddingTop: "24px",
-            borderTop: "2px solid rgba(240,246,252,0.12)",
+            borderTop: "2px solid rgba(34,211,238,0.22)",
             fontSize: "18px",
-            color: "#8b949e",
+            color: "#8496b2",
           }}
         >
           <span>Holy Cross of Davao College</span>
-          <span>toongadv103.vercel.app</span>
+          <span style={{ color: "#34d399" }}>● ONLINE · toongadv103.vercel.app</span>
         </div>
       </div>
     ),

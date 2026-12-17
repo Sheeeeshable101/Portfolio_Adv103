@@ -11,18 +11,18 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-14 sm:px-8 lg:px-12 dark:border-white/[0.08]"
+      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-14 sm:px-8 lg:px-12 dark:border-cyan-400/14"
     >
       <div className="mx-auto max-w-4xl">
         <RevealOnScroll>
           <SectionHeading
             index="02"
-            label="Tech Stack"
+            label="tech_stack.3d"
             title="Technical Skills"
-            description="Core technologies and tools used in web and systems coursework."
+            description="Interactive 3D modules for core languages and tools."
             aside={
-              <span className="font-mono text-xs text-[#57606a] dark:text-[#8b949e]">
-                {String(techStack.length).padStart(2, "0")} MODULES
+              <span className="font-mono text-xs text-cyan-700 dark:text-cyan-400">
+                {String(techStack.length).padStart(2, "0")} MODULES_LOADED
               </span>
             }
           />

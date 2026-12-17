@@ -50,7 +50,7 @@ export function SiteShell({ children }: SiteShellProps) {
       } catch {
         // Ignore storage restrictions
       }
-      notify(next === "dark" ? "Dark mode enabled" : "Light mode enabled");
+      notify(next === "dark" ? "Dark tech mode enabled" : "Light mode enabled");
       return next;
     });
   }, [notify]);
@@ -81,13 +81,12 @@ export function SiteShell({ children }: SiteShellProps) {
     <PortfolioContext.Provider value={contextValue}>
       <div
         id="top"
-        className="relative min-h-screen bg-[#f6f8fa] text-[#0d1117] transition-colors duration-300 dark:bg-[#090b0f] dark:text-[#f0f6fc]"
+        className="relative min-h-screen bg-[#f3f6fb] text-[#0a101f] transition-colors duration-300 dark:bg-[#05080f] dark:text-[#edf4ff]"
       >
         <LoadingScreen />
         <ScrollProgressBar />
 
-        {/* Scalable Split-Pane Engineering Workspace */}
-        <div className="mx-auto flex min-h-screen max-w-[1400px] flex-col lg:flex-row">
+        <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col lg:flex-row">
           <SidebarNav
             theme={theme}
             onToggleTheme={toggleTheme}
@@ -122,8 +121,8 @@ export function SiteShell({ children }: SiteShellProps) {
             aria-live="polite"
             className="no-print animate-fade-up fixed bottom-6 left-1/2 z-[80] -translate-x-1/2"
           >
-            <div className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/35 bg-[#0f131a] px-4 py-2 font-mono text-xs text-white shadow-xl dark:bg-[#f0f6fc] dark:text-[#090b0f]">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
+            <div className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/40 bg-[#0b111d] px-4 py-2 font-mono text-xs text-white shadow-xl dark:bg-[#edf4ff] dark:text-[#05080f]">
+              <CheckCircle2 className="h-3.5 w-3.5 text-cyan-400 dark:text-cyan-700" />
               <span>{toast}</span>
             </div>
           </div>

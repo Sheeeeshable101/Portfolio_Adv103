@@ -135,7 +135,7 @@ export function CommandPalette({
       {
         id: "act-print-cv",
         group: "Actions",
-        label: "Print / Save CV (PDF)",
+        label: "Export / Print CV (PDF)",
         hint: "PDF",
         keywords: "print pdf cv resume export download",
         perform: () => {
@@ -236,8 +236,8 @@ export function CommandPalette({
 
   const renderIcon = (action: CommandAction, selected: boolean) => {
     const cls = selected
-      ? "h-4 w-4 text-[#090b0f]"
-      : "h-4 w-4 text-emerald-600 dark:text-emerald-400";
+      ? "h-4 w-4 text-[#05080f]"
+      : "h-4 w-4 text-cyan-600 dark:text-cyan-400";
     if (action.id === "sec-top") return <Home className={cls} />;
     if (action.id === "sec-about") return <User className={cls} />;
     if (action.id === "sec-skills") return <Code2 className={cls} />;
@@ -249,7 +249,7 @@ export function CommandPalette({
     if (action.id === "act-print-cv") return <Printer className={cls} />;
     if (action.id === "pref-theme") {
       return theme === "dark" ? (
-        <Sun className={selected ? "h-4 w-4 text-[#090b0f]" : "h-4 w-4 text-amber-300"} />
+        <Sun className={selected ? "h-4 w-4 text-[#05080f]" : "h-4 w-4 text-amber-300"} />
       ) : (
         <Moon className={cls} />
       );
@@ -262,15 +262,15 @@ export function CommandPalette({
       role="dialog"
       aria-modal="true"
       aria-label="Quick command palette"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#090b0f]/75 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#05080f]/75 px-4 pt-[12vh] backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="animate-modal-3d w-full max-w-lg overflow-hidden rounded-xl border border-slate-900/15 bg-white shadow-2xl dark:border-white/15 dark:bg-[#0f131a]"
+        className="animate-modal-3d w-full max-w-lg overflow-hidden rounded-xl border border-cyan-500/25 bg-white shadow-2xl dark:border-cyan-400/25 dark:bg-[#0b111d]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-slate-900/10 px-4 py-3.5 dark:border-white/10">
-          <Search className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+        <div className="flex items-center gap-3 border-b border-slate-900/10 px-4 py-3.5 dark:border-cyan-400/15">
+          <Search className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
           <input
             ref={inputRef}
             type="text"
@@ -279,14 +279,14 @@ export function CommandPalette({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Jump to a section or command..."
-            className="w-full bg-transparent font-mono text-xs text-[#0d1117] placeholder:text-[#57606a]/65 focus:outline-none dark:text-[#f0f6fc] dark:placeholder:text-[#8b949e]/65"
+            placeholder="> Run command or jump to section..."
+            className="w-full bg-transparent font-mono text-xs text-[#0a101f] placeholder:text-[#4b5870]/65 focus:outline-none dark:text-[#edf4ff] dark:placeholder:text-[#8496b2]/65"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close palette"
-            className="rounded-md p-1 text-[#57606a] hover:bg-slate-100 hover:text-[#0d1117] dark:text-[#8b949e] dark:hover:bg-white/10 dark:hover:text-white"
+            className="rounded-md p-1 text-[#4b5870] hover:bg-slate-100 hover:text-[#0a101f] dark:text-[#8496b2] dark:hover:bg-white/10 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -294,7 +294,7 @@ export function CommandPalette({
 
         <div className="max-h-80 overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <div className="py-10 text-center font-mono text-xs text-[#57606a] dark:text-[#8b949e]">
+            <div className="py-10 text-center font-mono text-xs text-[#4b5870] dark:text-[#8496b2]">
               No matches for &ldquo;{query}&rdquo;
             </div>
           ) : (
@@ -308,8 +308,8 @@ export function CommandPalette({
                   onClick={action.perform}
                   className={`flex w-full items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors ${
                     isSelected
-                      ? "bg-emerald-500 font-medium text-[#090b0f]"
-                      : "text-[#0d1117] hover:bg-slate-900/[0.04] dark:text-[#c9d1d9] dark:hover:bg-white/[0.05]"
+                      ? "bg-cyan-400 font-medium text-[#05080f]"
+                      : "text-[#0a101f] hover:bg-slate-900/[0.04] dark:text-[#c9d6ea] dark:hover:bg-cyan-400/[0.08]"
                   }`}
                 >
                   <span className="flex items-center gap-3">
@@ -318,7 +318,7 @@ export function CommandPalette({
                   </span>
                   <span
                     className={`font-mono text-[11px] ${
-                      isSelected ? "text-[#090b0f]/75" : "text-[#57606a] dark:text-[#8b949e]"
+                      isSelected ? "text-[#05080f]/75" : "text-[#4b5870] dark:text-[#8496b2]"
                     }`}
                   >
                     {action.hint}
@@ -329,13 +329,13 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-900/10 bg-[#f6f8fa] px-4 py-2 font-mono text-[10px] text-[#57606a] dark:border-white/10 dark:bg-[#090b0f] dark:text-[#8b949e]">
+        <div className="flex items-center justify-between border-t border-slate-900/10 bg-[#f3f6fb] px-4 py-2 font-mono text-[10px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#05080f] dark:text-[#8496b2]">
           <div className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
-            <span>↵ Select</span>
+            <span>↵ Execute</span>
             <span>ESC Close</span>
           </div>
-          <span>~/toong</span>
+          <span className="text-cyan-700 dark:text-cyan-400">TOONG.DEV</span>
         </div>
       </div>
     </div>
