@@ -22,7 +22,7 @@ export function SkillsSection() {
             description="Interactive 3D cards showcasing core technologies and tools."
             aside={
               <span className="text-xs font-semibold text-cyan-700 dark:text-cyan-400">
-                {techStack.length} Core Technologies
+                My {techStack.length} confident tech stack
               </span>
             }
           />
