@@ -11,9 +11,9 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-14 sm:px-8 lg:px-12 dark:border-cyan-400/14"
+      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-12 sm:px-8 sm:py-16 lg:scroll-mt-4 lg:px-10 xl:px-12 dark:border-cyan-400/14"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <RevealOnScroll>
           <SectionHeading
             index="02"

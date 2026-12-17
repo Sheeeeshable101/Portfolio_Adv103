@@ -29,9 +29,9 @@ export function TourCertificatesSection() {
   return (
     <section
       id="certificate"
-      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-14 sm:px-8 lg:px-12 dark:border-cyan-400/14"
+      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-12 sm:px-8 sm:py-16 lg:scroll-mt-4 lg:px-10 xl:px-12 dark:border-cyan-400/14"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <RevealOnScroll>
           <SectionHeading
             index="05"
@@ -58,7 +58,7 @@ export function TourCertificatesSection() {
                     <img
                       src={cert.image}
                       alt={cert.title}
-                      className="max-h-[420px] w-full rounded-lg border border-slate-900/10 bg-white object-contain shadow-md transition-transform duration-500 ease-out group-hover:scale-[1.015] dark:border-white/15"
+                      className="max-h-[380px] w-full rounded-lg border border-slate-900/10 bg-white object-contain shadow-md transition-transform duration-500 ease-out group-hover:scale-[1.015] dark:border-white/15"
                     />
                     <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-md bg-cyan-500 px-2.5 py-1.5 font-mono text-[10px] font-semibold text-[#05080f] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                       <Expand className="h-3 w-3" />

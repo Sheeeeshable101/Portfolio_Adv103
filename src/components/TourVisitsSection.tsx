@@ -38,9 +38,9 @@ export function TourVisitsSection() {
   return (
     <section
       id="visits"
-      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-14 sm:px-8 lg:px-12 dark:border-cyan-400/14"
+      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-12 sm:px-8 sm:py-16 lg:scroll-mt-4 lg:px-10 xl:px-12 dark:border-cyan-400/14"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <RevealOnScroll>
           <SectionHeading
             index="04"
@@ -91,16 +91,18 @@ export function TourVisitsSection() {
         </RevealOnScroll>
 
         {/* Scalable Visit Log Panels */}
-        <div className="space-y-12">
+        <div className="space-y-10">
           {visibleVisits.map((entry, visitIdx) => {
             const learningGridCols =
-              entry.learnings.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
+              entry.learnings.length === 3
+                ? "md:grid-cols-2 xl:grid-cols-3"
+                : "md:grid-cols-2";
 
             return (
               <article
                 key={entry.id}
                 id={entry.id}
-                className="tech-panel tech-brackets scroll-mt-20 overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/20"
+                className="tech-panel tech-brackets scroll-mt-20 overflow-hidden rounded-xl border border-slate-900/10 lg:scroll-mt-6 dark:border-cyan-400/20"
               >
                 {/* Terminal Window Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/10 bg-[#e9eff7] px-5 py-2.5 font-mono text-[11px] dark:border-cyan-400/15 dark:bg-[#0e1626]">
@@ -180,8 +182,8 @@ export function TourVisitsSection() {
                   )}
 
                   {/* 2. Overview & Personal Reflection */}
-                  <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-                    <div className="rounded-xl border border-slate-900/8 bg-[#f3f6fb] p-5 lg:col-span-5 dark:border-cyan-400/12 dark:bg-[#070c16]">
+                  <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
+                    <div className="rounded-xl border border-slate-900/8 bg-[#f3f6fb] p-5 md:col-span-5 dark:border-cyan-400/12 dark:bg-[#070c16]">
                       <div className="font-mono text-[10px] font-semibold tracking-[0.14em] text-cyan-700 uppercase dark:text-cyan-400">
                         &gt; overview
                       </div>
@@ -222,7 +224,7 @@ export function TourVisitsSection() {
                       )}
                     </div>
 
-                    <div className="relative overflow-hidden rounded-xl border border-slate-900/8 bg-[#f3f6fb] p-5 lg:col-span-7 dark:border-cyan-400/12 dark:bg-[#070c16]">
+                    <div className="relative overflow-hidden rounded-xl border border-slate-900/8 bg-[#f3f6fb] p-5 md:col-span-7 dark:border-cyan-400/12 dark:bg-[#070c16]">
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-cyan-600 dark:bg-cyan-400"

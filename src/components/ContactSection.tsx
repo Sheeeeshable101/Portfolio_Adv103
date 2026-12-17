@@ -245,9 +245,9 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-16 px-5 py-14 sm:px-8 lg:px-12"
+      className="scroll-mt-16 px-5 py-12 sm:px-8 sm:py-16 lg:scroll-mt-4 lg:px-10 xl:px-12"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <RevealOnScroll>
           <SectionHeading
             index="07"
@@ -257,10 +257,10 @@ export function ContactSection() {
           />
         </RevealOnScroll>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* Direct Channels */}
           <div className="lg:col-span-5">
-            <div className="tech-panel overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/18">
+            <div className="tech-panel flex h-full flex-col overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/18">
               <div className="flex items-center justify-between border-b border-slate-900/8 bg-[#e9eff7] px-5 py-3 font-mono text-[11px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#0e1626] dark:text-[#8496b2]">
                 <span>direct_channels.cfg</span>
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -338,7 +338,7 @@ export function ContactSection() {
 
           {/* Terminal Form Panel */}
           <div className="lg:col-span-7">
-            <div className="tech-panel tech-brackets overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/20">
+            <div className="tech-panel tech-brackets flex h-full flex-col overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/20">
               <div className="flex items-center justify-between border-b border-slate-900/8 bg-[#e9eff7] px-5 py-3 font-mono text-[11px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#0e1626] dark:text-[#8496b2]">
                 <span>$ ./send_message.sh --to {personal.email}</span>
               </div>

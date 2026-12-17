@@ -42,9 +42,9 @@ export function TourDocumentsSection() {
   return (
     <section
       id="documents"
-      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-14 sm:px-8 lg:px-12 dark:border-cyan-400/14"
+      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-12 sm:px-8 sm:py-16 lg:scroll-mt-4 lg:px-10 xl:px-12 dark:border-cyan-400/14"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <RevealOnScroll>
           <SectionHeading
             index="06"
@@ -84,7 +84,7 @@ export function TourDocumentsSection() {
           />
         </RevealOnScroll>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filteredDocs.map((doc, idx) => (
             <article
               key={doc.id}

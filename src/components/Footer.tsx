@@ -8,8 +8,8 @@ export function Footer() {
   const { personal } = portfolioData;
 
   return (
-    <footer className="no-print border-t border-slate-900/10 px-5 py-7 sm:px-8 lg:px-12 dark:border-cyan-400/14">
-      <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 sm:flex-row">
+    <footer className="no-print border-t border-slate-900/10 px-5 py-6 sm:px-8 lg:px-10 xl:px-12 dark:border-cyan-400/14">
+      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 sm:flex-row">
         <p className="font-mono text-xs text-[#4b5870] dark:text-[#8496b2]">
           <span className="text-cyan-700 dark:text-cyan-400">$</span> © {new Date().getFullYear()} {personal.fullName} · {personal.shortLocation}
         </p>
