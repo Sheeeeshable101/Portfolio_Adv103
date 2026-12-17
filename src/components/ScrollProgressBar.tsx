@@ -29,10 +29,10 @@ export function ScrollProgressBar() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent"
+      className="no-print pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent"
     >
       <div
-        className="h-full bg-gradient-to-r from-sky-600 via-sky-500 to-emerald-500 transition-[width] duration-100 ease-out dark:from-sky-400 dark:via-cyan-400 dark:to-emerald-400"
+        className="h-full bg-sky-600 transition-[width] duration-100 ease-out dark:bg-sky-400"
         style={{ width: `${percent}%` }}
       />
     </div>

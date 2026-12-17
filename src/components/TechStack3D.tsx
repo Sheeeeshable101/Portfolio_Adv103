@@ -4,8 +4,6 @@ import { useRef, useState } from "react";
 import type { TechStackItem } from "@/data/portfolio";
 
 interface TechTheme {
-  accentHex: string;
-  glowRgba: string;
   pedestalBg: string;
   pedestalEdge: string;
   badgeRing: string;
@@ -13,43 +11,28 @@ interface TechTheme {
 
 const TECH_THEMES: Record<string, TechTheme> = {
   HTML: {
-    accentHex: "#E44D26",
-    glowRgba: "rgba(228, 77, 38, 0.3)",
-    pedestalBg: "linear-gradient(155deg, rgba(255,255,255,0.96) 0%, rgba(255,241,235,0.95) 100%)",
-    pedestalEdge:
-      "0 4px 0 #c9411e, 0 7px 0 #942b11, 0 14px 24px -6px rgba(228, 77, 38, 0.42)",
-    badgeRing: "rgba(228, 77, 38, 0.5)",
+    pedestalBg: "#fff6f2",
+    pedestalEdge: "0 4px 0 #d94a24, 0 7px 0 #9f3013, 0 12px 18px -6px rgba(15, 23, 42, 0.28)",
+    badgeRing: "rgba(228, 77, 38, 0.45)",
   },
   CSS: {
-    accentHex: "#1572B6",
-    glowRgba: "rgba(21, 114, 182, 0.3)",
-    pedestalBg: "linear-gradient(155deg, rgba(255,255,255,0.96) 0%, rgba(235,247,255,0.95) 100%)",
-    pedestalEdge:
-      "0 4px 0 #13629c, 0 7px 0 #0c446e, 0 14px 24px -6px rgba(21, 114, 182, 0.42)",
-    badgeRing: "rgba(21, 114, 182, 0.5)",
+    pedestalBg: "#f2f8ff",
+    pedestalEdge: "0 4px 0 #1566a3, 0 7px 0 #0d4570, 0 12px 18px -6px rgba(15, 23, 42, 0.28)",
+    badgeRing: "rgba(21, 114, 182, 0.45)",
   },
   JavaScript: {
-    accentHex: "#EAB308",
-    glowRgba: "rgba(234, 179, 8, 0.3)",
-    pedestalBg: "linear-gradient(155deg, #fef08a 0%, #f7df1e 100%)",
-    pedestalEdge:
-      "0 4px 0 #ca8a04, 0 7px 0 #854d0e, 0 14px 24px -6px rgba(234, 179, 8, 0.42)",
-    badgeRing: "rgba(234, 179, 8, 0.55)",
+    pedestalBg: "#f7df1e",
+    pedestalEdge: "0 4px 0 #ca9a04, 0 7px 0 #8a6404, 0 12px 18px -6px rgba(15, 23, 42, 0.26)",
+    badgeRing: "rgba(234, 179, 8, 0.5)",
   },
   "C++": {
-    accentHex: "#00599C",
-    glowRgba: "rgba(0, 89, 156, 0.32)",
-    pedestalBg: "linear-gradient(155deg, rgba(255,255,255,0.96) 0%, rgba(235,244,255,0.95) 100%)",
-    pedestalEdge:
-      "0 4px 0 #004780, 0 7px 0 #002d54, 0 14px 24px -6px rgba(0, 89, 156, 0.45)",
-    badgeRing: "rgba(0, 89, 156, 0.55)",
+    pedestalBg: "#f2f7fc",
+    pedestalEdge: "0 4px 0 #004b87, 0 7px 0 #003059, 0 12px 18px -6px rgba(15, 23, 42, 0.28)",
+    badgeRing: "rgba(0, 89, 156, 0.45)",
   },
   GitHub: {
-    accentHex: "#64748B",
-    glowRgba: "rgba(100, 116, 139, 0.28)",
-    pedestalBg: "linear-gradient(155deg, #2b313c 0%, #161b22 65%, #0d1117 100%)",
-    pedestalEdge:
-      "0 4px 0 #090c10, 0 7px 0 #030507, 0 14px 24px -6px rgba(15, 23, 42, 0.52)",
+    pedestalBg: "#181d25",
+    pedestalEdge: "0 4px 0 #0d1016, 0 7px 0 #05070a, 0 12px 18px -6px rgba(15, 23, 42, 0.35)",
     badgeRing: "rgba(148, 163, 184, 0.45)",
   },
 };
@@ -58,11 +41,7 @@ function TechLogoSvg({ name }: { name: string }) {
   switch (name) {
     case "HTML":
       return (
-        <svg
-          viewBox="0 0 128 128"
-          className="h-9 w-9 drop-shadow-[0_4px_5px_rgba(0,0,0,0.32)]"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 128 128" className="h-9 w-9" aria-hidden="true">
           <path
             fill="#E44D26"
             d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"
@@ -83,11 +62,7 @@ function TechLogoSvg({ name }: { name: string }) {
       );
     case "CSS":
       return (
-        <svg
-          viewBox="0 0 128 128"
-          className="h-9 w-9 drop-shadow-[0_4px_5px_rgba(0,0,0,0.32)]"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 128 128" className="h-9 w-9" aria-hidden="true">
           <path
             fill="#1572B6"
             d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"
@@ -108,11 +83,7 @@ function TechLogoSvg({ name }: { name: string }) {
       );
     case "JavaScript":
       return (
-        <svg
-          viewBox="0 0 64 64"
-          className="h-9 w-9 drop-shadow-[0_2px_3px_rgba(0,0,0,0.2)]"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 64 64" className="h-9 w-9" aria-hidden="true">
           <rect width="64" height="64" rx="10" fill="#F7DF1E" />
           <path
             d="M36.8 49.4c1.3 2.1 3 3.7 6 3.7 2.5 0 4.1-1.3 4.1-3 0-2.1-1.7-2.8-4.5-4l-1.5-.7c-4.4-1.9-7.4-4.2-7.4-9.2 0-4.6 3.5-8.1 8.9-8.1 3.9 0 6.7 1.3 8.7 4.9l-4.7 3c-1-1.9-2.2-2.6-4-2.6-1.8 0-3 1.2-3 2.6 0 1.8 1.2 2.6 3.8 3.7l1.5.7c5.2 2.2 8.2 4.5 8.2 9.6 0 5.5-4.3 8.5-10.1 8.5-5.7 0-9.3-2.7-11.1-6.2l5.1-2.9zm-21.5.5c1 1.7 1.9 3.2 4 3.2 2 0 3.3-.8 3.3-3.9V28.7h6.2v20.6c0 6.3-3.7 9.1-9 9.1-4.8 0-7.7-2.5-9.1-5.5l4.6-3z"
@@ -122,11 +93,7 @@ function TechLogoSvg({ name }: { name: string }) {
       );
     case "C++":
       return (
-        <svg
-          viewBox="0 0 128 128"
-          className="h-9 w-9 drop-shadow-[0_4px_5px_rgba(0,0,0,0.34)]"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 128 128" className="h-9 w-9" aria-hidden="true">
           <path
             fill="#659AD2"
             d="M115.4 30.7L67.1 2.9c-.8-.5-1.9-.7-3.1-.7-1.2 0-2.3.3-3.1.7l-48 27.9c-1.7 1-2.9 3.5-2.9 5.4v55.7c0 1.1.2 2.4 1 3.5l106.8-62c-.6-1.2-1.5-2.1-2.4-2.7z"
@@ -151,11 +118,7 @@ function TechLogoSvg({ name }: { name: string }) {
       );
     case "GitHub":
       return (
-        <svg
-          viewBox="0 0 24 24"
-          className="h-9 w-9 fill-white drop-shadow-[0_4px_5px_rgba(0,0,0,0.45)]"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 24 24" className="h-9 w-9 fill-white" aria-hidden="true">
           <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
         </svg>
       );
@@ -170,7 +133,7 @@ function TechLogoSvg({ name }: { name: string }) {
 
 function TechStack3DCard({ item, index }: { item: TechStackItem; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, active: false });
 
   const theme = TECH_THEMES[item.name] ?? TECH_THEMES.GitHub;
 
@@ -179,20 +142,15 @@ function TechStack3DCard({ item, index }: { item: TechStackItem; index: number }
     if (!rect) return;
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    // Smooth 3D tilt angle (-13deg to +13deg)
-    const ry = (px - 0.5) * 24;
-    const rx = (0.5 - py) * 24;
     setTilt({
-      rx,
-      ry,
-      gx: px * 100,
-      gy: py * 100,
+      rx: (0.5 - py) * 20,
+      ry: (px - 0.5) * 20,
       active: true,
     });
   };
 
   const handleMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+    setTilt({ rx: 0, ry: 0, active: false });
   };
 
   return (
@@ -204,71 +162,44 @@ function TechStack3DCard({ item, index }: { item: TechStackItem; index: number }
         style={{
           transformStyle: "preserve-3d",
           transform: tilt.active
-            ? `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(-6px)`
+            ? `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(-5px)`
             : "rotateX(0deg) rotateY(0deg) translateY(0px)",
           boxShadow: tilt.active
-            ? `0 22px 38px -14px ${theme.glowRgba}, 0 8px 18px -10px rgba(0, 0, 0, 0.25)`
+            ? "0 18px 30px -16px rgba(15, 23, 42, 0.25)"
             : undefined,
           borderColor: tilt.active ? theme.badgeRing : undefined,
           transition: tilt.active
             ? "transform 90ms ease-out, box-shadow 220ms ease, border-color 220ms ease"
-            : "transform 460ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms ease, border-color 280ms ease",
+            : "transform 440ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms ease, border-color 260ms ease",
         }}
-        className="group relative flex flex-col items-center rounded-2xl border border-zinc-900/12 bg-white px-4 pt-6 pb-5 text-center shadow-sm select-none dark:border-white/12 dark:bg-[#101217]"
+        className="surface-card group relative flex flex-col items-center rounded-2xl border border-slate-900/10 px-4 pt-6 pb-5 text-center select-none dark:border-white/10"
       >
-        {/* Dynamic specular glare overlay */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl transition-opacity duration-300"
-          style={{
-            opacity: tilt.active ? 1 : 0,
-            background: `radial-gradient(180px circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.22), transparent 65%)`,
-          }}
-        />
-
-        {/* Ambient brand glow behind pedestal */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-4 h-14 w-14 rounded-full blur-xl transition-opacity duration-300"
-          style={{
-            backgroundColor: theme.accentHex,
-            opacity: tilt.active ? 0.32 : 0.14,
-            transform: "translateZ(4px)",
-          }}
-        />
-
-        {/* Sculpted 3D Keycap Pedestal floating off the card */}
+        {/* Sculpted 3D Keycap Pedestal */}
         <div
           style={{
-            transform: tilt.active ? "translateZ(36px) scale(1.07)" : "translateZ(20px)",
+            transform: tilt.active ? "translateZ(34px) scale(1.06)" : "translateZ(18px)",
             transformStyle: "preserve-3d",
-            background: theme.pedestalBg,
+            backgroundColor: theme.pedestalBg,
             boxShadow: theme.pedestalEdge,
             animationDelay: `${index * 380}ms`,
             transition:
-              "transform 340ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 340ms ease",
+              "transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease",
           }}
-          className={`relative mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/30 ${
+          className={`relative mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-black/10 ${
             tilt.active ? "" : "animate-float-3d"
           }`}
         >
-          {/* Top glossy bevel reflection */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-1 top-1 h-5 rounded-t-xl bg-gradient-to-b from-white/40 to-transparent"
-          />
-          {/* Floating inner logo layer */}
           <div style={{ transform: "translateZ(14px)" }} className="relative z-10">
             <TechLogoSvg name={item.name} />
           </div>
         </div>
 
-        {/* Floating Typography Layer */}
-        <div style={{ transform: "translateZ(16px)" }} className="relative z-10">
-          <div className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+        {/* Typography */}
+        <div style={{ transform: "translateZ(14px)" }} className="relative z-10">
+          <div className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-slate-950 dark:text-white">
             {item.name}
           </div>
-          <div className="mt-0.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+          <div className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
             {item.category}
           </div>
         </div>

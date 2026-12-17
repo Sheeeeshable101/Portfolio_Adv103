@@ -25,9 +25,7 @@ const pageTitle = [portfolioData.personal.fullName, portfolioData.personal.role]
   .filter(Boolean)
   .join(" — ") || portfolioData.personal.brandMark;
 
-const pageDescription =
-  portfolioData.personal.subheadline ||
-  "BSIT Portfolio & Davao Educational Tour archive featuring Jairosoft Inc. and PLDT VITRO Inc.";
+const pageDescription = portfolioData.personal.subheadline;
 
 export const metadata: Metadata = {
   metadataBase: new URL(portfolioData.siteUrl),
@@ -57,12 +55,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f6fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#06080f" },
+    { media: "(prefers-color-scheme: light)", color: "#f8f9fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0c10" },
   ],
 };
 
-// Defaults to rich Midnight Tech Dark on first visit, while respecting saved Light/Dark preference
 const THEME_INIT_SCRIPT = `
 (function() {
   try {
@@ -92,7 +89,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-[#f4f6fb] text-slate-950 antialiased dark:bg-[#06080f] dark:text-slate-100">
+      <body className="min-h-screen bg-[#f8f9fb] text-slate-900 antialiased dark:bg-[#0a0c10] dark:text-slate-100">
         {children}
       </body>
     </html>

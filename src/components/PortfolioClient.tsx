@@ -11,10 +11,8 @@ import { Navbar } from "./Navbar";
 import { PrintCvModal } from "./PrintCvModal";
 import { ScrollProgressBar } from "./ScrollProgressBar";
 import { SectionRail } from "./SectionRail";
-import { TechMarquee } from "./TechMarquee";
 import { TourCertificatesSection } from "./TourCertificatesSection";
 import { TourDocumentsSection } from "./TourDocumentsSection";
-import { TourJourneySection } from "./TourJourneySection";
 import { TourJournalsSection } from "./TourJournalsSection";
 
 export function PortfolioClient() {
@@ -53,7 +51,7 @@ export function PortfolioClient() {
       } catch {
         // Ignore storage restrictions
       }
-      notify(next === "dark" ? "Switched to Midnight Dark mode" : "Switched to Studio Light mode");
+      notify(next === "dark" ? "Dark mode enabled" : "Light mode enabled");
       return next;
     });
   }, [notify]);
@@ -70,23 +68,7 @@ export function PortfolioClient() {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#f4f6fb] text-slate-950 transition-colors duration-300 dark:bg-[#06080f] dark:text-slate-100">
-      {/* Subtle Ambient Aurora Backdrop */}
-      <div
-        aria-hidden="true"
-        className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden"
-      >
-        <div className="animate-aurora absolute -top-44 left-[12%] h-[520px] w-[520px] rounded-full bg-sky-500/14 blur-[130px] dark:bg-sky-500/18" />
-        <div
-          className="animate-aurora absolute top-[28%] -right-32 h-[480px] w-[480px] rounded-full bg-indigo-500/12 blur-[140px] dark:bg-indigo-500/16"
-          style={{ animationDelay: "3.5s" }}
-        />
-        <div
-          className="animate-aurora absolute -bottom-40 left-[22%] h-[420px] w-[420px] rounded-full bg-emerald-500/10 blur-[130px] dark:bg-emerald-500/12"
-          style={{ animationDelay: "7s" }}
-        />
-      </div>
-
+    <div className="relative min-h-screen overflow-x-clip bg-[#f8f9fb] text-slate-900 transition-colors duration-300 dark:bg-[#0a0c10] dark:text-slate-100">
       <LoadingScreen />
       <ScrollProgressBar />
       <SectionRail />
@@ -99,9 +81,7 @@ export function PortfolioClient() {
 
       <main className="no-print relative z-10">
         <HeroSection onOpenPrintCv={() => setPrintCvOpen(true)} />
-        <TechMarquee />
         <AboutSection onOpenPrintCv={() => setPrintCvOpen(true)} />
-        <TourJourneySection />
         <TourJournalsSection />
         <TourCertificatesSection />
         <TourDocumentsSection />
@@ -122,14 +102,14 @@ export function PortfolioClient() {
         onNotify={notify}
       />
 
-      {/* Floating Toast Notification */}
+      {/* Toast Notification */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
           className="no-print animate-fade-up fixed bottom-6 left-1/2 z-[80] -translate-x-1/2"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-slate-950/92 px-4 py-2 font-mono text-xs text-white shadow-xl backdrop-blur-md dark:border-emerald-400/35 dark:bg-white/95 dark:text-slate-950">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-slate-950 px-4 py-2 font-mono text-xs text-white shadow-lg dark:border-white/15 dark:bg-white dark:text-slate-950">
             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
             <span>{toast}</span>
           </div>

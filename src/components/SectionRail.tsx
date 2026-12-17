@@ -4,10 +4,9 @@ import { useEffect, useState } from "react";
 
 const RAIL_SECTIONS = [
   { id: "top", label: "Home" },
-  { id: "about", label: "Profile & CV" },
-  { id: "journey", label: "Tour Route" },
+  { id: "about", label: "About" },
   { id: "jairosoft", label: "Jairosoft" },
-  { id: "pldt", label: "PLDT VITRO" },
+  { id: "pldt", label: "PLDT" },
   { id: "certificates", label: "Certificate" },
   { id: "documents", label: "Documents" },
   { id: "contact", label: "Contact" },
@@ -53,7 +52,7 @@ export function SectionRail() {
             <span
               className={`rounded-full px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase transition-all duration-200 ${
                 isActive
-                  ? "bg-sky-500/15 text-sky-600 opacity-100 dark:text-sky-300"
+                  ? "bg-sky-600/12 text-sky-700 opacity-100 dark:bg-sky-400/15 dark:text-sky-300"
                   : "translate-x-2 text-slate-500 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 dark:text-slate-400"
               }`}
             >
@@ -62,8 +61,8 @@ export function SectionRail() {
             <span
               className={`block rounded-full transition-all duration-300 ${
                 isActive
-                  ? "h-6 w-1.5 bg-gradient-to-b from-sky-500 to-indigo-500 shadow-[0_0_12px_rgba(56,189,248,0.6)]"
-                  : "h-2 w-1.5 bg-slate-300 group-hover:bg-sky-500 dark:bg-white/20 dark:group-hover:bg-sky-400"
+                  ? "h-6 w-1.5 bg-sky-600 dark:bg-sky-400"
+                  : "h-2 w-1.5 bg-slate-300 group-hover:bg-sky-600 dark:bg-white/20 dark:group-hover:bg-sky-400"
               }`}
             />
           </a>
