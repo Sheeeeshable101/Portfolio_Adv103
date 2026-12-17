@@ -31,7 +31,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-12 sm:px-8 sm:py-16 lg:scroll-mt-4 lg:px-10 xl:px-12 dark:border-cyan-400/14"
+      className="scroll-mt-16 border-b border-slate-900/10 px-5 py-10 sm:px-8 sm:py-12 lg:scroll-mt-4 lg:px-10 xl:px-12 dark:border-cyan-400/14"
     >
       <div className="mx-auto max-w-5xl">
         <RevealOnScroll>

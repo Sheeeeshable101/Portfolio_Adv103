@@ -67,7 +67,7 @@ export function HeroBanner() {
   ];
 
   return (
-    <section className="bg-tech-grid relative overflow-hidden border-b border-slate-900/10 px-5 py-10 sm:px-8 sm:py-14 lg:px-10 xl:px-12 dark:border-cyan-400/14">
+    <section className="bg-tech-grid relative overflow-hidden border-b border-slate-900/10 px-5 py-9 sm:px-8 sm:py-11 lg:px-10 xl:px-12 dark:border-cyan-400/14">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-28 right-[14%] h-[280px] w-[340px] rounded-full bg-cyan-500/10 blur-[120px] dark:bg-cyan-500/15"

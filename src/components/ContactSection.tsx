@@ -245,7 +245,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-16 px-5 py-12 sm:px-8 sm:py-16 lg:scroll-mt-4 lg:px-10 xl:px-12"
+      className="scroll-mt-16 px-5 py-10 sm:px-8 sm:py-12 lg:scroll-mt-4 lg:px-10 xl:px-12"
     >
       <div className="mx-auto max-w-5xl">
         <RevealOnScroll>

@@ -201,7 +201,8 @@ body {
   will-change: opacity, transform;
 }
 
-.reveal-base[data-visible="true"] {
+.reveal-base[data-visible="true"],
+.reveal-base.reveal-visible {
   opacity: 1;
   transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
 }
