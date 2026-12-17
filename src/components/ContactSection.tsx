@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon, XIcon } from "./BrandIcons";
-import { PageHeader } from "./PageHeader";
-import { PageNav } from "./PageNav";
 import { usePortfolio } from "./PortfolioContext";
+import { RevealOnScroll } from "./RevealOnScroll";
+import { SectionHeading } from "./SectionHeading";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -85,7 +85,7 @@ export function ContactSection() {
           _replyto: payload.email,
           _template: "table",
           _captcha: "false",
-          _url: `${portfolioData.siteUrl}/contact`,
+          _url: `${portfolioData.siteUrl}/#contact`,
         }),
       }
     );
@@ -243,22 +243,27 @@ export function ContactSection() {
   ].filter((item) => Boolean(item.value));
 
   return (
-    <section className="py-12 sm:py-16">
+    <section
+      id="contact"
+      className="scroll-mt-20 border-t border-purple-950/10 py-16 sm:py-20 dark:border-white/10"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <PageHeader
-          crumb="Contact"
-          title="Get in Touch"
-          description={`Send a message directly to ${personal.email} or use any contact channel below.`}
-        />
+        <RevealOnScroll>
+          <SectionHeading
+            index="06"
+            label="Contact"
+            title="Get in Touch"
+            description={`Send a message directly to ${personal.email} or use any contact channel below.`}
+          />
+        </RevealOnScroll>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Direct Contact Details (Clean Hairline Rows — No Nested Boxes) */}
           <div className="lg:col-span-5">
             <div className="surface-card overflow-hidden rounded-2xl border border-purple-950/10 dark:border-white/10">
               <div className="border-b border-purple-950/8 px-6 py-4 dark:border-white/8">
-                <h2 className="text-sm font-semibold text-[#120d21] dark:text-white">
+                <h3 className="text-sm font-semibold text-[#120d21] dark:text-white">
                   Direct Contact
-                </h2>
+                </h3>
               </div>
 
               <div className="divide-y divide-purple-950/8 dark:divide-white/8">
@@ -331,7 +336,6 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Contact Form */}
           <div className="lg:col-span-7">
             <div className="surface-card rounded-2xl border border-purple-950/10 p-6 sm:p-8 dark:border-white/10">
               <form onSubmit={handleSubmit} className="space-y-5">
@@ -486,11 +490,6 @@ export function ContactSection() {
             </div>
           </div>
         </div>
-
-        <PageNav
-          prev={{ href: "/documents", label: "Documents" }}
-          next={{ href: "/", label: "Home" }}
-        />
       </div>
     </section>
   );

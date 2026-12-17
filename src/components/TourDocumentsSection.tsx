@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import { Download, Expand } from "lucide-react";
 import { portfolioData, type DocumentCategory } from "@/data/portfolio";
 import { LightboxModal, type LightboxItem } from "./LightboxModal";
-import { PageHeader } from "./PageHeader";
-import { PageNav } from "./PageNav";
+import { RevealOnScroll } from "./RevealOnScroll";
+import { SectionHeading } from "./SectionHeading";
 
 type FilterTab = "All" | DocumentCategory;
 
@@ -40,44 +40,50 @@ export function TourDocumentsSection() {
       : tourDocuments.filter((d) => d.category === tab).length;
 
   return (
-    <section className="py-12 sm:py-16">
+    <section
+      id="documents"
+      className="scroll-mt-20 border-t border-purple-950/10 py-16 sm:py-20 dark:border-white/10"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <PageHeader
-          crumb="Documents"
-          title="Journal, Evaluation & Permit"
-          description="HCDC Learning Journal scans, tour evaluation confirmation, and validated final exam permit."
-          aside={
-            <div
-              role="tablist"
-              aria-label="Filter tour documents"
-              className="inline-flex flex-wrap rounded-xl border border-purple-950/10 bg-white p-1 dark:border-white/10 dark:bg-[#140e24]"
-            >
-              {FILTER_TABS.map((tab) => {
-                const selected = activeTab === tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => {
-                      setActiveTab(tab);
-                      setLightboxIndex(null);
-                    }}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
-                      selected
-                        ? "bg-purple-600 text-white"
-                        : "text-[#5a5270] hover:text-[#120d21] dark:text-[#a89ec0] dark:hover:text-white"
-                    }`}
-                  >
-                    {tab}{" "}
-                    <span className="opacity-70">({getCount(tab)})</span>
-                  </button>
-                );
-              })}
-            </div>
-          }
-        />
+        <RevealOnScroll>
+          <SectionHeading
+            index="05"
+            label="ADV103 Requirements"
+            title="Journal, Evaluation & Permit"
+            description="HCDC Learning Journal scans, tour evaluation confirmation, and validated final exam permit."
+            aside={
+              <div
+                role="tablist"
+                aria-label="Filter tour documents"
+                className="inline-flex flex-wrap rounded-xl border border-purple-950/10 bg-white p-1 dark:border-white/10 dark:bg-[#140e24]"
+              >
+                {FILTER_TABS.map((tab) => {
+                  const selected = activeTab === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => {
+                        setActiveTab(tab);
+                        setLightboxIndex(null);
+                      }}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                        selected
+                          ? "bg-purple-600 text-white"
+                          : "text-[#5a5270] hover:text-[#120d21] dark:text-[#a89ec0] dark:hover:text-white"
+                      }`}
+                    >
+                      {tab}{" "}
+                      <span className="opacity-70">({getCount(tab)})</span>
+                    </button>
+                  );
+                })}
+              </div>
+            }
+          />
+        </RevealOnScroll>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredDocs.map((doc, idx) => (
@@ -108,9 +114,9 @@ export function TourDocumentsSection() {
                   <div className="text-[11px] font-medium text-purple-600 dark:text-purple-400">
                     {doc.subtitle}
                   </div>
-                  <h2 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-base font-semibold tracking-tight text-[#120d21] dark:text-white">
+                  <h3 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-base font-semibold tracking-tight text-[#120d21] dark:text-white">
                     {doc.title}
-                  </h2>
+                  </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#5a5270] dark:text-[#a89ec0]">
                     {doc.description}
                   </p>
@@ -137,11 +143,6 @@ export function TourDocumentsSection() {
             </article>
           ))}
         </div>
-
-        <PageNav
-          prev={{ href: "/certificate", label: "Certificate" }}
-          next={{ href: "/contact", label: "Contact" }}
-        />
       </div>
 
       <LightboxModal

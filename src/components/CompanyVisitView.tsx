@@ -4,17 +4,14 @@ import { useState } from "react";
 import { Calendar, Expand, MapPin } from "lucide-react";
 import type { TourJournalEntry } from "@/data/portfolio";
 import { LightboxModal, type LightboxItem } from "./LightboxModal";
-import { PageHeader } from "./PageHeader";
-import { PageNav } from "./PageNav";
 import { RevealOnScroll } from "./RevealOnScroll";
+import { SectionHeading } from "./SectionHeading";
 
 interface CompanyVisitViewProps {
   entry: TourJournalEntry;
-  prev: { href: string; label: string; caption?: string };
-  next: { href: string; label: string; caption?: string };
 }
 
-export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
+export function CompanyVisitView({ entry }: CompanyVisitViewProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const lightboxItems: LightboxItem[] = entry.photos.map((p, i) => ({
@@ -29,33 +26,39 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
     entry.learnings.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
 
   return (
-    <section className="py-12 sm:py-16">
+    <section
+      id={entry.id}
+      className="scroll-mt-20 border-t border-purple-950/10 py-16 sm:py-20 dark:border-white/10"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <PageHeader
-          crumb={entry.category}
-          title={entry.title}
-          description={entry.subtitle}
-          aside={
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[#5a5270] dark:text-[#a89ec0]">
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
-                {entry.date}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
-                {entry.location}
-              </span>
-            </div>
-          }
-        />
+        <RevealOnScroll>
+          <SectionHeading
+            index={entry.index}
+            label={entry.category}
+            title={entry.title}
+            description={entry.subtitle}
+            aside={
+              <div className="flex flex-wrap items-center gap-4 text-xs text-[#5a5270] dark:text-[#a89ec0]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
+                  {entry.date}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
+                  {entry.location}
+                </span>
+              </div>
+            }
+          />
+        </RevealOnScroll>
 
-        {/* 1. Overview & Personal Reflection (Editorial Case-Study Spread) */}
+        {/* 1. Overview & Personal Reflection */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="surface-card flex flex-col justify-between rounded-2xl border border-purple-950/10 p-6 sm:p-7 lg:col-span-5 dark:border-white/10">
             <div>
-              <h2 className="text-xs font-semibold tracking-wider text-purple-600 uppercase dark:text-purple-400">
+              <h3 className="text-xs font-semibold tracking-wider text-purple-600 uppercase dark:text-purple-400">
                 Overview
-              </h2>
+              </h3>
 
               {entry.meta.length > 0 && (
                 <dl className="mt-4 divide-y divide-purple-950/8 border-t border-b border-purple-950/8 text-xs dark:divide-white/8 dark:border-white/8">
@@ -99,9 +102,9 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-purple-600 dark:bg-purple-500"
             />
-            <h2 className="text-xs font-semibold tracking-wider text-purple-600 uppercase dark:text-purple-400">
+            <h3 className="text-xs font-semibold tracking-wider text-purple-600 uppercase dark:text-purple-400">
               Personal Reflection
-            </h2>
+            </h3>
             <div className="mt-4 space-y-4 text-sm leading-[1.8] text-[#3a334d] sm:text-base dark:text-[#d1c8e6]">
               {entry.reflection.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
@@ -110,16 +113,13 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
           </div>
         </div>
 
-        {/* 2. Field Photographs */}
+        {/* 2. Visit Photographs */}
         {entry.photos.length > 0 && (
-          <RevealOnScroll
-            className="mt-14 border-t border-purple-950/10 pt-10 dark:border-white/10"
-            delayMs={50}
-          >
-            <div className="mb-6 flex items-baseline justify-between">
-              <h2 className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-tight text-[#120d21] dark:text-white">
+          <RevealOnScroll className="mt-12" delayMs={50}>
+            <div className="mb-5 flex items-baseline justify-between">
+              <h3 className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold tracking-tight text-[#120d21] dark:text-white">
                 Visit Photographs
-              </h2>
+              </h3>
               <span className="text-xs text-[#5a5270] dark:text-[#a89ec0]">
                 Click any photo to enlarge
               </span>
@@ -166,14 +166,11 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
 
         {/* 3. Key Learnings */}
         {entry.learnings.length > 0 && (
-          <RevealOnScroll
-            className="mt-14 border-t border-purple-950/10 pt-10 dark:border-white/10"
-            delayMs={70}
-          >
-            <div className="mb-6 flex items-baseline justify-between">
-              <h2 className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-tight text-[#120d21] dark:text-white">
+          <RevealOnScroll className="mt-12" delayMs={70}>
+            <div className="mb-5 flex items-baseline justify-between">
+              <h3 className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold tracking-tight text-[#120d21] dark:text-white">
                 Key Learnings
-              </h2>
+              </h3>
               <span className="font-mono text-xs text-[#5a5270] dark:text-[#a89ec0]">
                 {entry.learnings.length} Topics
               </span>
@@ -189,9 +186,9 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
                     {topic.number}
                   </span>
 
-                  <h3 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-lg font-semibold tracking-tight text-[#120d21] dark:text-white">
+                  <h4 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-base font-semibold tracking-tight text-[#120d21] sm:text-lg dark:text-white">
                     {topic.title}
-                  </h3>
+                  </h4>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#5a5270] dark:text-[#a89ec0]">
                     {topic.summary}
                   </p>
@@ -214,8 +211,6 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
             </div>
           </RevealOnScroll>
         )}
-
-        <PageNav prev={prev} next={next} />
       </div>
 
       <LightboxModal

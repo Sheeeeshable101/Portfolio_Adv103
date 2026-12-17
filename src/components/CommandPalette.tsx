@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -21,7 +20,7 @@ import { portfolioData } from "@/data/portfolio";
 
 interface CommandAction {
   id: string;
-  group: "Pages" | "Actions";
+  group: "Sections" | "Actions";
   label: string;
   hint: string;
   keywords: string;
@@ -45,7 +44,6 @@ export function CommandPalette({
   onOpenPrintCv,
   onNotify,
 }: CommandPaletteProps) {
-  const router = useRouter();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -53,67 +51,71 @@ export function CommandPalette({
   const actions = useMemo<CommandAction[]>(() => {
     const { personal } = portfolioData;
 
-    const goTo = (href: string) => {
+    const jumpTo = (id: string) => {
       onClose();
-      router.push(href);
+      if (id === "top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     };
 
     const list: CommandAction[] = [
       {
-        id: "page-home",
-        group: "Pages",
-        label: "Home",
-        hint: "/",
-        keywords: "home overview start index",
-        perform: () => goTo("/"),
+        id: "sec-top",
+        group: "Sections",
+        label: "Back to Top",
+        hint: "#top",
+        keywords: "home top start overview",
+        perform: () => jumpTo("top"),
       },
       {
-        id: "page-about",
-        group: "Pages",
+        id: "sec-about",
+        group: "Sections",
         label: "About, Tech Stack, Experience & CV",
-        hint: "/about",
+        hint: "#about",
         keywords: "about bio cv tech stack html css javascript c++ github librarian clerk education",
-        perform: () => goTo("/about"),
+        perform: () => jumpTo("about"),
       },
       {
-        id: "page-jairosoft",
-        group: "Pages",
+        id: "sec-jairosoft",
+        group: "Sections",
         label: "Jairosoft Inc. — Visit, Photos & Reflection",
-        hint: "/jairosoft",
+        hint: "#jairosoft",
         keywords: "jairosoft bubble claude ai r&d photos reflection visit",
-        perform: () => goTo("/jairosoft"),
+        perform: () => jumpTo("jairosoft"),
       },
       {
-        id: "page-pldt",
-        group: "Pages",
+        id: "sec-pldt",
+        group: "Sections",
         label: "PLDT VITRO Inc. — Visit, Photos & Reflection",
-        hint: "/pldt",
+        hint: "#pldt",
         keywords: "pldt vitro data center ups cooling fire security photos reflection visit",
-        perform: () => goTo("/pldt"),
+        perform: () => jumpTo("pldt"),
       },
       {
-        id: "page-certificate",
-        group: "Pages",
+        id: "sec-certificate",
+        group: "Sections",
         label: "Educational Tour Certificate",
-        hint: "/certificate",
+        hint: "#certificate",
         keywords: "certificate completion credential world of adventures",
-        perform: () => goTo("/certificate"),
+        perform: () => jumpTo("certificate"),
       },
       {
-        id: "page-documents",
-        group: "Pages",
+        id: "sec-documents",
+        group: "Sections",
         label: "Journal, Evaluation & Exam Permit",
-        hint: "/documents",
+        hint: "#documents",
         keywords: "documents learning journal handwritten notes evaluation survey permit hcdc",
-        perform: () => goTo("/documents"),
+        perform: () => jumpTo("documents"),
       },
       {
-        id: "page-contact",
-        group: "Pages",
+        id: "sec-contact",
+        group: "Sections",
         label: "Contact",
-        hint: "/contact",
+        hint: "#contact",
         keywords: "contact email phone message form",
-        perform: () => goTo("/contact"),
+        perform: () => jumpTo("contact"),
       },
       {
         id: "act-print-cv",
@@ -169,22 +171,8 @@ export function CommandPalette({
       });
     }
 
-    if (personal.socials.github) {
-      list.push({
-        id: "act-github",
-        group: "Actions",
-        label: "Open GitHub",
-        hint: "Link",
-        keywords: "github code",
-        perform: () => {
-          window.open(personal.socials.github, "_blank", "noopener,noreferrer");
-          onClose();
-        },
-      });
-    }
-
     return list;
-  }, [onClose, onNotify, onOpenPrintCv, onToggleTheme, router, theme]);
+  }, [onClose, onNotify, onOpenPrintCv, onToggleTheme, theme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -232,20 +220,22 @@ export function CommandPalette({
   if (!isOpen) return null;
 
   const renderIcon = (action: CommandAction, selected: boolean) => {
-    const cls = selected ? "h-4 w-4 text-white" : "h-4 w-4 text-purple-600 dark:text-purple-400";
+    const cls = selected
+      ? "h-4 w-4 text-white"
+      : "h-4 w-4 text-purple-600 dark:text-purple-400";
     switch (action.id) {
-      case "page-home":
+      case "sec-top":
         return <Home className={cls} />;
-      case "page-about":
+      case "sec-about":
         return <User className={cls} />;
-      case "page-jairosoft":
-      case "page-pldt":
+      case "sec-jairosoft":
+      case "sec-pldt":
         return <Building2 className={cls} />;
-      case "page-certificate":
+      case "sec-certificate":
         return <Award className={cls} />;
-      case "page-documents":
+      case "sec-documents":
         return <FileText className={cls} />;
-      case "page-contact":
+      case "sec-contact":
         return <Mail className={cls} />;
       case "act-print-cv":
         return <Printer className={cls} />;
@@ -285,7 +275,7 @@ export function CommandPalette({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Go to a page or action..."
+            placeholder="Jump to any section or action..."
             className="w-full bg-transparent text-sm text-[#120d21] placeholder:text-[#5a5270]/60 focus:outline-none dark:text-white dark:placeholder:text-[#a89ec0]/60"
           />
           <button
@@ -338,7 +328,7 @@ export function CommandPalette({
         <div className="flex items-center justify-between border-t border-purple-950/10 bg-[#f7f5fc] px-4 py-2.5 font-mono text-[10px] text-[#5a5270] dark:border-white/10 dark:bg-[#0e091b] dark:text-[#a89ec0]">
           <div className="flex items-center gap-3">
             <span>↑↓ Move</span>
-            <span>↵ Open</span>
+            <span>↵ Jump</span>
             <span>ESC Close</span>
           </div>
           <span>

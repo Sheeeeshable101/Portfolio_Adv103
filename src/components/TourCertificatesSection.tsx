@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import { Download, Expand, ExternalLink } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { LightboxModal, type LightboxItem } from "./LightboxModal";
-import { PageHeader } from "./PageHeader";
-import { PageNav } from "./PageNav";
+import { RevealOnScroll } from "./RevealOnScroll";
+import { SectionHeading } from "./SectionHeading";
 
 export function TourCertificatesSection() {
   const { tourCertificates } = portfolioData;
@@ -27,13 +27,19 @@ export function TourCertificatesSection() {
   );
 
   return (
-    <section className="py-12 sm:py-16">
+    <section
+      id="certificate"
+      className="scroll-mt-20 border-t border-purple-950/10 py-16 sm:py-20 dark:border-white/10"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <PageHeader
-          crumb="Certificate"
-          title="Educational Tour Certificate"
-          description="Official Certificate of Completion issued for the Davao City Educational Tour."
-        />
+        <RevealOnScroll>
+          <SectionHeading
+            index="04"
+            label="Credential"
+            title="Educational Tour Certificate"
+            description="Official Certificate of Completion issued for the Davao City Educational Tour."
+          />
+        </RevealOnScroll>
 
         <div className="space-y-8">
           {tourCertificates.map((cert, idx) => (
@@ -67,9 +73,9 @@ export function TourCertificatesSection() {
                       {cert.category}
                     </span>
 
-                    <h2 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-tight text-[#120d21] sm:text-2xl dark:text-white">
+                    <h3 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-tight text-[#120d21] sm:text-2xl dark:text-white">
                       {cert.title}
-                    </h2>
+                    </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#5a5270] dark:text-[#a89ec0]">
                       {cert.description}
                     </p>
@@ -148,11 +154,6 @@ export function TourCertificatesSection() {
             </div>
           ))}
         </div>
-
-        <PageNav
-          prev={{ href: "/pldt", label: "PLDT VITRO Inc.", caption: "Company Visit 02" }}
-          next={{ href: "/documents", label: "Documents" }}
-        />
       </div>
 
       <LightboxModal

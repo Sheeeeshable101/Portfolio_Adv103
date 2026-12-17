@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, Copy, Printer } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Copy, Printer } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { usePortfolio } from "./PortfolioContext";
 
@@ -37,30 +36,30 @@ export function HomeView() {
       value: String(tourJournals.length).padStart(2, "0"),
       title: "Company Visits",
       subtitle: "Jairosoft Inc. & PLDT VITRO",
-      href: "/jairosoft",
+      href: "#jairosoft",
     },
     {
       value: String(totalPhotos).padStart(2, "0"),
       title: "Tour Photographs",
       subtitle: "On-site visit documentation",
-      href: "/pldt",
+      href: "#pldt",
     },
     {
       value: String(tourCertificates.length).padStart(2, "0"),
       title: "Tour Certificate",
       subtitle: "Official completion credential",
-      href: "/certificate",
+      href: "#certificate",
     },
     {
       value: String(tourDocuments.length).padStart(2, "0"),
       title: "Tour Documents",
       subtitle: "Journal, evaluation & permit",
-      href: "/documents",
+      href: "#documents",
     },
   ];
 
   return (
-    <section className="relative flex min-h-[calc(100vh-8.5rem)] flex-col justify-center overflow-hidden py-14 sm:py-20">
+    <section className="relative overflow-hidden py-14 sm:py-20">
       {/* Subtle Single-Hue Ambient Glow */}
       <div
         aria-hidden="true"
@@ -68,9 +67,8 @@ export function HomeView() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Main Two-Column Executive Hero */}
+        {/* Two-Column Executive Hero */}
         <div className="animate-fade-up grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Introduction & Primary Actions */}
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-purple-700 dark:text-purple-400">
               <span className="h-1.5 w-1.5 rounded-full bg-purple-600 dark:bg-purple-400" />
@@ -84,24 +82,24 @@ export function HomeView() {
             </h1>
 
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#5a5270] sm:text-base dark:text-[#a89ec0]">
-              Studying Bachelor of Science in Information Technology at Holy Cross of Davao College. This portfolio presents my curriculum vitae, technical foundation, and Davao Educational Tour archive.
+              Studying Bachelor of Science in Information Technology at Holy Cross of Davao College. Scroll down to view my curriculum vitae, technical foundation, and Davao Educational Tour archive.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/about"
+              <a
+                href="#about"
                 className="btn-tactile group inline-flex items-center gap-2 rounded-lg bg-purple-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-purple-500"
               >
-                <span>About &amp; CV</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
+                <span>View Portfolio</span>
+                <ArrowDown className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
+              </a>
 
-              <Link
-                href="/contact"
+              <a
+                href="#contact"
                 className="btn-nudge inline-flex items-center gap-2 rounded-lg border border-purple-950/15 bg-white px-5 py-2.5 text-sm font-semibold text-[#120d21] hover:border-purple-500 hover:text-purple-700 dark:border-white/15 dark:bg-[#140e24] dark:text-white dark:hover:border-purple-400 dark:hover:text-purple-300"
               >
                 <span>Get in Touch</span>
-              </Link>
+              </a>
 
               <button
                 type="button"
@@ -114,7 +112,7 @@ export function HomeView() {
             </div>
           </div>
 
-          {/* Right Column: Clean Executive Profile Dossier */}
+          {/* Right Profile Overview Card */}
           <div className="lg:col-span-5">
             <div className="surface-card overflow-hidden rounded-2xl border border-purple-950/10 shadow-sm dark:border-white/10">
               <div className="flex items-center justify-between border-b border-purple-950/8 px-6 py-4 dark:border-white/8">
@@ -169,14 +167,14 @@ export function HomeView() {
           </div>
         </div>
 
-        {/* Bottom 4-Column Portfolio Overview Strip (Single Clean Anchor) */}
+        {/* 4-Column Quick-Jump Summary Bar (Zero Photos) */}
         <div
           className="animate-fade-up mt-14 overflow-hidden rounded-2xl border border-purple-950/10 bg-white shadow-sm dark:border-white/10 dark:bg-[#140e24]"
           style={{ animationDelay: "90ms" }}
         >
           <div className="grid grid-cols-1 divide-y divide-purple-950/8 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0 dark:divide-white/8">
             {portfolioStrip.map((item) => (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
                 className="group flex items-start justify-between gap-4 p-6 transition-colors hover:bg-purple-600/[0.03] dark:hover:bg-purple-500/[0.06]"
@@ -193,7 +191,7 @@ export function HomeView() {
                   </div>
                 </div>
                 <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#5a5270]/60 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-purple-600 dark:text-[#a89ec0]/60 dark:group-hover:text-purple-400" />
-              </Link>
+              </a>
             ))}
           </div>
         </div>

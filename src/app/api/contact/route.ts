@@ -102,7 +102,7 @@ export async function POST(request: Request) {
     // 2. Default Zero-Config Email Delivery via FormSubmit -> Personal Email
     const originHeader = request.headers.get("origin") || portfolioData.siteUrl;
     const refererHeader =
-      request.headers.get("referer") || `${portfolioData.siteUrl}/contact`;
+      request.headers.get("referer") || `${portfolioData.siteUrl}/#contact`;
 
     try {
       const formSubmitRes = await fetch(
@@ -126,7 +126,7 @@ export async function POST(request: Request) {
             _replyto: email,
             _template: "table",
             _captcha: "false",
-            _url: `${portfolioData.siteUrl}/contact`,
+            _url: `${portfolioData.siteUrl}/#contact`,
           }),
         }
       );
