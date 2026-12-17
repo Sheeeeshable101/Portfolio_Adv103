@@ -135,11 +135,8 @@ export function SidebarNav({
           <Link
             href="/#top"
             onClick={(e) => handleNavClick(e, "top", "Overview", true)}
-            className="flex items-center gap-2.5"
+            className="flex items-center"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 font-mono text-xs font-bold text-cyan-700 dark:text-cyan-400">
-              AT
-            </span>
             <span className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-[#0a101f] dark:text-[#edf4ff]">
               Alfonz Toong
             </span>
@@ -218,19 +215,14 @@ export function SidebarNav({
           <Link
             href="/#top"
             onClick={(e) => handleNavClick(e, "top", "Overview")}
-            className="group block"
+            className="group block px-1"
           >
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 font-[family-name:var(--font-space-grotesk)] text-xs font-bold text-cyan-700 transition-colors group-hover:bg-cyan-500 group-hover:text-[#05080f] dark:text-cyan-300">
-                AT
-              </span>
-              <div className="min-w-0">
-                <div className="truncate font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-[#0a101f] dark:text-[#edf4ff]">
-                  {personal.fullName}
-                </div>
-                <div className="truncate text-[11px] font-medium text-cyan-700 dark:text-cyan-400">
-                  BSIT · Aspiring Developer
-                </div>
+            <div className="min-w-0">
+              <div className="truncate font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-[#0a101f] transition-colors group-hover:text-cyan-700 dark:text-[#edf4ff] dark:group-hover:text-cyan-300">
+                {personal.fullName}
+              </div>
+              <div className="mt-0.5 truncate text-[11px] font-medium text-cyan-700 dark:text-cyan-400">
+                BSIT · Aspiring Developer
               </div>
             </div>
           </Link>

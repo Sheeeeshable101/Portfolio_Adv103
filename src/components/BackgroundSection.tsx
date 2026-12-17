@@ -19,7 +19,7 @@ export function BackgroundSection() {
             index="03"
             label="Background"
             title="Experience & Education"
-            description="Work experience roles and chronological academic background."
+            description="Work experience and chronological academic background."
           />
         </RevealOnScroll>
 
@@ -40,7 +40,7 @@ export function BackgroundSection() {
                         {exp.role}
                       </h3>
                       <span className="rounded-full border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-medium text-cyan-700 dark:text-cyan-300">
-                        Role 0{idx + 1}
+                        Experience 0{idx + 1}
                       </span>
                     </div>
                     <p className="mt-2.5 text-xs leading-relaxed text-[#4b5870] sm:text-sm dark:text-[#8496b2]">
