@@ -38,7 +38,7 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
     entry.learnings.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
 
   return (
-    <section className="py-12 sm:py-16">
+    <section className="py-10 sm:py-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <PageHeader
           index={entry.index}
@@ -46,28 +46,28 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
           title={entry.title}
           description={entry.subtitle}
           aside={
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-600 dark:text-slate-400">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white px-3 py-1.5 dark:border-white/10 dark:bg-[#11141b]">
-                <Calendar className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#5a5270] dark:text-[#c4b8df]">
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-purple-950/10 bg-white px-3 py-1.5 dark:border-white/10 dark:bg-[#140e24]">
+                <Calendar className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
                 {entry.date}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white px-3 py-1.5 dark:border-white/10 dark:bg-[#11141b]">
-                <MapPin className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-purple-950/10 bg-white px-3 py-1.5 dark:border-white/10 dark:bg-[#140e24]">
+                <MapPin className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
                 {entry.location}
               </span>
             </div>
           }
         />
 
-        {/* 1. Unified Photo Gallery (All 3 Photos Together) */}
+        {/* 1. Unified Photo Gallery */}
         {entry.photos.length > 0 && (
           <div>
             <div className="mb-4 flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] text-slate-900 uppercase dark:text-slate-100">
-                <Camera className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] text-[#120d21] uppercase dark:text-white">
+                <Camera className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
                 Tour Photos
               </span>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[11px] text-[#5a5270] dark:text-[#a89ec0]">
                 {String(entry.photos.length).padStart(2, "0")} PHOTOS · CLICK TO ZOOM
               </span>
             </div>
@@ -78,12 +78,12 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
                   <Tilt3DCard
                     maxTilt={3.5}
                     liftPx={4}
-                    className="overflow-hidden rounded-2xl border border-slate-900/10 bg-[#f1f4f9] hover:border-sky-600/50 dark:border-white/10 dark:bg-[#11151e] dark:hover:border-sky-400/50"
+                    className="overflow-hidden rounded-2xl border border-purple-950/10 bg-[#efebf9] hover:border-purple-500/60 dark:border-white/10 dark:bg-[#171128] dark:hover:border-purple-400/60"
                   >
                     <button
                       type="button"
                       onClick={() => setLightboxIndex(idx)}
-                      className="group relative block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                      className="group relative block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
                     >
                       <div className="relative aspect-[4/3] w-full overflow-hidden">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -101,15 +101,15 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
                               : "object-cover"
                           }`}
                         />
-                        <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-slate-950/85 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:bg-white/90 dark:text-slate-950">
+                        <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-lg bg-purple-600/95 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                           <Expand className="h-3 w-3" />
                           Zoom
                         </span>
                       </div>
                     </button>
                   </Tilt3DCard>
-                  <figcaption className="mt-2.5 flex items-baseline justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="font-mono text-[10px] font-semibold tracking-wider text-slate-900 uppercase dark:text-slate-200">
+                  <figcaption className="mt-2.5 flex items-baseline justify-between gap-3 text-xs text-[#5a5270] dark:text-[#a89ec0]">
+                    <span className="font-mono text-[10px] font-semibold tracking-wider text-[#120d21] uppercase dark:text-white">
                       FIG. {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="text-right">{photo.caption}</span>
@@ -120,28 +120,27 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
           </div>
         )}
 
-        {/* 2. Overview & Personal Reflection (Balanced 2-Column Spread) */}
+        {/* 2. Overview & Personal Reflection */}
         <RevealOnScroll className="mt-12" delayMs={60}>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Overview */}
-            <div className="surface-card flex flex-col justify-between rounded-2xl border border-slate-900/10 p-6 sm:p-7 lg:col-span-5 dark:border-white/10">
+            <div className="surface-card flex flex-col justify-between rounded-2xl border border-purple-950/10 p-6 sm:p-7 lg:col-span-5 dark:border-white/10">
               <div>
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-sky-600 uppercase dark:text-sky-400">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-purple-600 uppercase dark:text-purple-400">
                   <FileText className="h-3.5 w-3.5" />
                   Overview
                 </span>
 
                 {entry.meta.length > 0 && (
-                  <dl className="mt-4 divide-y divide-slate-900/8 rounded-xl border border-slate-900/8 bg-[#f8f9fb] text-xs dark:divide-white/8 dark:border-white/8 dark:bg-white/[0.03]">
+                  <dl className="mt-4 divide-y divide-purple-950/8 rounded-xl border border-purple-950/8 bg-[#f7f5fc] text-xs dark:divide-white/8 dark:border-white/8 dark:bg-white/[0.03]">
                     {entry.meta.map((item) => (
                       <div
                         key={item.label}
                         className="flex items-baseline justify-between gap-3 px-3.5 py-2.5"
                       >
-                        <dt className="font-mono text-[10px] tracking-wider text-slate-500 uppercase">
+                        <dt className="font-mono text-[10px] tracking-wider text-[#5a5270] uppercase dark:text-[#a89ec0]">
                           {item.label}
                         </dt>
-                        <dd className="text-right font-medium text-slate-900 dark:text-slate-100">
+                        <dd className="text-right font-medium text-[#120d21] dark:text-white">
                           {item.value}
                         </dd>
                       </div>
@@ -149,17 +148,17 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
                   </dl>
                 )}
 
-                <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[15px] dark:text-slate-300">
+                <p className="mt-4 text-sm leading-relaxed text-[#3a334d] sm:text-[15px] dark:text-[#d1c8e6]">
                   {entry.overview}
                 </p>
               </div>
 
               {entry.focusTags.length > 0 && (
-                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-900/8 pt-4 dark:border-white/8">
+                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-purple-950/8 pt-4 dark:border-white/8">
                   {entry.focusTags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-slate-900/10 bg-[#f8f9fb] px-2.5 py-1 font-mono text-[10px] font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
+                      className="rounded-lg border border-purple-950/10 bg-[#f7f5fc] px-2.5 py-1 font-mono text-[10px] font-medium text-[#3a334d] dark:border-white/10 dark:bg-white/[0.04] dark:text-[#d1c8e6]"
                     >
                       {tag}
                     </span>
@@ -168,20 +167,19 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
               )}
             </div>
 
-            {/* Personal Reflection */}
-            <div className="surface-card relative overflow-hidden rounded-2xl border border-slate-900/10 p-6 sm:p-7 lg:col-span-7 dark:border-white/10">
+            <div className="surface-card relative overflow-hidden rounded-2xl border border-purple-950/10 p-6 sm:p-7 lg:col-span-7 dark:border-white/10">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-sky-600 dark:bg-sky-400"
+                className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-purple-600 dark:bg-purple-500"
               />
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-sky-600 uppercase dark:text-sky-400">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-purple-600 uppercase dark:text-purple-400">
                 <BookOpen className="h-3.5 w-3.5" />
                 Personal Reflection
               </span>
-              <h2 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-tight text-slate-950 dark:text-white">
+              <h2 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-tight text-[#120d21] dark:text-white">
                 Key Takeaways
               </h2>
-              <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-slate-700 sm:text-[15px] dark:text-slate-300">
+              <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#3a334d] sm:text-[15px] dark:text-[#d1c8e6]">
                 {entry.reflection.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
@@ -194,11 +192,11 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
         {entry.learnings.length > 0 && (
           <RevealOnScroll className="mt-12" delayMs={80}>
             <div className="mb-4 flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] text-slate-900 uppercase dark:text-slate-100">
-                <Lightbulb className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] text-[#120d21] uppercase dark:text-white">
+                <Lightbulb className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
                 Key Learnings
               </span>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[11px] text-[#5a5270] dark:text-[#a89ec0]">
                 {String(entry.learnings.length).padStart(2, "0")} TOPICS
               </span>
             </div>
@@ -207,28 +205,28 @@ export function CompanyVisitView({ entry, prev, next }: CompanyVisitViewProps) {
               {entry.learnings.map((topic) => (
                 <div
                   key={topic.number}
-                  className="card-lift surface-card flex h-full flex-col rounded-2xl border border-slate-900/10 p-6 hover:border-sky-600/45 dark:border-white/10 dark:hover:border-sky-400/45"
+                  className="card-lift surface-card flex h-full flex-col rounded-2xl border border-purple-950/10 p-6 hover:border-purple-500/60 dark:border-white/10 dark:hover:border-purple-400/60"
                 >
                   <div className="mb-3 flex items-center justify-between">
-                    <span className="rounded-md bg-sky-600/10 px-2 py-0.5 font-mono text-xs font-bold text-sky-700 dark:bg-sky-400/12 dark:text-sky-300">
+                    <span className="rounded-md bg-purple-600/12 px-2 py-0.5 font-mono text-xs font-bold text-purple-700 dark:bg-purple-500/20 dark:text-purple-300">
                       {topic.number}
                     </span>
-                    <span className="ml-3 h-px flex-1 bg-slate-900/10 dark:bg-white/10" />
+                    <span className="ml-3 h-px flex-1 bg-purple-950/10 dark:bg-white/10" />
                   </div>
 
-                  <h3 className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold tracking-tight text-slate-950 dark:text-white">
+                  <h3 className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold tracking-tight text-[#120d21] dark:text-white">
                     {topic.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5a5270] dark:text-[#a89ec0]">
                     {topic.summary}
                   </p>
 
-                  <ul className="mt-4 space-y-2.5 border-t border-slate-900/8 pt-4 text-sm leading-relaxed text-slate-700 dark:border-white/8 dark:text-slate-300">
+                  <ul className="mt-4 space-y-2.5 border-t border-purple-950/8 pt-4 text-sm leading-relaxed text-[#3a334d] dark:border-white/8 dark:text-[#d1c8e6]">
                     {topic.points.map((point) => (
                       <li key={point.label} className="flex items-start gap-2.5">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-600 dark:bg-sky-400" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-purple-600 dark:bg-purple-400" />
                         <span>
-                          <strong className="font-semibold text-slate-950 dark:text-white">
+                          <strong className="font-semibold text-[#120d21] dark:text-white">
                             {point.label}:
                           </strong>{" "}
                           {point.detail}

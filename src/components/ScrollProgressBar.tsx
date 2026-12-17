@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 export function ScrollProgressBar() {
-  const [percent, setPercent] = useState(0);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const updateProgress = () => {
@@ -11,15 +11,15 @@ export function ScrollProgressBar() {
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight <= 0) {
-        setPercent(0);
+        setProgress(0);
         return;
       }
-      setPercent(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
+      setProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
     };
 
     updateProgress();
     window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
     return () => {
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
@@ -32,8 +32,8 @@ export function ScrollProgressBar() {
       className="no-print pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent"
     >
       <div
-        className="h-full bg-sky-600 transition-[width] duration-100 ease-out dark:bg-sky-400"
-        style={{ width: `${percent}%` }}
+        className="h-full bg-purple-600 transition-[width] duration-75 ease-out dark:bg-purple-500"
+        style={{ width: `${progress}%` }}
       />
     </div>
   );

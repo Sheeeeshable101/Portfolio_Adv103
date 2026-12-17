@@ -172,7 +172,7 @@ function TechStack3DCard({ item, index }: { item: TechStackItem; index: number }
             ? "transform 90ms ease-out, box-shadow 220ms ease, border-color 220ms ease"
             : "transform 440ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms ease, border-color 260ms ease",
         }}
-        className="surface-card group relative flex flex-col items-center rounded-2xl border border-slate-900/10 px-4 pt-6 pb-5 text-center select-none dark:border-white/10"
+        className="surface-card group relative flex flex-col items-center rounded-2xl border border-purple-950/10 px-4 pt-6 pb-5 text-center select-none dark:border-white/10"
       >
         {/* Sculpted 3D Keycap Pedestal */}
         <div
@@ -196,10 +196,10 @@ function TechStack3DCard({ item, index }: { item: TechStackItem; index: number }
 
         {/* Typography */}
         <div style={{ transform: "translateZ(14px)" }} className="relative z-10">
-          <div className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-slate-950 dark:text-white">
+          <div className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-[#120d21] dark:text-white">
             {item.name}
           </div>
-          <div className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+          <div className="mt-0.5 font-mono text-[10px] text-[#5a5270] dark:text-[#a89ec0]">
             {item.category}
           </div>
         </div>

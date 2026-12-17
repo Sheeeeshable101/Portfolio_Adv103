@@ -231,34 +231,35 @@ export function CommandPalette({
 
   if (!isOpen) return null;
 
-  const renderIcon = (action: CommandAction) => {
+  const renderIcon = (action: CommandAction, selected: boolean) => {
+    const cls = selected ? "h-4 w-4 text-white" : "h-4 w-4 text-purple-600 dark:text-purple-400";
     switch (action.id) {
       case "page-home":
-        return <Home className="h-4 w-4 text-slate-400" />;
+        return <Home className={cls} />;
       case "page-about":
-        return <User className="h-4 w-4 text-sky-600 dark:text-sky-400" />;
+        return <User className={cls} />;
       case "page-jairosoft":
       case "page-pldt":
-        return <Building2 className="h-4 w-4 text-sky-600 dark:text-sky-400" />;
+        return <Building2 className={cls} />;
       case "page-certificate":
-        return <Award className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />;
+        return <Award className={cls} />;
       case "page-documents":
-        return <FileText className="h-4 w-4 text-sky-600 dark:text-sky-400" />;
+        return <FileText className={cls} />;
       case "page-contact":
-        return <Mail className="h-4 w-4 text-slate-400" />;
+        return <Mail className={cls} />;
       case "act-print-cv":
-        return <Printer className="h-4 w-4 text-sky-600 dark:text-sky-400" />;
+        return <Printer className={cls} />;
       case "pref-theme":
         return theme === "dark" ? (
-          <Sun className="h-4 w-4 text-amber-400" />
+          <Sun className={selected ? "h-4 w-4 text-white" : "h-4 w-4 text-amber-300"} />
         ) : (
-          <Moon className="h-4 w-4 text-sky-600" />
+          <Moon className={cls} />
         );
       case "act-email":
       case "act-phone":
-        return <Copy className="h-4 w-4 text-slate-500" />;
+        return <Copy className={cls} />;
       default:
-        return <ArrowUpRight className="h-4 w-4 text-slate-500" />;
+        return <ArrowUpRight className={cls} />;
     }
   };
 
@@ -267,15 +268,15 @@ export function CommandPalette({
       role="dialog"
       aria-modal="true"
       aria-label="Quick index palette"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/50 px-4 pt-[12vh] backdrop-blur-sm dark:bg-black/70"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#0b0714]/70 px-4 pt-[12vh] backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="animate-modal-3d w-full max-w-lg overflow-hidden rounded-2xl border border-slate-900/15 bg-white shadow-2xl dark:border-white/15 dark:bg-[#11141b]"
+        className="animate-modal-3d w-full max-w-lg overflow-hidden rounded-2xl border border-purple-950/15 bg-white shadow-2xl dark:border-white/15 dark:bg-[#140e24]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-slate-900/10 px-4 py-3.5 dark:border-white/10">
-          <Search className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+        <div className="flex items-center gap-3 border-b border-purple-950/10 px-4 py-3.5 dark:border-white/10">
+          <Search className="h-4 w-4 text-purple-600 dark:text-purple-400" />
           <input
             ref={inputRef}
             type="text"
@@ -285,13 +286,13 @@ export function CommandPalette({
               setSelectedIndex(0);
             }}
             placeholder="Go to a page or action..."
-            className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-slate-100 dark:placeholder:text-slate-500"
+            className="w-full bg-transparent text-sm text-[#120d21] placeholder:text-[#5a5270]/60 focus:outline-none dark:text-white dark:placeholder:text-[#a89ec0]/60"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close quick index"
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-white/10 dark:hover:text-slate-200"
+            className="rounded-md p-1 text-[#5a5270] hover:bg-purple-950/5 hover:text-[#120d21] dark:text-[#a89ec0] dark:hover:bg-white/10 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -299,7 +300,7 @@ export function CommandPalette({
 
         <div className="max-h-80 overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <div className="py-10 text-center font-mono text-xs text-slate-500">
+            <div className="py-10 text-center font-mono text-xs text-[#5a5270] dark:text-[#a89ec0]">
               No matches for &ldquo;{query}&rdquo;
             </div>
           ) : (
@@ -313,19 +314,17 @@ export function CommandPalette({
                   onClick={action.perform}
                   className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors ${
                     isSelected
-                      ? "bg-slate-950 text-white dark:bg-white dark:text-slate-950"
-                      : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/5"
+                      ? "bg-purple-600 text-white"
+                      : "text-[#120d21] hover:bg-purple-600/8 dark:text-[#d1c8e6] dark:hover:bg-white/5"
                   }`}
                 >
                   <span className="flex items-center gap-3">
-                    {renderIcon(action)}
+                    {renderIcon(action, isSelected)}
                     <span className="font-medium">{action.label}</span>
                   </span>
                   <span
                     className={`font-mono text-[11px] ${
-                      isSelected
-                        ? "text-slate-300 dark:text-slate-600"
-                        : "text-slate-400 dark:text-slate-500"
+                      isSelected ? "text-purple-100" : "text-[#5a5270] dark:text-[#a89ec0]"
                     }`}
                   >
                     {action.hint}
@@ -336,7 +335,7 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-900/10 bg-[#f8f9fb] px-4 py-2.5 font-mono text-[10px] text-slate-500 dark:border-white/10 dark:bg-[#0a0c10]">
+        <div className="flex items-center justify-between border-t border-purple-950/10 bg-[#f7f5fc] px-4 py-2.5 font-mono text-[10px] text-[#5a5270] dark:border-white/10 dark:bg-[#0e091b] dark:text-[#a89ec0]">
           <div className="flex items-center gap-3">
             <span>↑↓ Move</span>
             <span>↵ Open</span>

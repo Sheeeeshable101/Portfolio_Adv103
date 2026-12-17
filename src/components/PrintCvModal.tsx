@@ -56,7 +56,7 @@ export function PrintCvModal({ isOpen, onClose }: PrintCvModalProps) {
             <button
               type="button"
               onClick={() => window.print()}
-              className="btn-tactile inline-flex items-center gap-1.5 rounded-full bg-slate-950 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-600"
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-purple-600 px-4 py-2 text-xs font-semibold text-white hover:bg-purple-500"
             >
               <Printer className="h-3.5 w-3.5" />
               Print / Save PDF
@@ -79,7 +79,7 @@ export function PrintCvModal({ isOpen, onClose }: PrintCvModalProps) {
             <h1 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
               {personal.fullName}
             </h1>
-            <p className="mt-1 text-sm font-medium text-sky-700">{personal.role}</p>
+            <p className="mt-1 text-sm font-medium text-purple-700">{personal.role}</p>
             <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-slate-600">
               <span>{personal.shortLocation}</span>
               <span>·</span>
@@ -156,7 +156,7 @@ export function PrintCvModal({ isOpen, onClose }: PrintCvModalProps) {
                   className="flex flex-col justify-between gap-0.5 sm:flex-row sm:items-baseline"
                 >
                   <div>
-                    <span className="mr-2 font-mono text-[10px] font-semibold tracking-wider text-sky-700 uppercase">
+                    <span className="mr-2 font-mono text-[10px] font-semibold tracking-wider text-purple-700 uppercase">
                       [{edu.level}]
                     </span>
                     <span className="text-sm font-bold text-slate-950">{edu.school}</span>

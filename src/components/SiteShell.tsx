@@ -81,7 +81,7 @@ export function SiteShell({ children }: SiteShellProps) {
     <PortfolioContext.Provider value={contextValue}>
       <div
         id="top"
-        className="relative flex min-h-screen flex-col overflow-x-clip bg-[#f8f9fb] text-slate-900 transition-colors duration-300 dark:bg-[#0a0c10] dark:text-slate-100"
+        className="relative flex min-h-screen flex-col overflow-x-clip bg-[#f7f5fc] text-[#120d21] transition-colors duration-300 dark:bg-[#0b0714] dark:text-[#f8f6ff]"
       >
         <LoadingScreen />
         <ScrollProgressBar />
@@ -92,7 +92,7 @@ export function SiteShell({ children }: SiteShellProps) {
           onOpenCommandPalette={() => setPaletteOpen(true)}
         />
 
-        <main className="no-print relative z-10 flex-1 pt-16">{children}</main>
+        <main className="no-print relative z-10 flex-1 pt-24">{children}</main>
 
         <Footer />
 
@@ -116,8 +116,8 @@ export function SiteShell({ children }: SiteShellProps) {
             aria-live="polite"
             className="no-print animate-fade-up fixed bottom-6 left-1/2 z-[80] -translate-x-1/2"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-slate-950 px-4 py-2 font-mono text-xs text-white shadow-lg dark:border-white/15 dark:bg-white dark:text-slate-950">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-[#140e24] px-4 py-2 font-mono text-xs text-white shadow-xl dark:border-purple-400/30 dark:bg-white dark:text-[#120d21]">
+              <CheckCircle2 className="h-3.5 w-3.5 text-purple-400 dark:text-purple-600" />
               <span>{toast}</span>
             </div>
           </div>

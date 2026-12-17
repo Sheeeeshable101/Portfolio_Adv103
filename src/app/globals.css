@@ -2,99 +2,83 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
 :root {
-  color-scheme: light;
-  --bg-canvas: #f8f9fb;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --ink-primary: #0f172a;
-  --ink-secondary: #475569;
-  --ink-muted: #64748b;
-  --accent: #0284c7;
-  --card-shadow-rest: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --card-shadow-hover: 0 16px 34px -16px rgba(15, 23, 42, 0.14);
+  --bg-page: #f7f5fc;
+  --bg-card: #ffffff;
+  --bg-subtle: #efebf9;
+  --text-main: #120d21;
+  --text-muted: #5a5270;
+  --border-subtle: rgba(18, 13, 33, 0.1);
+  --accent: #7c3aed;
+  --accent-bright: #9333ea;
+  --accent-soft: rgba(124, 58, 237, 0.1);
+  --grid-line: rgba(124, 58, 237, 0.05);
+  --watermark-stroke: rgba(124, 58, 237, 0.13);
 }
 
 .dark {
-  color-scheme: dark;
-  --bg-canvas: #0a0c10;
-  --bg-surface: #11151d;
-  --bg-subtle: #161b26;
-  --ink-primary: #f8fafc;
-  --ink-secondary: #94a3b8;
-  --ink-muted: #64748b;
-  --accent: #38bdf8;
-  --card-shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --card-shadow-hover: 0 20px 40px -18px rgba(0, 0, 0, 0.75);
+  --bg-page: #0b0714;
+  --bg-card: #140e24;
+  --bg-subtle: #1b1330;
+  --text-main: #f8f6ff;
+  --text-muted: #a89ec0;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --accent: #9333ea;
+  --accent-bright: #a855f7;
+  --accent-soft: rgba(147, 51, 234, 0.16);
+  --grid-line: rgba(168, 85, 247, 0.06);
+  --watermark-stroke: rgba(255, 255, 255, 0.12);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
 }
 
 body {
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
   transition: background-color 220ms ease, color 220ms ease;
 }
 
 ::selection {
-  background: rgba(2, 132, 199, 0.2);
+  background-color: rgba(147, 51, 234, 0.28);
   color: inherit;
 }
 
-.dark ::selection {
-  background: rgba(56, 189, 248, 0.28);
-  color: #ffffff;
-}
-
-/* Subtle architectural grid */
+/* Subtle dot & grid textures */
 .bg-swiss-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-.dark .bg-swiss-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .bg-gallery-dots {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.1) 1px, transparent 1px);
-  background-size: 18px 18px;
+  background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-.dark .bg-gallery-dots {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-  background-size: 18px 18px;
-}
-
+/* Clean Obsidian Card Surface */
 .surface-card {
-  background-color: var(--bg-surface);
-  box-shadow: var(--card-shadow-rest);
+  background-color: var(--bg-card);
 }
 
-/* ==========================================================================
-   MICRO-INTERACTIONS
-   ========================================================================== */
+/* Reference Hollow Outlined Watermark Display Text ("HELLO") */
+.text-outline-watermark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--watermark-stroke);
+  user-select: none;
+}
 
-/* 1. Sliding Link Underline (solid clean accent) */
+/* ============================================================================
+   MICRO-INTERACTIONS & SUBTLE 3D DEPTH
+   ============================================================================ */
+
+/* 1. Sliding Link Underline */
 .link-slide {
   position: relative;
   display: inline-flex;
@@ -105,14 +89,14 @@ body {
   content: "";
   position: absolute;
   left: 0;
+  right: 0;
   bottom: -2px;
-  width: 100%;
   height: 1.5px;
-  background-color: var(--accent);
+  border-radius: 9999px;
+  background-color: var(--accent-bright);
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-  border-radius: 9999px;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .link-slide:hover::after,
@@ -122,137 +106,81 @@ body {
   transform-origin: left center;
 }
 
-/* 2. Tactile Button Shift & Shade Change */
+/* 2. Tactile Buttons */
 .btn-tactile {
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease,
-    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.btn-tactile:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px -10px rgba(2, 132, 199, 0.35);
-}
-
-.dark .btn-tactile:hover:not(:disabled) {
-  box-shadow: 0 10px 24px -10px rgba(56, 189, 248, 0.3);
-}
-
-.btn-tactile:active:not(:disabled) {
-  transform: translateY(0px) scale(0.98);
-}
-
-.btn-nudge {
-  transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 200ms ease,
     border-color 200ms ease,
     color 200ms ease,
     box-shadow 220ms ease;
 }
 
-.btn-nudge:hover:not(:disabled) {
+.btn-tactile:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px -12px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 12px 28px -10px rgba(147, 51, 234, 0.52);
 }
 
-.dark .btn-nudge:hover:not(:disabled) {
-  box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.7);
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px -6px rgba(147, 51, 234, 0.35);
+}
+
+.btn-nudge {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.btn-nudge:hover:not(:disabled) {
+  transform: translateY(-1.5px);
 }
 
 .btn-nudge:active:not(:disabled) {
-  transform: translateY(0px) scale(0.98);
+  transform: translateY(0);
 }
 
-/* 3. Card Gentle Lift + Soft Shadow + Settle Back */
+/* 3. Card Lift */
 .card-lift {
-  box-shadow: var(--card-shadow-rest);
   transition:
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 260ms ease,
-    background-color 220ms ease;
-  will-change: transform, box-shadow;
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+  will-change: transform;
 }
 
 .card-lift:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px -18px rgba(124, 58, 237, 0.24);
 }
 
-.card-lift:active {
-  transform: translateY(-1px);
-  transition-duration: 140ms;
+.dark .card-lift:hover {
+  box-shadow: 0 20px 38px -18px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(168, 85, 247, 0.22);
 }
 
-/* ==========================================================================
-   ANIMATIONS & 3D PERSPECTIVE TRANSITIONS
-   ========================================================================== */
+/* 4. 3D Scroll Reveal */
+.reveal-base {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 18px, -16px) rotateX(4deg);
+  transform-origin: center top;
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
 
-@keyframes fadeUp {
+.reveal-base[data-visible="true"] {
+  opacity: 1;
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+}
+
+@keyframes modal3dIn {
   from {
     opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-up {
-  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes pulseSoft {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.92);
-  }
-}
-
-.animate-pulse-soft {
-  animation: pulseSoft 2s ease-in-out infinite;
-}
-
-@keyframes loaderSweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(250%);
-  }
-}
-
-.animate-loader-sweep {
-  animation: loaderSweep 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-@keyframes float3d {
-  0%, 100% {
-    transform: translate3d(0, 0px, 20px);
-  }
-  50% {
-    transform: translate3d(0, -3px, 24px);
-  }
-}
-
-.animate-float-3d {
-  animation: float3d 4.2s ease-in-out infinite;
-}
-
-@keyframes modal3dEnter {
-  from {
-    opacity: 0;
-    transform: perspective(1200px) translate3d(0, 18px, -28px) rotateX(5deg) scale(0.975);
+    transform: perspective(1200px) translate3d(0, 14px, -24px) rotateX(4deg) scale(0.985);
   }
   to {
     opacity: 1;
@@ -261,84 +189,130 @@ body {
 }
 
 .animate-modal-3d {
-  animation: modal3dEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  transform-origin: center top;
-  backface-visibility: hidden;
+  animation: modal3dIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* 3D perspective scroll reveal */
-.reveal-3d-wrap {
-  perspective: 1200px;
-}
-
-.reveal-base {
-  opacity: 0;
-  transform: translate3d(0, 24px, -20px) rotateX(4deg) scale(0.985);
-  transform-origin: center top;
-  backface-visibility: hidden;
-  transition:
-    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity;
-}
-
-.reveal-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-canvas);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.35);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
-}
-
-@media print {
-  .no-print {
-    display: none !important;
+@keyframes float3d {
+  0%,
+  100% {
+    transform: translateZ(18px) translateY(0px);
   }
-  .print-only-cv {
-    display: block !important;
-    background: #ffffff !important;
-    color: #0f172a !important;
+  50% {
+    transform: translateZ(24px) translateY(-3px);
   }
-  body {
-    background: #ffffff !important;
-    color: #0f172a !important;
+}
+
+.animate-float-3d {
+  animation: float3d 4.8s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.2s ease-in-out infinite;
+}
+
+@keyframes loaderSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.animate-loader-sweep {
+  animation: loaderSweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .reveal-base,
   .animate-fade-up,
   .animate-pulse-soft,
   .animate-loader-sweep,
   .animate-float-3d,
-  .animate-modal-3d {
-    animation: none;
+  .animate-modal-3d,
+  .card-lift,
+  .btn-tactile,
+  .btn-nudge,
+  .link-slide::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
-  .card-lift:hover,
-  .btn-tactile:hover:not(:disabled),
-  .btn-nudge:hover:not(:disabled) {
-    transform: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(147, 51, 234, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.55);
+}
+
+/* Print Stylesheet for Printable CV Export */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
   }
-  .reveal-base {
-    opacity: 1;
-    transform: none;
-    transition: none;
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-cv {
+    display: block !important;
+    position: static !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
   }
 }

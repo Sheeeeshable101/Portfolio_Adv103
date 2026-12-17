@@ -38,7 +38,7 @@ export function LoadingScreen() {
     }
 
     const startTime = performance.now();
-    const duration = 780;
+    const duration = 760;
     let rafId = 0;
     let exitTimer = 0;
 
@@ -75,7 +75,7 @@ export function LoadingScreen() {
       aria-live="polite"
       aria-label="Loading portfolio"
       style={{ perspective: "1200px" }}
-      className={`no-print fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#f8f9fb] px-6 transition-opacity duration-500 ease-out dark:bg-[#0a0c10] ${
+      className={`no-print fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#f7f5fc] px-6 transition-opacity duration-500 ease-out dark:bg-[#0b0714] ${
         exiting ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
@@ -86,31 +86,28 @@ export function LoadingScreen() {
             : "translate3d(0, 0, 0) rotateX(0deg)",
           transition: "transform 440ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
-        className="surface-card relative z-10 w-full max-w-xs rounded-2xl border border-slate-900/10 p-6 shadow-sm dark:border-white/10"
+        className="surface-card relative z-10 w-full max-w-xs rounded-2xl border border-purple-950/10 p-6 shadow-sm dark:border-white/10"
       >
         <div className="flex items-baseline justify-between">
-          <div className="flex items-baseline gap-2">
-            <span className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-[0.14em] text-slate-950 uppercase dark:text-white">
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rotate-45 rounded-[2px] bg-purple-600 dark:bg-purple-500" />
+            <span className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-[0.14em] text-[#120d21] uppercase dark:text-white">
               {portfolioData.personal.brandMark}
             </span>
-            <span className="font-mono text-xs text-sky-600 dark:text-sky-400">
-              {"// "}
-              {portfolioData.personal.edition}
-            </span>
           </div>
-          <span className="font-mono text-base font-semibold tabular-nums text-slate-950 dark:text-slate-100">
+          <span className="font-mono text-base font-semibold tabular-nums text-[#120d21] dark:text-white">
             {String(progress).padStart(3, "0")}%
           </span>
         </div>
 
-        <div className="mt-4 h-[3px] w-full overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/10">
+        <div className="mt-4 h-[3px] w-full overflow-hidden rounded-full bg-purple-950/10 dark:bg-white/10">
           <div
-            className="h-full rounded-full bg-sky-600 transition-[width] duration-75 ease-out dark:bg-sky-400"
+            className="h-full rounded-full bg-purple-600 transition-[width] duration-75 ease-out dark:bg-purple-500"
             style={{ width: `${progress}%` }}
           />
         </div>
 
-        <div className="mt-3 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-slate-500 uppercase dark:text-slate-400">
+        <div className="mt-3 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-[#5a5270] uppercase dark:text-[#a89ec0]">
           <span>{progress < 96 ? "LOADING" : "READY"}</span>
           <span>{portfolioData.personal.fullName.split(" ")[0]}</span>
         </div>

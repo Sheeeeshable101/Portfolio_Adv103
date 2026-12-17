@@ -18,10 +18,10 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          backgroundColor: "#f8f8f6",
-          color: "#0c0c0e",
+          backgroundColor: "#0b0714",
+          color: "#f8f6ff",
           fontFamily: "sans-serif",
-          border: "12px solid #0c0c0e",
+          border: "12px solid #9333ea",
         }}
       >
         <div
@@ -31,13 +31,13 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
             fontSize: "20px",
             letterSpacing: "0.14em",
-            color: "#52525b",
+            color: "#a89ec0",
           }}
         >
-          <span style={{ fontWeight: 700, color: "#0c0c0e" }}>
+          <span style={{ fontWeight: 700, color: "#ffffff" }}>
             {personal.brandMark} {"//"} {personal.edition}
           </span>
-          <span>{personal.tourDate}</span>
+          <span>{personal.shortLocation}</span>
         </div>
 
         <div
@@ -52,10 +52,10 @@ export default function OpenGraphImage() {
               fontSize: "22px",
               fontWeight: 600,
               letterSpacing: "0.12em",
-              color: "#0284c7",
+              color: "#a855f7",
             }}
           >
-            DAVAO EDUCATIONAL TOUR PORTFOLIO
+            BSIT STUDENT · ASPIRING DEVELOPER
           </div>
           <div
             style={{
@@ -63,7 +63,7 @@ export default function OpenGraphImage() {
               fontWeight: 800,
               lineHeight: 1.02,
               letterSpacing: "-0.04em",
-              color: "#0c0c0e",
+              color: "#ffffff",
             }}
           >
             {personal.fullName}
@@ -71,10 +71,10 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "26px",
-              color: "#52525b",
+              color: "#c4b8df",
             }}
           >
-            Jairosoft Inc. · PLDT VITRO Inc. · Verified Completion Certificate
+            Jairosoft Inc. · PLDT VITRO Inc. · Educational Tour Portfolio
           </div>
         </div>
 
@@ -84,13 +84,13 @@ export default function OpenGraphImage() {
             alignItems: "center",
             justifyContent: "space-between",
             paddingTop: "24px",
-            borderTop: "2px solid #e4e4e0",
+            borderTop: "2px solid rgba(255,255,255,0.12)",
             fontSize: "20px",
-            color: "#52525b",
+            color: "#a89ec0",
           }}
         >
-          <span>{personal.shortLocation}</span>
-          <span>{personal.organizer}</span>
+          <span>Holy Cross of Davao College</span>
+          <span>toongadv103.vercel.app</span>
         </div>
       </div>
     ),
