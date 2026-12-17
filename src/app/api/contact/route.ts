@@ -16,6 +16,22 @@ interface FormSubmitResponse {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function sanitizeSingleLine(input: unknown): string {
+  if (typeof input !== "string") return "";
+  return input
+    .replace(/[\r\n\0-\x1F\x7F]+/g, " ")
+    .replace(/[<>]/g, "")
+    .trim();
+}
+
+function sanitizeMultiline(input: unknown): string {
+  if (typeof input !== "string") return "";
+  return input
+    .replace(/[\0-\x08\x0B\x0C\x0E-\x1F\x7F]+/g, "")
+    .replace(/[<>]/g, "")
+    .trim();
+}
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as ContactPayload;
@@ -28,10 +44,10 @@ export async function POST(request: Request) {
       });
     }
 
-    const name = typeof body.name === "string" ? body.name.trim() : "";
-    const email = typeof body.email === "string" ? body.email.trim() : "";
-    const subject = typeof body.subject === "string" ? body.subject.trim() : "";
-    const message = typeof body.message === "string" ? body.message.trim() : "";
+    const name = sanitizeSingleLine(body.name);
+    const email = sanitizeSingleLine(body.email);
+    const subject = sanitizeSingleLine(body.subject);
+    const message = sanitizeMultiline(body.message);
 
     if (name.length < 2 || name.length > 100) {
       return NextResponse.json(

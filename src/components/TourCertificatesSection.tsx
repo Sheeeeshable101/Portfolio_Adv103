@@ -35,7 +35,7 @@ export function TourCertificatesSection() {
         <RevealOnScroll variant="wipe">
           <SectionHeading
             index="05"
-            label="certificate.cert"
+            label="Certificate"
             title="Educational Tour Certificate"
             description="Official Certificate of Completion for the Davao City Educational Tour."
           />
@@ -161,7 +161,7 @@ export function TourCertificatesSection() {
         index={lightboxIndex}
         onIndexChange={setLightboxIndex}
         onClose={() => setLightboxIndex(null)}
-        labelPrefix="CERT"
+        labelPrefix="Certificate"
       />
     </section>
   );

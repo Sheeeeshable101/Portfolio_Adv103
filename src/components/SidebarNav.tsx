@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   Check,
+  Clock,
+  Compass,
   Copy,
-  Cpu,
   Menu,
   Moon,
   Search,
   Sun,
-  Terminal,
   X,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
@@ -140,8 +140,8 @@ export function SidebarNav({
             <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 font-mono text-xs font-bold text-cyan-700 dark:text-cyan-400">
               AT
             </span>
-            <span className="font-mono text-xs font-semibold tracking-wider text-[#0a101f] dark:text-[#edf4ff]">
-              TOONG.DEV
+            <span className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-[#0a101f] dark:text-[#edf4ff]">
+              Alfonz Toong
             </span>
           </Link>
 
@@ -214,18 +214,6 @@ export function SidebarNav({
         className="no-print hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-slate-900/10 lg:bg-[#f3f6fb] lg:px-4 lg:py-5 xl:w-72 xl:px-5 dark:lg:border-cyan-400/14 dark:lg:bg-[#070b14]"
       >
         <div className="min-h-0 flex-1 overflow-y-auto pr-0.5">
-          {/* Compact IDE Window Header */}
-          <div className="mb-4 flex items-center justify-between rounded-lg border border-slate-900/10 bg-white px-3 py-1.5 font-mono text-[10px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#8496b2]">
-            <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-rose-400/80" />
-              <span className="h-2 w-2 rounded-full bg-amber-400/80" />
-              <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-            </div>
-            <span className="font-semibold tracking-wider text-cyan-700 dark:text-cyan-400">
-              TOONG.DEV
-            </span>
-          </div>
-
           {/* Identity Block */}
           <Link
             href="/#top"
@@ -233,29 +221,29 @@ export function SidebarNav({
             className="group block"
           >
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 font-mono text-xs font-bold text-cyan-700 transition-colors group-hover:bg-cyan-500 group-hover:text-[#05080f] dark:text-cyan-300">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 font-[family-name:var(--font-space-grotesk)] text-xs font-bold text-cyan-700 transition-colors group-hover:bg-cyan-500 group-hover:text-[#05080f] dark:text-cyan-300">
                 AT
               </span>
               <div className="min-w-0">
                 <div className="truncate font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-[#0a101f] dark:text-[#edf4ff]">
                   {personal.fullName}
                 </div>
-                <div className="truncate font-mono text-[10px] text-cyan-700 dark:text-cyan-400">
-                  BSIT {"//"} Developer
+                <div className="truncate text-[11px] font-medium text-cyan-700 dark:text-cyan-400">
+                  BSIT · Aspiring Developer
                 </div>
               </div>
             </div>
           </Link>
 
-          {/* Compact Telemetry Bar */}
-          <div className="mt-3.5 rounded-lg border border-slate-900/10 bg-white px-3 py-2 font-mono text-[10px] dark:border-cyan-400/15 dark:bg-[#0b111d]">
+          {/* Local Location & Time Bar */}
+          <div className="mt-4 rounded-lg border border-slate-900/10 bg-white px-3 py-2 text-[11px] dark:border-cyan-400/15 dark:bg-[#0b111d]">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#0a101f] dark:text-[#edf4ff]">
                 <span className="animate-pulse-soft h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                ONLINE
+                Davao City
               </span>
               <span className="inline-flex items-center gap-1 text-[#4b5870] dark:text-[#8496b2]">
-                <Cpu className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
+                <Clock className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
                 <span className="tabular-nums text-[#0a101f] dark:text-[#edf4ff]">
                   {localTime}
                 </span>
@@ -263,12 +251,12 @@ export function SidebarNav({
             </div>
           </div>
 
-          {/* Explorer File-Tree */}
-          <nav aria-label="Module explorer" className="mt-5">
-            <div className="mb-1.5 flex items-center px-2 font-mono text-[10px] font-semibold tracking-[0.14em] text-[#4b5870] uppercase dark:text-[#8496b2]">
+          {/* Section Navigation */}
+          <nav aria-label="Portfolio sections" className="mt-5">
+            <div className="mb-1.5 flex items-center px-2 text-[11px] font-semibold tracking-[0.1em] text-[#4b5870] uppercase dark:text-[#8496b2]">
               <span className="inline-flex items-center gap-1.5">
-                <Terminal className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
-                <span>Explorer</span>
+                <Compass className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
+                <span>Navigation</span>
               </span>
             </div>
 
@@ -311,13 +299,13 @@ export function SidebarNav({
                               <Link
                                 href={`/#${visit.id}`}
                                 onClick={(e) => handleNavClick(e, visit.id, visit.title)}
-                                className={`block rounded-md px-2 py-1 font-mono text-[11px] transition-colors ${
+                                className={`block rounded-md px-2 py-1 text-xs transition-colors ${
                                   subActive
                                     ? "font-semibold text-cyan-700 dark:text-cyan-300"
                                     : "text-[#4b5870] hover:text-[#0a101f] dark:text-[#8496b2] dark:hover:text-[#edf4ff]"
                                 }`}
                               >
-                                ↳ {visit.title}
+                                {visit.title}
                               </Link>
                             </li>
                           );
@@ -331,14 +319,14 @@ export function SidebarNav({
           </nav>
         </div>
 
-        {/* Bottom Command Dock */}
+        {/* Bottom Quick Controls */}
         <div className="mt-4 border-t border-slate-900/10 pt-3.5 dark:border-cyan-400/14">
           <div className="grid grid-cols-3 gap-1.5">
             <button
               type="button"
               onClick={onToggleTheme}
               title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="btn-nudge inline-flex items-center justify-center gap-1 rounded-lg border border-slate-900/10 bg-white py-1.5 font-mono text-[10px] text-[#0a101f] hover:border-cyan-500/60 dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#edf4ff] dark:hover:border-cyan-400/60"
+              className="btn-nudge inline-flex items-center justify-center gap-1 rounded-lg border border-slate-900/10 bg-white py-1.5 text-[11px] font-medium text-[#0a101f] hover:border-cyan-500/60 dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#edf4ff] dark:hover:border-cyan-400/60"
             >
               {theme === "dark" ? (
                 <>
@@ -356,28 +344,28 @@ export function SidebarNav({
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              title="Command Palette (Ctrl + K)"
-              className="btn-nudge inline-flex items-center justify-center gap-1 rounded-lg border border-slate-900/10 bg-white py-1.5 font-mono text-[10px] text-[#4b5870] hover:border-cyan-500/60 hover:text-[#0a101f] dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#8496b2] dark:hover:border-cyan-400/60 dark:hover:text-[#edf4ff]"
+              title="Quick Search (Ctrl + K)"
+              className="btn-nudge inline-flex items-center justify-center gap-1 rounded-lg border border-slate-900/10 bg-white py-1.5 text-[11px] font-medium text-[#4b5870] hover:border-cyan-500/60 hover:text-[#0a101f] dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#8496b2] dark:hover:border-cyan-400/60 dark:hover:text-[#edf4ff]"
             >
               <Search className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
-              <span>Ctrl K</span>
+              <span>Search</span>
             </button>
 
             <button
               type="button"
               onClick={handleCopyEmail}
               title={`Copy ${personal.email}`}
-              className="btn-nudge inline-flex items-center justify-center gap-1 rounded-lg border border-slate-900/10 bg-white py-1.5 font-mono text-[10px] text-[#4b5870] hover:border-cyan-500/60 hover:text-[#0a101f] dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#8496b2] dark:hover:border-cyan-400/60 dark:hover:text-[#edf4ff]"
+              className="btn-nudge inline-flex items-center justify-center gap-1 rounded-lg border border-slate-900/10 bg-white py-1.5 text-[11px] font-medium text-[#4b5870] hover:border-cyan-500/60 hover:text-[#0a101f] dark:border-cyan-400/15 dark:bg-[#0b111d] dark:text-[#8496b2] dark:hover:border-cyan-400/60 dark:hover:text-[#edf4ff]"
             >
               {copiedEmail ? (
                 <>
                   <Check className="h-3 w-3 text-emerald-500" />
-                  <span>Done</span>
+                  <span>Copied</span>
                 </>
               ) : (
                 <>
                   <Copy className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
-                  <span>Mail</span>
+                  <span>Email</span>
                 </>
               )}
             </button>

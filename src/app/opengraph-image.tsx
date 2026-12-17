@@ -34,10 +34,10 @@ export default function OpenGraphImage() {
             color: "#8496b2",
           }}
         >
-          <span style={{ fontWeight: 700, color: "#22d3ee" }}>
-            SYS://PORTFOLIO/{personal.brandMark}
+          <span style={{ fontWeight: 700, color: "#22d3ee", fontFamily: "sans-serif" }}>
+            BSIT PORTFOLIO · {personal.brandMark}
           </span>
-          <span>{personal.shortLocation}</span>
+          <span style={{ fontFamily: "sans-serif" }}>{personal.shortLocation}</span>
         </div>
 
         <div
@@ -51,11 +51,12 @@ export default function OpenGraphImage() {
             style={{
               fontSize: "22px",
               fontWeight: 600,
-              letterSpacing: "0.12em",
+              letterSpacing: "0.08em",
               color: "#22d3ee",
+              fontFamily: "sans-serif",
             }}
           >
-            &gt; BSIT STUDENT · ASPIRING DEVELOPER
+            BSIT STUDENT · ASPIRING DEVELOPER
           </div>
           <div
             style={{
@@ -91,8 +92,10 @@ export default function OpenGraphImage() {
             color: "#8496b2",
           }}
         >
-          <span>Holy Cross of Davao College</span>
-          <span style={{ color: "#34d399" }}>● ONLINE · toongadv103.vercel.app</span>
+          <span style={{ fontFamily: "sans-serif" }}>Holy Cross of Davao College</span>
+          <span style={{ color: "#34d399", fontFamily: "sans-serif" }}>
+            toongadv103.vercel.app
+          </span>
         </div>
       </div>
     ),

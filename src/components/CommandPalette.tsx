@@ -61,7 +61,7 @@ export function CommandPalette({
         id: "sec-top",
         group: "Sections",
         label: "Overview (Top)",
-        hint: "#top",
+        hint: "Section",
         keywords: "home top overview start",
         perform: () => jumpTo("top", "Overview"),
       },
@@ -69,7 +69,7 @@ export function CommandPalette({
         id: "sec-about",
         group: "Sections",
         label: "Profile & Curriculum Vitae",
-        hint: "#about",
+        hint: "Section",
         keywords: "about bio profile cv personal data",
         perform: () => jumpTo("about", "Profile & CV"),
       },
@@ -77,7 +77,7 @@ export function CommandPalette({
         id: "sec-skills",
         group: "Sections",
         label: "Tech Stack (3D)",
-        hint: "#skills",
+        hint: "Section",
         keywords: "tech stack skills html css javascript c++ github",
         perform: () => jumpTo("skills", "Tech Stack"),
       },
@@ -85,15 +85,15 @@ export function CommandPalette({
         id: "sec-background",
         group: "Sections",
         label: "Experience & Education",
-        hint: "#background",
+        hint: "Section",
         keywords: "experience school librarian clerk education holy cross bsit",
-        perform: () => jumpTo("background", "Experience & Edu"),
+        perform: () => jumpTo("background", "Experience & Education"),
       },
       ...tourJournals.map((visit) => ({
         id: `visit-${visit.id}`,
         group: "Sections" as const,
         label: `${visit.title} — Visit, Photos & Reflection`,
-        hint: `#${visit.id}`,
+        hint: "Visit",
         keywords: `${visit.title} ${visit.subtitle} ${visit.location} photos reflection`,
         perform: () => jumpTo(visit.id, visit.title),
       })),
@@ -101,7 +101,7 @@ export function CommandPalette({
         id: "sec-certificate",
         group: "Sections",
         label: "Educational Tour Certificate",
-        hint: "#certificate",
+        hint: "Section",
         keywords: "certificate completion credential world of adventures",
         perform: () => jumpTo("certificate", "Certificate"),
       },
@@ -109,7 +109,7 @@ export function CommandPalette({
         id: "sec-documents",
         group: "Sections",
         label: "Journal, Evaluation & Permit",
-        hint: "#documents",
+        hint: "Section",
         keywords: "documents learning journal handwritten notes evaluation survey permit",
         perform: () => jumpTo("documents", "Documents"),
       },
@@ -117,7 +117,7 @@ export function CommandPalette({
         id: "sec-contact",
         group: "Sections",
         label: "Contact",
-        hint: "#contact",
+        hint: "Section",
         keywords: "contact email phone message form",
         perform: () => jumpTo("contact", "Contact"),
       },
@@ -256,8 +256,8 @@ export function CommandPalette({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="> Run command or jump to section..."
-            className="w-full bg-transparent font-mono text-xs text-[#0a101f] placeholder:text-[#4b5870]/65 focus:outline-none dark:text-[#edf4ff] dark:placeholder:text-[#8496b2]/65"
+            placeholder="Search sections or quick actions..."
+            className="w-full bg-transparent text-sm text-[#0a101f] placeholder:text-[#4b5870]/65 focus:outline-none dark:text-[#edf4ff] dark:placeholder:text-[#8496b2]/65"
           />
           <button
             type="button"
@@ -306,13 +306,13 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-900/10 bg-[#f3f6fb] px-4 py-2 font-mono text-[10px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#05080f] dark:text-[#8496b2]">
+        <div className="flex items-center justify-between border-t border-slate-900/10 bg-[#f3f6fb] px-4 py-2 text-[11px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#05080f] dark:text-[#8496b2]">
           <div className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
-            <span>↵ Execute</span>
+            <span>↵ Open</span>
             <span>ESC Close</span>
           </div>
-          <span className="text-cyan-700 dark:text-cyan-400">TOONG.DEV</span>
+          <span className="font-medium text-cyan-700 dark:text-cyan-400">Quick Search</span>
         </div>
       </div>
     </div>

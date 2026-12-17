@@ -75,11 +75,11 @@ export function SiteShell({ children }: SiteShellProps) {
       } catch {
         // Ignore storage restrictions
       }
-      notify(next === "dark" ? "Dark tech mode enabled" : "Light mode enabled");
+      notify(next === "dark" ? "Dark mode enabled" : "Light mode enabled");
     };
 
     triggerWipe(
-      next === "dark" ? "// DARK_TECH_MODE" : "// LIGHT_MODE",
+      next === "dark" ? "Dark Mode" : "Light Mode",
       next === "dark" ? "theme-dark" : "theme-light",
       applyTheme
     );
@@ -109,7 +109,7 @@ export function SiteShell({ children }: SiteShellProps) {
         return;
       }
 
-      const displayLabel = label ? `// ${label}` : `// ${sectionId}`;
+      const displayLabel = label || "Section";
       triggerWipe(displayLabel, "section", () => {
         const html = document.documentElement;
         const prevBehavior = html.style.scrollBehavior;

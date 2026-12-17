@@ -17,12 +17,12 @@ export function SkillsSection() {
         <RevealOnScroll variant="wipe">
           <SectionHeading
             index="02"
-            label="tech_stack.3d"
+            label="Tech Stack"
             title="Technical Skills"
-            description="Interactive 3D modules for core languages and tools."
+            description="Interactive 3D cards showcasing core technologies and tools."
             aside={
-              <span className="font-mono text-xs text-cyan-700 dark:text-cyan-400">
-                {String(techStack.length).padStart(2, "0")} MODULES_LOADED
+              <span className="text-xs font-semibold text-cyan-700 dark:text-cyan-400">
+                {techStack.length} Core Technologies
               </span>
             }
           />

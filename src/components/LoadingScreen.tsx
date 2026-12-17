@@ -279,12 +279,15 @@ export function LoadingScreen() {
         }}
         className="tech-panel tech-brackets relative z-10 w-full max-w-xs rounded-xl border border-cyan-600/30 p-5 shadow-2xl dark:border-cyan-400/30"
       >
-        <div className="flex items-center justify-between font-mono text-xs">
-          <span className="glitch-text inline-flex items-center gap-2 font-semibold text-[#0a101f] dark:text-[#edf4ff]" data-text="SYS://TOONG">
+        <div className="flex items-center justify-between text-xs">
+          <span
+            className="glitch-text inline-flex items-center gap-2 font-semibold text-[#0a101f] dark:text-[#edf4ff]"
+            data-text={portfolioData.personal.fullName}
+          >
             <span className="h-2 w-2 rounded-full bg-cyan-500 shadow-[0_0_8px_rgba(34,211,238,0.85)]" />
-            SYS://TOONG
+            Alfonz Toong
           </span>
-          <span className="tabular-nums text-cyan-700 dark:text-cyan-400">
+          <span className="font-mono tabular-nums text-cyan-700 dark:text-cyan-400">
             {String(progress).padStart(3, "0")}%
           </span>
         </div>
@@ -296,8 +299,8 @@ export function LoadingScreen() {
           />
         </div>
 
-        <div className="mt-3 flex items-center justify-between font-mono text-[10px] tracking-wider text-[#4b5870] uppercase dark:text-[#8496b2]">
-          <span>{progress < 96 ? "> pixel_matrix.init()" : "> viewport.ready"}</span>
+        <div className="mt-3 flex items-center justify-between text-[11px] font-medium text-[#4b5870] dark:text-[#8496b2]">
+          <span>{progress < 96 ? "Loading Portfolio..." : "Ready"}</span>
           <span>{portfolioData.personal.edition}</span>
         </div>
       </div>

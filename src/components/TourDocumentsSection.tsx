@@ -48,7 +48,7 @@ export function TourDocumentsSection() {
         <RevealOnScroll variant="wipe">
           <SectionHeading
             index="06"
-            label="documents.dir"
+            label="Documents"
             title="Journal, Evaluation & Permit"
             description="HCDC Learning Journal scans, evaluation survey confirmation, and validated final exam permit."
             aside={
@@ -103,8 +103,8 @@ export function TourDocumentsSection() {
                   className="h-full w-full rounded border border-slate-900/10 bg-white object-contain shadow-sm transition-transform duration-500 ease-out group-hover:scale-[1.025] dark:border-white/15"
                 />
 
-                <span className="absolute bottom-2 left-2 rounded border border-cyan-400/35 bg-[#05080f]/85 px-2 py-0.5 font-mono text-[9px] font-medium text-cyan-300 backdrop-blur-sm">
-                  DOC_0{idx + 1}
+                <span className="absolute bottom-2 left-2 rounded border border-cyan-400/35 bg-[#05080f]/85 px-2 py-0.5 text-[10px] font-medium text-cyan-200 backdrop-blur-sm">
+                  Document 0{idx + 1}
                 </span>
 
                 <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-cyan-500/95 px-2 py-1 font-mono text-[10px] font-semibold text-[#05080f] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
@@ -154,7 +154,7 @@ export function TourDocumentsSection() {
         index={lightboxIndex}
         onIndexChange={setLightboxIndex}
         onClose={() => setLightboxIndex(null)}
-        labelPrefix="DOC"
+        labelPrefix="Document"
       />
     </section>
   );

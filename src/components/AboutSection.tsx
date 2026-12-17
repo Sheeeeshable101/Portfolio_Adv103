@@ -10,20 +10,19 @@ export function AboutSection() {
   const { personal, about } = portfolioData;
   const [showCvDetails, setShowCvDetails] = useState(false);
 
-  // Even 8-item spec table -> 4 balanced 2-column rows with zero empty orphan cell
   const primaryDossier = [
-    { label: "full_name", value: personal.fullName },
-    { label: "program", value: "BS in Information Technology (HCDC)" },
-    { label: "track", value: "Aspiring Developer" },
-    { label: "languages", value: personal.languages },
-    { label: "phone", value: personal.phone, href: `tel:${personal.phone}` },
-    { label: "personal_email", value: personal.email, href: `mailto:${personal.email}` },
+    { label: "Full Name", value: personal.fullName },
+    { label: "Program", value: "BS in Information Technology (HCDC)" },
+    { label: "Career Goal", value: "Aspiring Developer" },
+    { label: "Languages", value: personal.languages },
+    { label: "Phone", value: personal.phone, href: `tel:${personal.phone}` },
+    { label: "Personal Email", value: personal.email, href: `mailto:${personal.email}` },
     {
-      label: "school_email",
+      label: "School Email",
       value: personal.schoolEmail,
       href: `mailto:${personal.schoolEmail}`,
     },
-    { label: "location", value: `${personal.shortLocation} (${personal.timezoneLabel})` },
+    { label: "Location", value: `${personal.shortLocation} (${personal.timezoneLabel})` },
   ];
 
   return (
@@ -35,7 +34,7 @@ export function AboutSection() {
         <RevealOnScroll variant="wipe">
           <SectionHeading
             index="01"
-            label="profile.cv"
+            label="Profile"
             title={about.heading}
             description="Student profile and structured curriculum vitae."
           />
@@ -53,18 +52,20 @@ export function AboutSection() {
           {/* Razor-Clean Gap-Hairline CV Spec Table (Zero Double Borders, Zero Orphans) */}
           <RevealOnScroll variant="sheet3d" delayMs={80}>
             <div className="tech-panel tech-brackets overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/18">
-            <div className="flex items-center justify-between border-b border-slate-900/10 bg-[#e9eff7] px-5 py-2.5 font-mono text-[11px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#0e1626] dark:text-[#8496b2]">
+            <div className="flex items-center justify-between border-b border-slate-900/10 bg-[#e9eff7] px-5 py-2.5 text-xs font-semibold text-[#0a101f] dark:border-cyan-400/15 dark:bg-[#0e1626] dark:text-[#edf4ff]">
               <span className="inline-flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-cyan-500" />
-                <span>curriculum_vitae.json</span>
+                <span>Curriculum Vitae</span>
               </span>
-              <span className="text-cyan-700 dark:text-cyan-400">BSIT · HCDC</span>
+              <span className="text-[11px] font-medium text-cyan-700 dark:text-cyan-400">
+                BSIT · HCDC
+              </span>
             </div>
 
             <dl className="grid grid-cols-1 gap-px bg-slate-900/10 sm:grid-cols-2 dark:bg-cyan-400/12">
               {primaryDossier.map((row) => (
                 <div key={row.label} className="bg-white px-5 py-3.5 dark:bg-[#0b111d]">
-                  <dt className="font-mono text-[10px] tracking-[0.12em] text-cyan-700 uppercase dark:text-cyan-400/90">
+                  <dt className="text-[11px] font-semibold tracking-wide text-cyan-700 uppercase dark:text-cyan-400/90">
                     {row.label}
                   </dt>
                   <dd className="mt-1 break-words text-sm font-medium text-[#0a101f] dark:text-[#edf4ff]">
@@ -88,10 +89,10 @@ export function AboutSection() {
                 type="button"
                 onClick={() => setShowCvDetails((prev) => !prev)}
                 aria-expanded={showCvDetails}
-                className="group flex w-full items-center justify-between bg-[#e9eff7]/70 px-5 py-3 font-mono text-[11px] font-medium text-[#0a101f] transition-colors hover:text-cyan-700 dark:bg-[#0e1626]/80 dark:text-[#c9d6ea] dark:hover:text-cyan-300"
+                className="group flex w-full items-center justify-between bg-[#e9eff7]/70 px-5 py-3 text-xs font-semibold text-[#0a101f] transition-colors hover:text-cyan-700 dark:bg-[#0e1626]/80 dark:text-[#c9d6ea] dark:hover:text-cyan-300"
               >
                 <span>
-                  {showCvDetails ? "− collapse personal_data[]" : "+ expand personal_data[]"}
+                  {showCvDetails ? "Hide Personal Information" : "View Personal Information"}
                 </span>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform duration-300 ${

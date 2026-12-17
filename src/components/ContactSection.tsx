@@ -221,21 +221,21 @@ export function ContactSection() {
   const contactItems = [
     {
       key: "email",
-      label: "personal_email",
+      label: "Personal Email",
       value: personal.email,
       href: `mailto:${personal.email}`,
       icon: Mail,
     },
     {
       key: "school-email",
-      label: "school_email",
+      label: "School Email",
       value: personal.schoolEmail,
       href: `mailto:${personal.schoolEmail}`,
       icon: Mail,
     },
     {
       key: "phone",
-      label: "mobile",
+      label: "Mobile",
       value: personal.phone,
       href: `tel:${personal.phone}`,
       icon: Phone,
@@ -251,7 +251,7 @@ export function ContactSection() {
         <RevealOnScroll variant="wipe">
           <SectionHeading
             index="07"
-            label="contact.sh"
+            label="Contact"
             title="Get in Touch"
             description={`Messages sent here are forwarded directly to ${personal.email}.`}
           />
@@ -261,8 +261,8 @@ export function ContactSection() {
           {/* Direct Channels */}
           <RevealOnScroll variant="box3d" className="lg:col-span-5">
             <div className="tech-panel flex h-full flex-col overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/18">
-              <div className="flex items-center justify-between border-b border-slate-900/8 bg-[#e9eff7] px-5 py-3 font-mono text-[11px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#0e1626] dark:text-[#8496b2]">
-                <span>direct_channels.cfg</span>
+              <div className="flex items-center justify-between border-b border-slate-900/8 bg-[#e9eff7] px-5 py-3 text-xs font-semibold text-[#0a101f] dark:border-cyan-400/15 dark:bg-[#0e1626] dark:text-[#edf4ff]">
+                <span>Direct Contact</span>
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
               </div>
 
@@ -272,21 +272,21 @@ export function ContactSection() {
                   const isCopied = copiedKey === item.key;
                   return (
                     <div key={item.key} className="px-5 py-3.5">
-                      <div className="flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-cyan-700 uppercase dark:text-cyan-400/90">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-cyan-700 uppercase dark:text-cyan-400/90">
                         <Icon className="h-3 w-3" />
                         <span>{item.label}</span>
                       </div>
                       <div className="mt-1.5 flex items-center justify-between gap-2">
                         <a
                           href={item.href}
-                          className="link-slide truncate font-mono text-xs font-medium text-[#0a101f] hover:text-cyan-700 dark:text-[#edf4ff] dark:hover:text-cyan-300"
+                          className="link-slide truncate text-sm font-medium text-[#0a101f] hover:text-cyan-700 dark:text-[#edf4ff] dark:hover:text-cyan-300"
                         >
                           {item.value}
                         </a>
                         <button
                           type="button"
                           onClick={() => handleCopy(item.key, item.value)}
-                          className="btn-nudge inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-900/10 bg-[#f3f6fb] px-2 py-1 font-mono text-[10px] text-[#4b5870] hover:border-cyan-500 hover:text-cyan-700 dark:border-cyan-400/15 dark:bg-[#05080f] dark:text-[#8496b2] dark:hover:border-cyan-400 dark:hover:text-cyan-300"
+                          className="btn-nudge inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-900/10 bg-[#f3f6fb] px-2.5 py-1 text-[11px] font-medium text-[#4b5870] hover:border-cyan-500 hover:text-cyan-700 dark:border-cyan-400/15 dark:bg-[#05080f] dark:text-[#8496b2] dark:hover:border-cyan-400 dark:hover:text-cyan-300"
                         >
                           {isCopied ? (
                             <>
@@ -305,7 +305,7 @@ export function ContactSection() {
                   );
                 })}
 
-                <div className="flex items-center gap-2 px-5 py-3.5 font-mono text-xs text-[#4b5870] dark:text-[#8496b2]">
+                <div className="flex items-center gap-2 px-5 py-3.5 text-xs text-[#4b5870] dark:text-[#8496b2]">
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-cyan-600 dark:text-cyan-400" />
                   <span>
                     {personal.shortLocation} ({personal.timezoneLabel})
@@ -336,11 +336,16 @@ export function ContactSection() {
             </div>
           </RevealOnScroll>
 
-          {/* Terminal Form Panel */}
+          {/* Contact Form Panel */}
           <RevealOnScroll variant="box3d" delayMs={80} className="lg:col-span-7">
             <div className="tech-panel tech-brackets flex h-full flex-col overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/20">
-              <div className="flex items-center justify-between border-b border-slate-900/8 bg-[#e9eff7] px-5 py-3 font-mono text-[11px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#0e1626] dark:text-[#8496b2]">
-                <span>$ ./send_message.sh --to {personal.email}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/8 bg-[#e9eff7] px-5 py-3 text-xs dark:border-cyan-400/15 dark:bg-[#0e1626]">
+                <span className="font-semibold text-[#0a101f] dark:text-[#edf4ff]">
+                  Send a Message
+                </span>
+                <span className="text-[11px] text-[#4b5870] dark:text-[#8496b2]">
+                  Delivered to {personal.email}
+                </span>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4 p-5 sm:p-6">
@@ -359,9 +364,9 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="mb-1.5 block font-mono text-[10px] tracking-wider text-cyan-700 uppercase dark:text-cyan-400/90"
+                      className="mb-1.5 block text-xs font-medium text-[#0a101f] dark:text-[#c9d6ea]"
                     >
-                      name *
+                      Name *
                     </label>
                     <input
                       id="contact-name"
@@ -379,9 +384,9 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="mb-1.5 block font-mono text-[10px] tracking-wider text-cyan-700 uppercase dark:text-cyan-400/90"
+                      className="mb-1.5 block text-xs font-medium text-[#0a101f] dark:text-[#c9d6ea]"
                     >
-                      email *
+                      Email *
                     </label>
                     <input
                       id="contact-email"
@@ -400,9 +405,9 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="mb-1.5 block font-mono text-[10px] tracking-wider text-cyan-700 uppercase dark:text-cyan-400/90"
+                    className="mb-1.5 block text-xs font-medium text-[#0a101f] dark:text-[#c9d6ea]"
                   >
-                    subject
+                    Subject
                   </label>
                   <input
                     id="contact-subject"
@@ -419,9 +424,9 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="mb-1.5 block font-mono text-[10px] tracking-wider text-cyan-700 uppercase dark:text-cyan-400/90"
+                    className="mb-1.5 block text-xs font-medium text-[#0a101f] dark:text-[#c9d6ea]"
                   >
-                    message *
+                    Message *
                   </label>
                   <textarea
                     id="contact-message"
@@ -483,11 +488,11 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="btn-tactile btn-pixel-sweep group inline-flex items-center gap-2 rounded-lg bg-cyan-600 px-5 py-2.5 font-mono text-xs font-semibold text-white hover:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-cyan-400 dark:text-[#05080f] dark:hover:bg-cyan-300"
+                    className="btn-tactile btn-pixel-sweep group inline-flex items-center gap-2 rounded-lg bg-cyan-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm dark:bg-cyan-400 dark:text-[#05080f] dark:hover:bg-cyan-300"
                   >
                     <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     <span>
-                      {status === "submitting" ? "transmitting..." : "send_message()"}
+                      {status === "submitting" ? "Sending..." : "Send Message"}
                     </span>
                   </button>
                 </div>

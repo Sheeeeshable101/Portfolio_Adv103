@@ -44,7 +44,7 @@ export function TourVisitsSection() {
         <RevealOnScroll variant="wipe">
           <SectionHeading
             index="04"
-            label="tour_visits/"
+            label="Educational Tour"
             title="Company Visits"
             description="Field photographs, technical learnings, and personal reflections from Davao industry visits."
             aside={
@@ -108,18 +108,15 @@ export function TourVisitsSection() {
                   id={entry.id}
                   className="animate-tab-3d tech-panel tech-brackets scroll-mt-20 overflow-hidden rounded-xl border border-slate-900/10 lg:scroll-mt-6 dark:border-cyan-400/20"
                 >
-                {/* Terminal Window Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/10 bg-[#e9eff7] px-5 py-2.5 font-mono text-[11px] dark:border-cyan-400/15 dark:bg-[#0e1626]">
+                {/* Visit Header Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/10 bg-[#e9eff7] px-5 py-2.5 text-xs dark:border-cyan-400/15 dark:bg-[#0e1626]">
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-cyan-500 shadow-[0_0_8px_rgba(34,211,238,0.85)]" />
                     <span className="font-semibold text-[#0a101f] dark:text-[#edf4ff]">
-                      {entry.id}_visit.log
-                    </span>
-                    <span className="text-[#4b5870] dark:text-[#8496b2]">
-                      {"//"} VISIT_{String(visitIdx + 1).padStart(2, "0")}
+                      {entry.category}
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 text-[10px] text-[#4b5870] dark:text-[#8496b2]">
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#4b5870] dark:text-[#8496b2]">
                     <span className="inline-flex items-center gap-1">
                       <Calendar className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
                       {entry.date}
@@ -167,8 +164,8 @@ export function TourVisitsSection() {
                                   : "object-cover"
                               }`}
                             />
-                            <span className="absolute bottom-2 left-2 rounded border border-cyan-400/35 bg-[#05080f]/85 px-2 py-0.5 font-mono text-[9px] font-medium text-cyan-300 backdrop-blur-sm">
-                              IMG_0{idx + 1}
+                            <span className="absolute bottom-2 left-2 rounded border border-cyan-400/35 bg-[#05080f]/85 px-2 py-0.5 text-[10px] font-medium text-cyan-200 backdrop-blur-sm">
+                              Photo 0{idx + 1}
                             </span>
                             <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded bg-cyan-500/95 px-2 py-1 font-mono text-[10px] font-semibold text-[#05080f] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                               <Expand className="h-3 w-3" />
@@ -188,8 +185,8 @@ export function TourVisitsSection() {
                   {/* 2. Overview & Personal Reflection */}
                   <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
                     <div className="rounded-xl border border-slate-900/8 bg-[#f3f6fb] p-5 md:col-span-5 dark:border-cyan-400/12 dark:bg-[#070c16]">
-                      <div className="font-mono text-[10px] font-semibold tracking-[0.14em] text-cyan-700 uppercase dark:text-cyan-400">
-                        &gt; overview
+                      <div className="text-[11px] font-semibold tracking-wider text-cyan-700 uppercase dark:text-cyan-400">
+                        Overview
                       </div>
 
                       {entry.meta.length > 0 && (
@@ -233,8 +230,8 @@ export function TourVisitsSection() {
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-cyan-600 dark:bg-cyan-400"
                       />
-                      <div className="font-mono text-[10px] font-semibold tracking-[0.14em] text-cyan-700 uppercase dark:text-cyan-400">
-                        &gt; personal_reflection
+                      <div className="text-[11px] font-semibold tracking-wider text-cyan-700 uppercase dark:text-cyan-400">
+                        Personal Reflection
                       </div>
                       <div className="mt-3 space-y-3 text-sm leading-[1.78] text-[#253045] dark:text-[#c9d6ea]">
                         {entry.reflection.map((paragraph, idx) => (
@@ -247,8 +244,8 @@ export function TourVisitsSection() {
                   {/* 3. Key Technical Learnings */}
                   {entry.learnings.length > 0 && (
                     <div>
-                      <div className="mb-3 font-mono text-[10px] font-semibold tracking-[0.14em] text-[#4b5870] uppercase dark:text-[#8496b2]">
-                        &gt; key_learnings ({entry.learnings.length})
+                      <div className="mb-3 text-[11px] font-semibold tracking-wider text-[#4b5870] uppercase dark:text-[#8496b2]">
+                        Key Learnings ({entry.learnings.length})
                       </div>
                       <div className={`grid grid-cols-1 gap-4 ${learningGridCols}`}>
                         {entry.learnings.map((topic) => (
@@ -256,8 +253,8 @@ export function TourVisitsSection() {
                             key={topic.number}
                             className="rounded-xl border border-slate-900/8 bg-[#f3f6fb] p-4 dark:border-cyan-400/12 dark:bg-[#070c16]"
                           >
-                            <div className="font-mono text-[10px] font-semibold text-cyan-700 dark:text-cyan-400">
-                              MOD_{topic.number}
+                            <div className="text-[11px] font-semibold text-cyan-700 dark:text-cyan-400">
+                              Topic {topic.number}
                             </div>
                             <h4 className="mt-1.5 font-[family-name:var(--font-space-grotesk)] text-base font-semibold text-[#0a101f] dark:text-[#edf4ff]">
                               {topic.title}
@@ -298,7 +295,7 @@ export function TourVisitsSection() {
           setLightbox((prev) => (prev ? { ...prev, index: nextIdx } : null))
         }
         onClose={() => setLightbox(null)}
-        labelPrefix="IMG"
+        labelPrefix="Photo"
       />
     </section>
   );

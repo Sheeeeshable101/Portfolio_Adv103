@@ -17,9 +17,9 @@ export function BackgroundSection() {
         <RevealOnScroll variant="wipe">
           <SectionHeading
             index="03"
-            label="background.log"
+            label="Background"
             title="Experience & Education"
-            description="Work experience roles and chronological academic log."
+            description="Work experience roles and chronological academic background."
           />
         </RevealOnScroll>
 
@@ -39,8 +39,8 @@ export function BackgroundSection() {
                       <h3 className="font-[family-name:var(--font-space-grotesk)] text-base font-bold text-[#0a101f] dark:text-[#edf4ff]">
                         {exp.role}
                       </h3>
-                      <span className="rounded border border-cyan-500/25 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] text-cyan-700 dark:text-cyan-300">
-                        ROLE_0{idx + 1}
+                      <span className="rounded-full border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-medium text-cyan-700 dark:text-cyan-300">
+                        Role 0{idx + 1}
                       </span>
                     </div>
                     <p className="mt-2.5 text-xs leading-relaxed text-[#4b5870] sm:text-sm dark:text-[#8496b2]">
