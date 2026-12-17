@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { portfolioData } from "@/data/portfolio";
 
 interface ContactPayload {
   name?: unknown;
@@ -6,6 +7,11 @@ interface ContactPayload {
   subject?: unknown;
   message?: unknown;
   website?: unknown; // honeypot field
+}
+
+interface FormSubmitResponse {
+  success?: boolean | string;
+  message?: string;
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -18,7 +24,7 @@ export async function POST(request: Request) {
     if (typeof body.website === "string" && body.website.trim().length > 0) {
       return NextResponse.json({
         ok: true,
-        message: "Transmission received.",
+        message: "Message sent.",
       });
     }
 
@@ -48,18 +54,14 @@ export async function POST(request: Request) {
       );
     }
 
-    /**
-     * =========================================================================
-     * OPTIONAL PRODUCTION EMAIL DELIVERY ON VERCEL
-     * =========================================================================
-     * Set RESEND_API_KEY and CONTACT_TO_EMAIL in Vercel Environment Variables
-     * to forward submissions directly to your inbox using Resend (free tier).
-     * Without those env vars, this route validates & logs cleanly in Vercel logs.
-     */
-    const resendApiKey = process.env.RESEND_API_KEY;
-    const contactToEmail = process.env.CONTACT_TO_EMAIL;
+    const toEmail = (
+      process.env.CONTACT_TO_EMAIL || portfolioData.personal.email
+    ).trim();
+    const formattedSubject = `[Portfolio] ${subject || "New Inquiry"} — from ${name}`;
 
-    if (resendApiKey && contactToEmail) {
+    // 1. Optional Resend API (if configured in Vercel Environment Variables)
+    const resendApiKey = process.env.RESEND_API_KEY;
+    if (resendApiKey) {
       const resendRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -67,10 +69,11 @@ export async function POST(request: Request) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: process.env.CONTACT_FROM_EMAIL || "Portfolio <onboarding@resend.dev>",
-          to: [contactToEmail],
+          from:
+            process.env.CONTACT_FROM_EMAIL || "Portfolio <onboarding@resend.dev>",
+          to: [toEmail],
           reply_to: email,
-          subject: `[Portfolio] ${subject || "New Inquiry"} — from ${name}`,
+          subject: formattedSubject,
           text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject || "General Inquiry"}\n\n${message}`,
         }),
       });
@@ -80,29 +83,111 @@ export async function POST(request: Request) {
         return NextResponse.json(
           {
             ok: false,
-            error: "Email delivery service returned an error. Please email directly instead.",
+            error:
+              "Email delivery service returned an error. Please use the direct email option instead.",
           },
           { status: 502 }
         );
       }
-    } else {
-      // Structured server log visible in Vercel Runtime Logs
-      console.info("[contact] New portfolio inquiry:", {
-        name,
-        email,
-        subject: subject || "General Inquiry",
-        messageLength: message.length,
-        timestamp: new Date().toISOString(),
-      });
+
+      return NextResponse.json(
+        {
+          ok: true,
+          message: `Message sent to ${toEmail}. I'll get back to you soon.`,
+        },
+        { status: 200 }
+      );
     }
 
-    return NextResponse.json(
-      {
-        ok: true,
-        message: "Message transmitted successfully. I'll get back to you soon.",
-      },
-      { status: 200 }
-    );
+    // 2. Default Zero-Config Email Delivery via FormSubmit -> Personal Email
+    const originHeader = request.headers.get("origin") || portfolioData.siteUrl;
+    const refererHeader =
+      request.headers.get("referer") || `${portfolioData.siteUrl}/contact`;
+
+    try {
+      const formSubmitRes = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            Origin: originHeader,
+            Referer: refererHeader,
+            "User-Agent":
+              "Mozilla/5.0 (compatible; PortfolioContact/1.0; +https://toongadv103.vercel.app)",
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            subject: subject || "Portfolio Inquiry",
+            message,
+            _subject: formattedSubject,
+            _replyto: email,
+            _template: "table",
+            _captcha: "false",
+            _url: `${portfolioData.siteUrl}/contact`,
+          }),
+        }
+      );
+
+      const contentType = formSubmitRes.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        // Tell the browser client to submit directly to FormSubmit if edge WAF blocks datacenter IP
+        return NextResponse.json(
+          {
+            ok: false,
+            fallbackClient: true,
+            error: "Retrying email delivery...",
+          },
+          { status: 502 }
+        );
+      }
+
+      const data = (await formSubmitRes.json()) as FormSubmitResponse;
+      const succeeded = data.success === true || data.success === "true";
+      const msg = typeof data.message === "string" ? data.message : "";
+
+      if (succeeded) {
+        return NextResponse.json(
+          {
+            ok: true,
+            message: `Message sent to ${toEmail}. I'll get back to you soon.`,
+          },
+          { status: 200 }
+        );
+      }
+
+      if (msg.toLowerCase().includes("activat")) {
+        return NextResponse.json(
+          {
+            ok: true,
+            needsActivation: true,
+            message: `One-time activation email sent to ${toEmail}. Open Gmail and click "Activate Form" to receive all future messages automatically.`,
+          },
+          { status: 200 }
+        );
+      }
+
+      return NextResponse.json(
+        {
+          ok: false,
+          fallbackClient: true,
+          error: msg || "Unable to deliver email right now.",
+        },
+        { status: 502 }
+      );
+    } catch (err) {
+      console.error("[contact] FormSubmit server fetch failed:", err);
+      return NextResponse.json(
+        {
+          ok: false,
+          fallbackClient: true,
+          error: "Unable to connect to email service from server.",
+        },
+        { status: 502 }
+      );
+    }
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid request payload. Please try again." },

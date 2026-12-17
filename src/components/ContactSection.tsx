@@ -62,48 +62,160 @@ export function ContactSection() {
     }
   };
 
+  const sendViaBrowserFormSubmit = async (payload: {
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+  }): Promise<{ ok: boolean; message: string }> => {
+    const res = await fetch(
+      `https://formsubmit.co/ajax/${encodeURIComponent(personal.email)}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          subject: payload.subject || "Portfolio Inquiry",
+          message: payload.message,
+          _subject: `[Portfolio] ${payload.subject || "New Inquiry"} — from ${payload.name}`,
+          _replyto: payload.email,
+          _template: "table",
+          _captcha: "false",
+          _url: `${portfolioData.siteUrl}/contact`,
+        }),
+      }
+    );
+
+    const data = (await res.json()) as {
+      success?: boolean | string;
+      message?: string;
+    };
+
+    const succeeded = data.success === true || data.success === "true";
+    const msg = typeof data.message === "string" ? data.message : "";
+
+    if (succeeded) {
+      return {
+        ok: true,
+        message: `Message sent to ${personal.email}. I'll get back to you soon.`,
+      };
+    }
+
+    if (msg.toLowerCase().includes("activat")) {
+      return {
+        ok: true,
+        message: `One-time activation email sent to ${personal.email}. Open Gmail and click "Activate Form" to receive all future messages automatically.`,
+      };
+    }
+
+    return {
+      ok: false,
+      message: msg || "Unable to send message right now. Use Open in Email App below.",
+    };
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("submitting");
     setFeedback("");
-    setLastMailtoHref(null);
 
-    const submittedSubject = subject.trim() || `Portfolio Inquiry from ${name.trim()}`;
-    const submittedBody = `From: ${name.trim()} (${email.trim()})\n\n${message.trim()}`;
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedSubject = subject.trim();
+    const trimmedMessage = message.trim();
+
+    const submittedSubject = trimmedSubject || `Portfolio Inquiry from ${trimmedName}`;
+    const submittedBody = `From: ${trimmedName} (${trimmedEmail})\n\n${trimmedMessage}`;
     const mailtoUrl = `mailto:${personal.email}?subject=${encodeURIComponent(
       submittedSubject
     )}&body=${encodeURIComponent(submittedBody)}`;
+    setLastMailtoHref(mailtoUrl);
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, subject, message, website }),
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: trimmedSubject,
+          message: trimmedMessage,
+          website,
+        }),
       });
 
       const data = (await response.json()) as {
         ok?: boolean;
         message?: string;
         error?: string;
+        fallbackClient?: boolean;
       };
 
-      if (!response.ok || !data.ok) {
-        setStatus("error");
-        setFeedback(data.error || "Unable to send message. Please try again.");
+      if (response.ok && data.ok) {
+        setStatus("success");
+        setFeedback(data.message || `Message sent to ${personal.email}.`);
+        notify("Email sent");
+        setName("");
+        setEmail("");
+        setSubject("");
+        setMessage("");
         return;
       }
 
-      setStatus("success");
-      setFeedback(data.message || "Message received.");
-      setLastMailtoHref(mailtoUrl);
-      notify("Message sent");
-      setName("");
-      setEmail("");
-      setSubject("");
-      setMessage("");
-    } catch {
+      // If the server route couldn't reach FormSubmit directly, retry straight from the browser
+      if (data.fallbackClient && !website) {
+        const direct = await sendViaBrowserFormSubmit({
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: trimmedSubject,
+          message: trimmedMessage,
+        });
+
+        if (direct.ok) {
+          setStatus("success");
+          setFeedback(direct.message);
+          notify("Email sent");
+          setName("");
+          setEmail("");
+          setSubject("");
+          setMessage("");
+          return;
+        }
+
+        setStatus("error");
+        setFeedback(direct.message);
+        return;
+      }
+
       setStatus("error");
-      setFeedback("Network error while sending. You can email directly using the address on the left.");
+      setFeedback(data.error || "Unable to send message. Please try again.");
+    } catch {
+      try {
+        const direct = await sendViaBrowserFormSubmit({
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: trimmedSubject,
+          message: trimmedMessage,
+        });
+        if (direct.ok) {
+          setStatus("success");
+          setFeedback(direct.message);
+          notify("Email sent");
+          setName("");
+          setEmail("");
+          setSubject("");
+          setMessage("");
+          return;
+        }
+      } catch {
+        // Fall through to error message with mailto fallback
+      }
+      setStatus("error");
+      setFeedback("Network error while sending. You can send it directly via your email app below.");
     }
   };
 
@@ -138,7 +250,7 @@ export function ContactSection() {
           index="06"
           crumb="Contact"
           title="Get in Touch"
-          description="Reach out directly or send a message below."
+          description={`Messages submitted here are delivered to ${personal.email}.`}
         />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -247,6 +359,7 @@ export function ContactSection() {
                     </label>
                     <input
                       id="contact-name"
+                      name="name"
                       type="text"
                       required
                       minLength={2}
@@ -266,6 +379,7 @@ export function ContactSection() {
                     </label>
                     <input
                       id="contact-email"
+                      name="email"
                       type="email"
                       required
                       maxLength={150}
@@ -286,6 +400,7 @@ export function ContactSection() {
                   </label>
                   <input
                     id="contact-subject"
+                    name="subject"
                     type="text"
                     maxLength={150}
                     value={subject}
@@ -304,6 +419,7 @@ export function ContactSection() {
                   </label>
                   <textarea
                     id="contact-message"
+                    name="message"
                     required
                     rows={4}
                     minLength={10}
@@ -320,8 +436,8 @@ export function ContactSection() {
                     role="status"
                     className="animate-fade-up flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-600/25 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-700 dark:text-emerald-300"
                   >
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    <div className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                       <span>{feedback}</span>
                     </div>
                     {lastMailtoHref && (
@@ -339,10 +455,21 @@ export function ContactSection() {
                 {status === "error" && (
                   <div
                     role="alert"
-                    className="animate-fade-up flex items-start gap-2.5 rounded-xl border border-rose-600/25 bg-rose-500/10 px-4 py-3 text-xs text-rose-700 dark:text-rose-300"
+                    className="animate-fade-up flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-600/25 bg-rose-500/10 px-4 py-3 text-xs text-rose-700 dark:text-rose-300"
                   >
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                    <span>{feedback}</span>
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>{feedback}</span>
+                    </div>
+                    {lastMailtoHref && (
+                      <a
+                        href={lastMailtoHref}
+                        className="link-slide inline-flex items-center gap-1 font-mono text-[11px] font-semibold"
+                      >
+                        <span>Open in Email App</span>
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    )}
                   </div>
                 )}
 
