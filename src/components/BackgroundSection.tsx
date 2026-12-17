@@ -14,7 +14,7 @@ export function BackgroundSection() {
       className="scroll-mt-16 border-b border-slate-900/10 px-5 py-10 sm:px-8 sm:py-12 lg:scroll-mt-4 lg:px-10 xl:px-12 dark:border-cyan-400/14"
     >
       <div className="mx-auto max-w-5xl">
-        <RevealOnScroll>
+        <RevealOnScroll variant="wipe">
           <SectionHeading
             index="03"
             label="background.log"
@@ -33,29 +33,28 @@ export function BackgroundSection() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {experience.map((exp, idx) => (
-                <div
-                  key={exp.role}
-                  className="card-lift tech-panel rounded-xl border border-slate-900/10 p-5 hover:border-cyan-500/60 dark:border-cyan-400/18 dark:hover:border-cyan-400/60"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-[family-name:var(--font-space-grotesk)] text-base font-bold text-[#0a101f] dark:text-[#edf4ff]">
-                      {exp.role}
-                    </h3>
-                    <span className="rounded border border-cyan-500/25 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] text-cyan-700 dark:text-cyan-300">
-                      ROLE_0{idx + 1}
-                    </span>
+                <RevealOnScroll key={exp.role} variant="box3d" delayMs={idx * 75}>
+                  <div className="card-lift tech-panel h-full rounded-xl border border-slate-900/10 p-5 hover:border-cyan-500/60 dark:border-cyan-400/18 dark:hover:border-cyan-400/60">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-[family-name:var(--font-space-grotesk)] text-base font-bold text-[#0a101f] dark:text-[#edf4ff]">
+                        {exp.role}
+                      </h3>
+                      <span className="rounded border border-cyan-500/25 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] text-cyan-700 dark:text-cyan-300">
+                        ROLE_0{idx + 1}
+                      </span>
+                    </div>
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#4b5870] sm:text-sm dark:text-[#8496b2]">
+                      {exp.summary}
+                    </p>
                   </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#4b5870] sm:text-sm dark:text-[#8496b2]">
-                    {exp.summary}
-                  </p>
-                </div>
+                </RevealOnScroll>
               ))}
             </div>
           </div>
         )}
 
         {/* Education Circuit Timeline */}
-        <RevealOnScroll className="mt-8" delayMs={60}>
+        <RevealOnScroll variant="sheet3d" className="mt-8" delayMs={60}>
           <div id="education" className="scroll-mt-20 lg:scroll-mt-6">
             <div className="mb-4 flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#0a101f] uppercase dark:text-[#edf4ff]">

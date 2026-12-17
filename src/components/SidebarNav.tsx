@@ -8,7 +8,6 @@ import {
   Cpu,
   Menu,
   Moon,
-  Printer,
   Search,
   Sun,
   Terminal,
@@ -20,26 +19,26 @@ interface SidebarNavProps {
   theme: "light" | "dark";
   onToggleTheme: () => void;
   onOpenCommandPalette: () => void;
-  onOpenPrintCv: () => void;
+  onNavigateSection: (sectionId: string, label?: string) => void;
   onNotify: (message: string) => void;
 }
 
 export const WORKSPACE_SECTIONS = [
-  { id: "top", index: "00", label: "Overview", ext: "sys" },
-  { id: "about", index: "01", label: "Profile & CV", ext: "json" },
-  { id: "skills", index: "02", label: "Tech Stack", ext: "3d" },
-  { id: "background", index: "03", label: "Experience & Edu", ext: "log" },
-  { id: "visits", index: "04", label: "Tour Visits", ext: "dir" },
-  { id: "certificate", index: "05", label: "Certificate", ext: "cert" },
-  { id: "documents", index: "06", label: "Documents", ext: "docs" },
-  { id: "contact", index: "07", label: "Contact", ext: "sh" },
+  { id: "top", index: "00", label: "Overview" },
+  { id: "about", index: "01", label: "Profile & CV" },
+  { id: "skills", index: "02", label: "Tech Stack" },
+  { id: "background", index: "03", label: "Experience & Edu" },
+  { id: "visits", index: "04", label: "Tour Visits" },
+  { id: "certificate", index: "05", label: "Certificate" },
+  { id: "documents", index: "06", label: "Documents" },
+  { id: "contact", index: "07", label: "Contact" },
 ] as const;
 
 export function SidebarNav({
   theme,
   onToggleTheme,
   onOpenCommandPalette,
-  onOpenPrintCv,
+  onNavigateSection,
   onNotify,
 }: SidebarNavProps) {
   const { personal, tourJournals } = portfolioData;
@@ -113,6 +112,18 @@ export function SidebarNav({
     }
   };
 
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+    label: string,
+    closeMobile = false
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    if (closeMobile) setMobileOpen(false);
+    onNavigateSection(sectionId, label);
+  };
+
   const isVisitActive =
     activeId === "visits" || tourJournals.some((j) => j.id === activeId);
 
@@ -121,7 +132,11 @@ export function SidebarNav({
       {/* Mobile / Tablet Top Tech Bar (< lg) */}
       <header className="no-print sticky top-0 z-40 border-b border-cyan-900/12 bg-[#f3f6fb]/92 backdrop-blur-xl lg:hidden dark:border-cyan-400/15 dark:bg-[#05080f]/92">
         <div className="flex h-14 items-center justify-between px-4 sm:px-6">
-          <Link href="/#top" className="flex items-center gap-2.5">
+          <Link
+            href="/#top"
+            onClick={(e) => handleNavClick(e, "top", "Overview", true)}
+            className="flex items-center gap-2.5"
+          >
             <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 font-mono text-xs font-bold text-cyan-700 dark:text-cyan-400">
               AT
             </span>
@@ -176,31 +191,19 @@ export function SidebarNav({
                   <Link
                     key={sec.id}
                     href={`/#${sec.id}`}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                    onClick={(e) => handleNavClick(e, sec.id, sec.label, true)}
+                    className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                       active
                         ? "bg-cyan-500/12 text-cyan-700 dark:text-cyan-300"
                         : "text-[#4b5870] hover:bg-slate-900/[0.04] hover:text-[#0a101f] dark:text-[#8496b2] dark:hover:bg-white/[0.04] dark:hover:text-[#edf4ff]"
                     }`}
                   >
+                    <span className="font-mono text-[10px] opacity-60">{sec.index}</span>
                     <span>{sec.label}</span>
-                    <span className="font-mono text-[10px] opacity-75">.{sec.ext}</span>
                   </Link>
                 );
               })}
             </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenPrintCv();
-              }}
-              className="btn-tactile mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-600 px-4 py-2.5 font-mono text-xs font-semibold text-white hover:bg-cyan-500 dark:bg-cyan-400 dark:text-[#05080f]"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              <span>Export CV (PDF)</span>
-            </button>
           </nav>
         )}
       </header>
@@ -224,7 +227,11 @@ export function SidebarNav({
           </div>
 
           {/* Identity Block */}
-          <Link href="/#top" className="group block">
+          <Link
+            href="/#top"
+            onClick={(e) => handleNavClick(e, "top", "Overview")}
+            className="group block"
+          >
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 font-mono text-xs font-bold text-cyan-700 transition-colors group-hover:bg-cyan-500 group-hover:text-[#05080f] dark:text-cyan-300">
                 AT
@@ -258,12 +265,11 @@ export function SidebarNav({
 
           {/* Explorer File-Tree */}
           <nav aria-label="Module explorer" className="mt-5">
-            <div className="mb-1.5 flex items-center justify-between px-2 font-mono text-[10px] font-semibold tracking-[0.14em] text-[#4b5870] uppercase dark:text-[#8496b2]">
+            <div className="mb-1.5 flex items-center px-2 font-mono text-[10px] font-semibold tracking-[0.14em] text-[#4b5870] uppercase dark:text-[#8496b2]">
               <span className="inline-flex items-center gap-1.5">
                 <Terminal className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
                 <span>Explorer</span>
               </span>
-              <span className="opacity-60">1-PAGE</span>
             </div>
 
             <ul className="space-y-0.5">
@@ -275,7 +281,8 @@ export function SidebarNav({
                   <li key={sec.id}>
                     <Link
                       href={`/#${sec.id}`}
-                      className={`group flex items-center justify-between rounded-lg border-l-2 px-2.5 py-1.5 text-[13px] font-medium transition-all ${
+                      onClick={(e) => handleNavClick(e, sec.id, sec.label)}
+                      className={`group flex items-center rounded-lg border-l-2 px-2.5 py-1.5 text-[13px] font-medium transition-all ${
                         active
                           ? "border-cyan-500 bg-cyan-500/12 text-[#0a101f] dark:border-cyan-400 dark:bg-cyan-400/10 dark:text-[#edf4ff]"
                           : "border-transparent text-[#4b5870] hover:bg-slate-900/[0.04] hover:text-[#0a101f] dark:text-[#8496b2] dark:hover:bg-white/[0.04] dark:hover:text-[#edf4ff]"
@@ -293,15 +300,6 @@ export function SidebarNav({
                         </span>
                         <span className="truncate">{sec.label}</span>
                       </span>
-                      <span
-                        className={`font-mono text-[10px] ${
-                          active
-                            ? "text-cyan-700 dark:text-cyan-300"
-                            : "text-[#4b5870]/45 group-hover:text-[#4b5870] dark:text-[#8496b2]/45 dark:group-hover:text-[#8496b2]"
-                        }`}
-                      >
-                        .{sec.ext}
-                      </span>
                     </Link>
 
                     {sec.id === "visits" && tourJournals.length > 0 && (
@@ -312,6 +310,7 @@ export function SidebarNav({
                             <li key={visit.id}>
                               <Link
                                 href={`/#${visit.id}`}
+                                onClick={(e) => handleNavClick(e, visit.id, visit.title)}
                                 className={`block rounded-md px-2 py-1 font-mono text-[11px] transition-colors ${
                                   subActive
                                     ? "font-semibold text-cyan-700 dark:text-cyan-300"
@@ -333,16 +332,7 @@ export function SidebarNav({
         </div>
 
         {/* Bottom Command Dock */}
-        <div className="mt-4 space-y-2 border-t border-slate-900/10 pt-3.5 dark:border-cyan-400/14">
-          <button
-            type="button"
-            onClick={onOpenPrintCv}
-            className="btn-tactile inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-600 px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-cyan-500 dark:bg-cyan-400 dark:text-[#05080f] dark:hover:bg-cyan-300"
-          >
-            <Printer className="h-3.5 w-3.5" />
-            <span>export_cv --pdf</span>
-          </button>
-
+        <div className="mt-4 border-t border-slate-900/10 pt-3.5 dark:border-cyan-400/14">
           <div className="grid grid-cols-3 gap-1.5">
             <button
               type="button"

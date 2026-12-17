@@ -296,7 +296,7 @@ export const portfolioData = {
       subtitle: "Data Center Infrastructure, Power, Cooling & Security",
       category: "Company Visit 02",
       date: "November 25, 2026",
-      location: "Poblacion District, Davao City",
+      location: "Ponciano, Davao City",
       meta: [
         { label: "Facility", value: "PLDT VITRO Data Center" },
         { label: "Notable Fact", value: "Smart operates as a tenant" },

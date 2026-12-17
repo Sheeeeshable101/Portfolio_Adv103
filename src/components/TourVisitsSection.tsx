@@ -41,7 +41,7 @@ export function TourVisitsSection() {
       className="scroll-mt-16 border-b border-slate-900/10 px-5 py-10 sm:px-8 sm:py-12 lg:scroll-mt-4 lg:px-10 xl:px-12 dark:border-cyan-400/14"
     >
       <div className="mx-auto max-w-5xl">
-        <RevealOnScroll>
+        <RevealOnScroll variant="wipe">
           <SectionHeading
             index="04"
             label="tour_visits/"
@@ -99,11 +99,15 @@ export function TourVisitsSection() {
                 : "md:grid-cols-2";
 
             return (
-              <article
-                key={entry.id}
-                id={entry.id}
-                className="tech-panel tech-brackets scroll-mt-20 overflow-hidden rounded-xl border border-slate-900/10 lg:scroll-mt-6 dark:border-cyan-400/20"
+              <RevealOnScroll
+                key={`${selectedId}-${entry.id}`}
+                variant="sheet3d"
+                delayMs={visitIdx * 70}
               >
+                <article
+                  id={entry.id}
+                  className="animate-tab-3d tech-panel tech-brackets scroll-mt-20 overflow-hidden rounded-xl border border-slate-900/10 lg:scroll-mt-6 dark:border-cyan-400/20"
+                >
                 {/* Terminal Window Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/10 bg-[#e9eff7] px-5 py-2.5 font-mono text-[11px] dark:border-cyan-400/15 dark:bg-[#0e1626]">
                   <div className="flex items-center gap-2">
@@ -280,7 +284,8 @@ export function TourVisitsSection() {
                     </div>
                   )}
                 </div>
-              </article>
+                </article>
+              </RevealOnScroll>
             );
           })}
         </div>

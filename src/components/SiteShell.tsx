@@ -1,25 +1,28 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { CommandPalette } from "./CommandPalette";
 import { Footer } from "./Footer";
 import { LoadingScreen } from "./LoadingScreen";
 import { PortfolioContext } from "./PortfolioContext";
-import { PrintCvModal } from "./PrintCvModal";
 import { ScrollProgressBar } from "./ScrollProgressBar";
 import { SidebarNav } from "./SidebarNav";
+import { TransitionCurtain, type WipeRequest } from "./TransitionCurtain";
 
 interface SiteShellProps {
   children: React.ReactNode;
 }
 
 export function SiteShell({ children }: SiteShellProps) {
+  const router = useRouter();
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [printCvOpen, setPrintCvOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [toast, setToast] = useState<string | null>(null);
+  const [wipeRequest, setWipeRequest] = useState<WipeRequest | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const wipeSeqRef = useRef(0);
 
   const notify = useCallback((message: string) => {
     setToast(message);
@@ -41,9 +44,31 @@ export function SiteShell({ children }: SiteShellProps) {
     };
   }, []);
 
+  const triggerWipe = useCallback(
+    (
+      label: string,
+      variant: WipeRequest["variant"],
+      onMidpoint: () => void
+    ) => {
+      wipeSeqRef.current += 1;
+      setWipeRequest({
+        id: wipeSeqRef.current,
+        label,
+        variant,
+        onMidpoint,
+      });
+    },
+    []
+  );
+
+  const clearWipe = useCallback(() => {
+    setWipeRequest(null);
+  }, []);
+
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === "dark" ? "light" : "dark";
+    const next = theme === "dark" ? "light" : "dark";
+    const applyTheme = () => {
+      setTheme(next);
       document.documentElement.classList.toggle("dark", next === "dark");
       try {
         localStorage.setItem("portfolio-theme", next);
@@ -51,9 +76,66 @@ export function SiteShell({ children }: SiteShellProps) {
         // Ignore storage restrictions
       }
       notify(next === "dark" ? "Dark tech mode enabled" : "Light mode enabled");
-      return next;
-    });
-  }, [notify]);
+    };
+
+    triggerWipe(
+      next === "dark" ? "// DARK_TECH_MODE" : "// LIGHT_MODE",
+      next === "dark" ? "theme-dark" : "theme-light",
+      applyTheme
+    );
+  }, [notify, theme, triggerWipe]);
+
+  const navigateToSection = useCallback(
+    (sectionId: string, label?: string) => {
+      if (window.location.pathname !== "/") {
+        router.push(`/#${sectionId}`);
+        return;
+      }
+
+      const targetEl = sectionId === "top" ? null : document.getElementById(sectionId);
+      const isAlreadyNear =
+        sectionId === "top"
+          ? window.scrollY < 48
+          : targetEl
+            ? Math.abs(targetEl.getBoundingClientRect().top) < 64
+            : false;
+
+      if (isAlreadyNear) {
+        if (sectionId === "top") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          targetEl?.scrollIntoView({ behavior: "smooth" });
+        }
+        return;
+      }
+
+      const displayLabel = label ? `// ${label}` : `// ${sectionId}`;
+      triggerWipe(displayLabel, "section", () => {
+        const html = document.documentElement;
+        const prevBehavior = html.style.scrollBehavior;
+        html.style.scrollBehavior = "auto";
+
+        if (sectionId === "top") {
+          window.scrollTo(0, 0);
+          window.history.replaceState(null, "", "/");
+        } else {
+          const el = document.getElementById(sectionId);
+          if (el) {
+            const topOffset = window.innerWidth < 1024 ? 64 : 16;
+            const y = el.getBoundingClientRect().top + window.scrollY - topOffset;
+            window.scrollTo(0, Math.max(0, y));
+            window.history.replaceState(null, "", `/#${sectionId}`);
+          }
+        }
+
+        window.dispatchEvent(new Event("scroll"));
+        window.requestAnimationFrame(() => {
+          html.style.scrollBehavior = prevBehavior;
+        });
+      });
+    },
+    [router, triggerWipe]
+  );
 
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
@@ -71,10 +153,10 @@ export function SiteShell({ children }: SiteShellProps) {
       theme,
       toggleTheme,
       openCommandPalette: () => setPaletteOpen(true),
-      openPrintCv: () => setPrintCvOpen(true),
+      navigateToSection,
       notify,
     }),
-    [notify, theme, toggleTheme]
+    [navigateToSection, notify, theme, toggleTheme]
   );
 
   return (
@@ -84,6 +166,7 @@ export function SiteShell({ children }: SiteShellProps) {
         className="relative min-h-screen bg-[#f3f6fb] text-[#0a101f] transition-colors duration-300 dark:bg-[#05080f] dark:text-[#edf4ff]"
       >
         <LoadingScreen />
+        <TransitionCurtain request={wipeRequest} onComplete={clearWipe} />
         <ScrollProgressBar />
 
         <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col lg:flex-row">
@@ -91,7 +174,7 @@ export function SiteShell({ children }: SiteShellProps) {
             theme={theme}
             onToggleTheme={toggleTheme}
             onOpenCommandPalette={() => setPaletteOpen(true)}
-            onOpenPrintCv={() => setPrintCvOpen(true)}
+            onNavigateSection={navigateToSection}
             onNotify={notify}
           />
 
@@ -101,17 +184,12 @@ export function SiteShell({ children }: SiteShellProps) {
           </div>
         </div>
 
-        <PrintCvModal
-          isOpen={printCvOpen}
-          onClose={() => setPrintCvOpen(false)}
-        />
-
         <CommandPalette
           isOpen={paletteOpen}
           theme={theme}
           onClose={() => setPaletteOpen(false)}
           onToggleTheme={toggleTheme}
-          onOpenPrintCv={() => setPrintCvOpen(true)}
+          onNavigateSection={navigateToSection}
           onNotify={notify}
         />
 

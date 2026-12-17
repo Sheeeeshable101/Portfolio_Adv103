@@ -1,15 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, Printer } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
-import { usePortfolio } from "./PortfolioContext";
 import { RevealOnScroll } from "./RevealOnScroll";
 import { SectionHeading } from "./SectionHeading";
 
 export function AboutSection() {
   const { personal, about } = portfolioData;
-  const { openPrintCv } = usePortfolio();
   const [showCvDetails, setShowCvDetails] = useState(false);
 
   // Even 8-item spec table -> 4 balanced 2-column rows with zero empty orphan cell
@@ -34,34 +32,27 @@ export function AboutSection() {
       className="scroll-mt-16 border-b border-slate-900/10 px-5 py-10 sm:px-8 sm:py-12 lg:scroll-mt-4 lg:px-10 xl:px-12 dark:border-cyan-400/14"
     >
       <div className="mx-auto max-w-5xl">
-        <RevealOnScroll>
+        <RevealOnScroll variant="wipe">
           <SectionHeading
             index="01"
             label="profile.cv"
             title={about.heading}
             description="Student profile and structured curriculum vitae."
-            aside={
-              <button
-                type="button"
-                onClick={openPrintCv}
-                className="btn-nudge inline-flex items-center gap-2 rounded-lg border border-slate-900/12 bg-white px-3.5 py-2 font-mono text-xs font-medium text-[#0a101f] hover:border-cyan-500 hover:text-cyan-700 dark:border-cyan-400/20 dark:bg-[#0b111d] dark:text-[#edf4ff] dark:hover:border-cyan-400 dark:hover:text-cyan-300"
-              >
-                <Printer className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
-                <span>Print CV</span>
-              </button>
-            }
           />
         </RevealOnScroll>
 
         <div className="space-y-6">
-          <div className="max-w-3xl space-y-3 text-sm leading-relaxed text-[#253045] sm:text-[15px] dark:text-[#c9d6ea]">
-            {about.paragraphs.map((p, idx) => (
-              <p key={idx}>{p}</p>
-            ))}
-          </div>
+          <RevealOnScroll variant="wipe" delayMs={40}>
+            <div className="max-w-3xl space-y-3 text-sm leading-relaxed text-[#253045] sm:text-[15px] dark:text-[#c9d6ea]">
+              {about.paragraphs.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
+            </div>
+          </RevealOnScroll>
 
           {/* Razor-Clean Gap-Hairline CV Spec Table (Zero Double Borders, Zero Orphans) */}
-          <div className="tech-panel tech-brackets overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/18">
+          <RevealOnScroll variant="sheet3d" delayMs={80}>
+            <div className="tech-panel tech-brackets overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/18">
             <div className="flex items-center justify-between border-b border-slate-900/10 bg-[#e9eff7] px-5 py-2.5 font-mono text-[11px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#0e1626] dark:text-[#8496b2]">
               <span className="inline-flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-cyan-500" />
@@ -124,7 +115,8 @@ export function AboutSection() {
                 </dl>
               )}
             </div>
-          </div>
+            </div>
+          </RevealOnScroll>
         </div>
       </div>
     </section>

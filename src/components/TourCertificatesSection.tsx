@@ -32,7 +32,7 @@ export function TourCertificatesSection() {
       className="scroll-mt-16 border-b border-slate-900/10 px-5 py-10 sm:px-8 sm:py-12 lg:scroll-mt-4 lg:px-10 xl:px-12 dark:border-cyan-400/14"
     >
       <div className="mx-auto max-w-5xl">
-        <RevealOnScroll>
+        <RevealOnScroll variant="wipe">
           <SectionHeading
             index="05"
             label="certificate.cert"
@@ -43,10 +43,8 @@ export function TourCertificatesSection() {
 
         <div className="space-y-6">
           {tourCertificates.map((cert, idx) => (
-            <div
-              key={cert.id}
-              className="tech-panel tech-brackets overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/20"
-            >
+            <RevealOnScroll key={cert.id} variant="box3d" delayMs={idx * 70}>
+              <div className="tech-panel tech-brackets overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/20">
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {cert.image && (
                   <button
@@ -123,7 +121,7 @@ export function TourCertificatesSection() {
                         <button
                           type="button"
                           onClick={() => setLightboxIndex(idx)}
-                          className="btn-tactile inline-flex items-center gap-2 rounded-lg bg-cyan-600 px-4 py-2 font-mono text-xs font-semibold text-white hover:bg-cyan-500 dark:bg-cyan-400 dark:text-[#05080f] dark:hover:bg-cyan-300"
+                          className="btn-tactile btn-pixel-sweep inline-flex items-center gap-2 rounded-lg bg-cyan-600 px-4 py-2 font-mono text-xs font-semibold text-white hover:bg-cyan-500 dark:bg-cyan-400 dark:text-[#05080f] dark:hover:bg-cyan-300"
                         >
                           <Expand className="h-3.5 w-3.5" />
                           View Full
@@ -152,7 +150,8 @@ export function TourCertificatesSection() {
                   </div>
                 </div>
               </div>
-            </div>
+              </div>
+            </RevealOnScroll>
           ))}
         </div>
       </div>

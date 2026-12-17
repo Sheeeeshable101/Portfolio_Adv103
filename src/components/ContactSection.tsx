@@ -248,7 +248,7 @@ export function ContactSection() {
       className="scroll-mt-16 px-5 py-10 sm:px-8 sm:py-12 lg:scroll-mt-4 lg:px-10 xl:px-12"
     >
       <div className="mx-auto max-w-5xl">
-        <RevealOnScroll>
+        <RevealOnScroll variant="wipe">
           <SectionHeading
             index="07"
             label="contact.sh"
@@ -259,7 +259,7 @@ export function ContactSection() {
 
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* Direct Channels */}
-          <div className="lg:col-span-5">
+          <RevealOnScroll variant="box3d" className="lg:col-span-5">
             <div className="tech-panel flex h-full flex-col overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/18">
               <div className="flex items-center justify-between border-b border-slate-900/8 bg-[#e9eff7] px-5 py-3 font-mono text-[11px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#0e1626] dark:text-[#8496b2]">
                 <span>direct_channels.cfg</span>
@@ -334,10 +334,10 @@ export function ContactSection() {
                 </div>
               )}
             </div>
-          </div>
+          </RevealOnScroll>
 
           {/* Terminal Form Panel */}
-          <div className="lg:col-span-7">
+          <RevealOnScroll variant="box3d" delayMs={80} className="lg:col-span-7">
             <div className="tech-panel tech-brackets flex h-full flex-col overflow-hidden rounded-xl border border-slate-900/10 dark:border-cyan-400/20">
               <div className="flex items-center justify-between border-b border-slate-900/8 bg-[#e9eff7] px-5 py-3 font-mono text-[11px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#0e1626] dark:text-[#8496b2]">
                 <span>$ ./send_message.sh --to {personal.email}</span>
@@ -483,7 +483,7 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="btn-tactile group inline-flex items-center gap-2 rounded-lg bg-cyan-600 px-5 py-2.5 font-mono text-xs font-semibold text-white hover:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-cyan-400 dark:text-[#05080f] dark:hover:bg-cyan-300"
+                    className="btn-tactile btn-pixel-sweep group inline-flex items-center gap-2 rounded-lg bg-cyan-600 px-5 py-2.5 font-mono text-xs font-semibold text-white hover:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-cyan-400 dark:text-[#05080f] dark:hover:bg-cyan-300"
                   >
                     <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     <span>
@@ -493,7 +493,7 @@ export function ContactSection() {
                 </div>
               </form>
             </div>
-          </div>
+          </RevealOnScroll>
         </div>
       </div>
     </section>

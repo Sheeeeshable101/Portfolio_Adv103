@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Award,
@@ -12,7 +11,6 @@ import {
   Home,
   Mail,
   Moon,
-  Printer,
   Search,
   Sun,
   User,
@@ -34,7 +32,7 @@ interface CommandPaletteProps {
   theme: "light" | "dark";
   onClose: () => void;
   onToggleTheme: () => void;
-  onOpenPrintCv: () => void;
+  onNavigateSection: (sectionId: string, label?: string) => void;
   onNotify: (message: string) => void;
 }
 
@@ -43,10 +41,9 @@ export function CommandPalette({
   theme,
   onClose,
   onToggleTheme,
-  onOpenPrintCv,
+  onNavigateSection,
   onNotify,
 }: CommandPaletteProps) {
-  const router = useRouter();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -54,17 +51,9 @@ export function CommandPalette({
   const actions = useMemo<CommandAction[]>(() => {
     const { personal, tourJournals } = portfolioData;
 
-    const jumpTo = (id: string) => {
+    const jumpTo = (id: string, label: string) => {
       onClose();
-      if (window.location.pathname !== "/") {
-        router.push(`/#${id}`);
-        return;
-      }
-      if (id === "top") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      onNavigateSection(id, label);
     };
 
     const list: CommandAction[] = [
@@ -74,7 +63,7 @@ export function CommandPalette({
         label: "Overview (Top)",
         hint: "#top",
         keywords: "home top overview start",
-        perform: () => jumpTo("top"),
+        perform: () => jumpTo("top", "Overview"),
       },
       {
         id: "sec-about",
@@ -82,7 +71,7 @@ export function CommandPalette({
         label: "Profile & Curriculum Vitae",
         hint: "#about",
         keywords: "about bio profile cv personal data",
-        perform: () => jumpTo("about"),
+        perform: () => jumpTo("about", "Profile & CV"),
       },
       {
         id: "sec-skills",
@@ -90,7 +79,7 @@ export function CommandPalette({
         label: "Tech Stack (3D)",
         hint: "#skills",
         keywords: "tech stack skills html css javascript c++ github",
-        perform: () => jumpTo("skills"),
+        perform: () => jumpTo("skills", "Tech Stack"),
       },
       {
         id: "sec-background",
@@ -98,7 +87,7 @@ export function CommandPalette({
         label: "Experience & Education",
         hint: "#background",
         keywords: "experience school librarian clerk education holy cross bsit",
-        perform: () => jumpTo("background"),
+        perform: () => jumpTo("background", "Experience & Edu"),
       },
       ...tourJournals.map((visit) => ({
         id: `visit-${visit.id}`,
@@ -106,7 +95,7 @@ export function CommandPalette({
         label: `${visit.title} — Visit, Photos & Reflection`,
         hint: `#${visit.id}`,
         keywords: `${visit.title} ${visit.subtitle} ${visit.location} photos reflection`,
-        perform: () => jumpTo(visit.id),
+        perform: () => jumpTo(visit.id, visit.title),
       })),
       {
         id: "sec-certificate",
@@ -114,7 +103,7 @@ export function CommandPalette({
         label: "Educational Tour Certificate",
         hint: "#certificate",
         keywords: "certificate completion credential world of adventures",
-        perform: () => jumpTo("certificate"),
+        perform: () => jumpTo("certificate", "Certificate"),
       },
       {
         id: "sec-documents",
@@ -122,7 +111,7 @@ export function CommandPalette({
         label: "Journal, Evaluation & Permit",
         hint: "#documents",
         keywords: "documents learning journal handwritten notes evaluation survey permit",
-        perform: () => jumpTo("documents"),
+        perform: () => jumpTo("documents", "Documents"),
       },
       {
         id: "sec-contact",
@@ -130,18 +119,7 @@ export function CommandPalette({
         label: "Contact",
         hint: "#contact",
         keywords: "contact email phone message form",
-        perform: () => jumpTo("contact"),
-      },
-      {
-        id: "act-print-cv",
-        group: "Actions",
-        label: "Export / Print CV (PDF)",
-        hint: "PDF",
-        keywords: "print pdf cv resume export download",
-        perform: () => {
-          onClose();
-          onOpenPrintCv();
-        },
+        perform: () => jumpTo("contact", "Contact"),
       },
       {
         id: "pref-theme",
@@ -187,7 +165,7 @@ export function CommandPalette({
     }
 
     return list;
-  }, [onClose, onNotify, onOpenPrintCv, onToggleTheme, router, theme]);
+  }, [onClose, onNavigateSection, onNotify, onToggleTheme, theme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -246,7 +224,6 @@ export function CommandPalette({
     if (action.id === "sec-certificate") return <Award className={cls} />;
     if (action.id === "sec-documents") return <FileText className={cls} />;
     if (action.id === "sec-contact") return <Mail className={cls} />;
-    if (action.id === "act-print-cv") return <Printer className={cls} />;
     if (action.id === "pref-theme") {
       return theme === "dark" ? (
         <Sun className={selected ? "h-4 w-4 text-[#05080f]" : "h-4 w-4 text-amber-300"} />

@@ -6,7 +6,7 @@ export interface PortfolioContextValue {
   theme: "light" | "dark";
   toggleTheme: () => void;
   openCommandPalette: () => void;
-  openPrintCv: () => void;
+  navigateToSection: (sectionId: string, label?: string) => void;
   notify: (message: string) => void;
 }
 

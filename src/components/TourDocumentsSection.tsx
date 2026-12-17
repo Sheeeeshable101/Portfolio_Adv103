@@ -45,7 +45,7 @@ export function TourDocumentsSection() {
       className="scroll-mt-16 border-b border-slate-900/10 px-5 py-10 sm:px-8 sm:py-12 lg:scroll-mt-4 lg:px-10 xl:px-12 dark:border-cyan-400/14"
     >
       <div className="mx-auto max-w-5xl">
-        <RevealOnScroll>
+        <RevealOnScroll variant="wipe">
           <SectionHeading
             index="06"
             label="documents.dir"
@@ -87,8 +87,9 @@ export function TourDocumentsSection() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filteredDocs.map((doc, idx) => (
             <article
-              key={doc.id}
-              className="card-lift tech-panel group flex flex-col overflow-hidden rounded-xl border border-slate-900/10 hover:border-cyan-500/60 dark:border-cyan-400/18 dark:hover:border-cyan-400/60"
+              key={`${activeTab}-${doc.id}`}
+              style={{ animationDelay: `${idx * 55}ms` }}
+              className="animate-tab-3d card-lift tech-panel group flex flex-col overflow-hidden rounded-xl border border-slate-900/10 hover:border-cyan-500/60 dark:border-cyan-400/18 dark:hover:border-cyan-400/60"
             >
               <button
                 type="button"

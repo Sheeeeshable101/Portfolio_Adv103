@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { TechStackItem } from "@/data/portfolio";
+import { RevealOnScroll } from "./RevealOnScroll";
 
 interface TechTheme {
   pedestalBg: string;
@@ -216,7 +217,9 @@ export function TechStack3D({ items }: TechStack3DProps) {
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-5">
       {items.map((item, index) => (
-        <TechStack3DCard key={item.name} item={item} index={index} />
+        <RevealOnScroll key={item.name} variant="box3d" delayMs={index * 65}>
+          <TechStack3DCard item={item} index={index} />
+        </RevealOnScroll>
       ))}
     </div>
   );
