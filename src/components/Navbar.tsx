@@ -1,16 +1,19 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Command, Menu, Moon, Sun, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
-const NAV_ITEMS = [
-  { id: "about", label: "About" },
-  { id: "jairosoft", label: "Jairosoft" },
-  { id: "pldt", label: "PLDT" },
-  { id: "certificates", label: "Certificate" },
-  { id: "documents", label: "Documents" },
-  { id: "contact", label: "Contact" },
+export const NAV_ROUTES = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/jairosoft", label: "Jairosoft" },
+  { href: "/pldt", label: "PLDT" },
+  { href: "/certificate", label: "Certificate" },
+  { href: "/documents", label: "Documents" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 interface NavbarProps {
@@ -24,51 +27,32 @@ export function Navbar({
   onToggleTheme,
   onOpenCommandPalette,
 }: NavbarProps) {
-  const [activeSection, setActiveSection] = useState<string>("");
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 14);
+    const handleScroll = () => setScrolled(window.scrollY > 10);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: 0.05 }
-    );
-
-    NAV_ITEMS.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <header
-      className={`no-print fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${
+      className={`no-print fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200 ${
         scrolled
-          ? "border-b border-slate-900/10 bg-[#f8f9fb]/92 backdrop-blur-md dark:border-white/10 dark:bg-[#0a0c10]/92"
-          : "border-b border-transparent bg-transparent"
+          ? "border-slate-900/10 bg-[#f8f9fb]/94 backdrop-blur-md dark:border-white/10 dark:bg-[#0a0c10]/94"
+          : "border-slate-900/6 bg-[#f8f9fb]/80 backdrop-blur-sm dark:border-white/6 dark:bg-[#0a0c10]/80"
       }`}
     >
       <nav
         aria-label="Primary Navigation"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
-        <a
-          href="#top"
+        <Link
+          href="/"
+          onClick={() => setMobileOpen(false)}
           className="link-slide group items-baseline gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
         >
           <span className="font-[family-name:var(--font-space-grotesk)] text-base font-bold tracking-[0.14em] text-slate-950 uppercase transition-colors group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-400">
@@ -78,17 +62,18 @@ export function Navbar({
             {"// "}
             {portfolioData.personal.edition}
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden items-center gap-6 rounded-full border border-slate-900/10 bg-white px-6 py-2 md:flex dark:border-white/10 dark:bg-[#11141b]">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+        <div className="hidden items-center gap-5 rounded-full border border-slate-900/10 bg-white px-5 py-2 lg:flex dark:border-white/10 dark:bg-[#11141b]">
+          {NAV_ROUTES.map((item) => {
+            const isActive = pathname === item.href;
             return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
+              <Link
+                key={item.href}
+                href={item.href}
                 data-active={isActive ? "true" : "false"}
+                aria-current={isActive ? "page" : undefined}
                 className={`link-slide py-0.5 text-xs font-medium tracking-wide transition-colors ${
                   isActive
                     ? "text-slate-950 dark:text-white"
@@ -96,7 +81,7 @@ export function Navbar({
                 }`}
               >
                 {item.label}
-              </a>
+              </Link>
             );
           })}
         </div>
@@ -141,30 +126,38 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="btn-nudge inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-900/12 bg-white text-slate-800 md:hidden dark:border-white/14 dark:bg-[#11141b] dark:text-slate-200"
+            className="btn-nudge inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-900/12 bg-white text-slate-800 lg:hidden dark:border-white/14 dark:bg-[#11141b] dark:text-slate-200"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
+      {/* Mobile / Tablet Drawer */}
       {mobileOpen && (
-        <div className="border-b border-slate-900/10 bg-[#f8f9fb] px-4 pt-2 pb-5 md:hidden dark:border-white/10 dark:bg-[#0a0c10]">
+        <div className="border-t border-slate-900/10 bg-[#f8f9fb] px-4 pt-2 pb-5 lg:hidden dark:border-white/10 dark:bg-[#0a0c10]">
           <div className="flex flex-col divide-y divide-slate-900/8 dark:divide-white/8">
-            {NAV_ITEMS.map((item, idx) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between py-3 text-sm font-medium text-slate-800 transition-colors hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-400"
-              >
-                <span className="link-slide">{item.label}</span>
-                <span className="font-mono text-[11px] text-slate-400">
-                  0{idx + 1}
-                </span>
-              </a>
-            ))}
+            {NAV_ROUTES.map((item, idx) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex items-center justify-between py-3 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "text-sky-600 dark:text-sky-400"
+                      : "text-slate-800 hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-400"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span className="font-mono text-[11px] text-slate-400">
+                    0{idx + 1}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
           <button
             type="button"

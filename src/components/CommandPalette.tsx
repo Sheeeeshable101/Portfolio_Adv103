@@ -1,23 +1,27 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Award,
   Building2,
   Copy,
-  Hash,
+  FileText,
+  Home,
+  Mail,
   Moon,
   Printer,
   Search,
   Sun,
+  User,
   X,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 interface CommandAction {
   id: string;
-  group: "Sections" | "Tour Stops" | "Actions";
+  group: "Pages" | "Actions";
   label: string;
   hint: string;
   keywords: string;
@@ -41,77 +45,75 @@ export function CommandPalette({
   onOpenPrintCv,
   onNotify,
 }: CommandPaletteProps) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const actions = useMemo<CommandAction[]>(() => {
-    const { personal, tourJournals } = portfolioData;
+    const { personal } = portfolioData;
 
-    const jumpTo = (id: string) => {
+    const goTo = (href: string) => {
       onClose();
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      router.push(href);
     };
 
     const list: CommandAction[] = [
       {
-        id: "nav-top",
-        group: "Sections",
-        label: "Back to Top",
-        hint: "#top",
-        keywords: "home top hero",
-        perform: () => {
-          onClose();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        },
+        id: "page-home",
+        group: "Pages",
+        label: "Home",
+        hint: "/",
+        keywords: "home overview start index",
+        perform: () => goTo("/"),
       },
       {
-        id: "nav-about",
-        group: "Sections",
-        label: "About, Tech Stack & Experience",
-        hint: "#about",
-        keywords: "about bio cv tech stack html css javascript c++ github librarian clerk",
-        perform: () => jumpTo("about"),
+        id: "page-about",
+        group: "Pages",
+        label: "About, Tech Stack, Experience & CV",
+        hint: "/about",
+        keywords: "about bio cv tech stack html css javascript c++ github librarian clerk education",
+        perform: () => goTo("/about"),
       },
       {
-        id: "nav-education",
-        group: "Sections",
-        label: "Education",
-        hint: "#education",
-        keywords: "education school holy cross assumption college bsit",
-        perform: () => jumpTo("education"),
+        id: "page-jairosoft",
+        group: "Pages",
+        label: "Jairosoft Inc. — Visit, Photos & Reflection",
+        hint: "/jairosoft",
+        keywords: "jairosoft bubble claude ai r&d photos reflection visit",
+        perform: () => goTo("/jairosoft"),
       },
-      ...tourJournals.map((entry) => ({
-        id: `stop-${entry.id}`,
-        group: "Tour Stops" as const,
-        label: `${entry.title} — Journal & Photos`,
-        hint: `#${entry.id}`,
-        keywords: `${entry.title} ${entry.subtitle} ${entry.location} photos reflection`,
-        perform: () => jumpTo(entry.id),
-      })),
       {
-        id: "nav-certificates",
-        group: "Sections",
+        id: "page-pldt",
+        group: "Pages",
+        label: "PLDT VITRO Inc. — Visit, Photos & Reflection",
+        hint: "/pldt",
+        keywords: "pldt vitro data center ups cooling fire security photos reflection visit",
+        perform: () => goTo("/pldt"),
+      },
+      {
+        id: "page-certificate",
+        group: "Pages",
         label: "Educational Tour Certificate",
-        hint: "#certificates",
-        keywords: "certificate credential completion world of adventures",
-        perform: () => jumpTo("certificates"),
+        hint: "/certificate",
+        keywords: "certificate completion credential world of adventures",
+        perform: () => goTo("/certificate"),
       },
       {
-        id: "nav-documents",
-        group: "Sections",
-        label: "Journal, Evaluation & Permit",
-        hint: "#documents",
-        keywords: "journal handwritten notes survey evaluation exam permit hcdc",
-        perform: () => jumpTo("documents"),
+        id: "page-documents",
+        group: "Pages",
+        label: "Journal, Evaluation & Exam Permit",
+        hint: "/documents",
+        keywords: "documents learning journal handwritten notes evaluation survey permit hcdc",
+        perform: () => goTo("/documents"),
       },
       {
-        id: "nav-contact",
-        group: "Sections",
+        id: "page-contact",
+        group: "Pages",
         label: "Contact",
-        hint: "#contact",
-        keywords: "contact email message",
-        perform: () => jumpTo("contact"),
+        hint: "/contact",
+        keywords: "contact email phone message form",
+        perform: () => goTo("/contact"),
       },
       {
         id: "act-print-cv",
@@ -182,7 +184,7 @@ export function CommandPalette({
     }
 
     return list;
-  }, [onClose, onNotify, onOpenPrintCv, onToggleTheme, theme]);
+  }, [onClose, onNotify, onOpenPrintCv, onToggleTheme, router, theme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -230,26 +232,34 @@ export function CommandPalette({
   if (!isOpen) return null;
 
   const renderIcon = (action: CommandAction) => {
-    if (action.id === "pref-theme") {
-      return theme === "dark" ? (
-        <Sun className="h-4 w-4 text-amber-400" />
-      ) : (
-        <Moon className="h-4 w-4 text-sky-600" />
-      );
+    switch (action.id) {
+      case "page-home":
+        return <Home className="h-4 w-4 text-slate-400" />;
+      case "page-about":
+        return <User className="h-4 w-4 text-sky-600 dark:text-sky-400" />;
+      case "page-jairosoft":
+      case "page-pldt":
+        return <Building2 className="h-4 w-4 text-sky-600 dark:text-sky-400" />;
+      case "page-certificate":
+        return <Award className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />;
+      case "page-documents":
+        return <FileText className="h-4 w-4 text-sky-600 dark:text-sky-400" />;
+      case "page-contact":
+        return <Mail className="h-4 w-4 text-slate-400" />;
+      case "act-print-cv":
+        return <Printer className="h-4 w-4 text-sky-600 dark:text-sky-400" />;
+      case "pref-theme":
+        return theme === "dark" ? (
+          <Sun className="h-4 w-4 text-amber-400" />
+        ) : (
+          <Moon className="h-4 w-4 text-sky-600" />
+        );
+      case "act-email":
+      case "act-phone":
+        return <Copy className="h-4 w-4 text-slate-500" />;
+      default:
+        return <ArrowUpRight className="h-4 w-4 text-slate-500" />;
     }
-    if (action.id === "act-print-cv")
-      return <Printer className="h-4 w-4 text-sky-600 dark:text-sky-400" />;
-    if (action.group === "Tour Stops") {
-      return <Building2 className="h-4 w-4 text-sky-600 dark:text-sky-400" />;
-    }
-    if (action.id === "nav-certificates") {
-      return <Award className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />;
-    }
-    if (action.id === "act-email" || action.id === "act-phone")
-      return <Copy className="h-4 w-4 text-slate-500" />;
-    if (action.id === "act-github")
-      return <ArrowUpRight className="h-4 w-4 text-slate-500" />;
-    return <Hash className="h-4 w-4 text-slate-400" />;
   };
 
   return (
@@ -274,7 +284,7 @@ export function CommandPalette({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Jump to a section or action..."
+            placeholder="Go to a page or action..."
             className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-slate-100 dark:placeholder:text-slate-500"
           />
           <button

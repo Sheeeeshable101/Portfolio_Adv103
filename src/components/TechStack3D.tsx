@@ -214,7 +214,7 @@ interface TechStack3DProps {
 
 export function TechStack3D({ items }: TechStack3DProps) {
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
       {items.map((item, index) => (
         <TechStack3DCard key={item.name} item={item} index={index} />
       ))}

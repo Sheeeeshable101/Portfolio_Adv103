@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { SiteShell } from "@/components/SiteShell";
 import { portfolioData } from "@/data/portfolio";
 import "./globals.css";
 
@@ -90,7 +91,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-[#f8f9fb] text-slate-900 antialiased dark:bg-[#0a0c10] dark:text-slate-100">
-        {children}
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

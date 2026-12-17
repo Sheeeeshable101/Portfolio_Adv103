@@ -9,18 +9,36 @@ export function LoadingScreen() {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem("portfolio-intro-seen") === "1") {
+        const instant = window.requestAnimationFrame(() => setHidden(true));
+        return () => window.cancelAnimationFrame(instant);
+      }
+    } catch {
+      // Ignore storage access issues
+    }
+
+    const markSeen = () => {
+      try {
+        sessionStorage.setItem("portfolio-intro-seen", "1");
+      } catch {
+        // Ignore storage access issues
+      }
+    };
+
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
       const quickTimer = window.setTimeout(() => {
         setProgress(100);
         setExiting(true);
-        window.setTimeout(() => setHidden(true), 180);
-      }, 150);
+        markSeen();
+        window.setTimeout(() => setHidden(true), 160);
+      }, 140);
       return () => window.clearTimeout(quickTimer);
     }
 
     const startTime = performance.now();
-    const duration = 850;
+    const duration = 780;
     let rafId = 0;
     let exitTimer = 0;
 
@@ -35,8 +53,9 @@ export function LoadingScreen() {
       } else {
         exitTimer = window.setTimeout(() => {
           setExiting(true);
-          window.setTimeout(() => setHidden(true), 460);
-        }, 120);
+          markSeen();
+          window.setTimeout(() => setHidden(true), 420);
+        }, 100);
       }
     };
 
@@ -65,7 +84,7 @@ export function LoadingScreen() {
           transform: exiting
             ? "translate3d(0, -18px, 32px) rotateX(6deg)"
             : "translate3d(0, 0, 0) rotateX(0deg)",
-          transition: "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
+          transition: "transform 440ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
         className="surface-card relative z-10 w-full max-w-xs rounded-2xl border border-slate-900/10 p-6 shadow-sm dark:border-white/10"
       >

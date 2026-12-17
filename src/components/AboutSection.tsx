@@ -10,16 +10,15 @@ import {
   UserCheck,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { PageHeader } from "./PageHeader";
+import { PageNav } from "./PageNav";
+import { usePortfolio } from "./PortfolioContext";
 import { RevealOnScroll } from "./RevealOnScroll";
-import { SectionHeader } from "./SectionHeader";
 import { TechStack3D } from "./TechStack3D";
 
-interface AboutSectionProps {
-  onOpenPrintCv: () => void;
-}
-
-export function AboutSection({ onOpenPrintCv }: AboutSectionProps) {
+export function AboutSection() {
   const { personal, about, techStack, experience, education } = portfolioData;
+  const { openPrintCv } = usePortfolio();
   const [localTime, setLocalTime] = useState<string>("--:--:--");
   const [showCvDetails, setShowCvDetails] = useState(false);
 
@@ -58,67 +57,52 @@ export function AboutSection({ onOpenPrintCv }: AboutSectionProps) {
   ];
 
   return (
-    <section id="about" className="scroll-mt-20 py-18 sm:py-24">
+    <section className="py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll>
-          <SectionHeader
-            index="01"
-            label="Profile & CV"
-            title={about.heading}
-            aside={
-              <button
-                type="button"
-                onClick={onOpenPrintCv}
-                className="btn-tactile inline-flex items-center gap-2 rounded-full bg-slate-950 px-4 py-2.5 font-mono text-xs font-semibold text-white hover:bg-sky-600 dark:bg-white dark:text-slate-950 dark:hover:bg-sky-400"
-              >
-                <Printer className="h-3.5 w-3.5" />
-                <span>Print / Save CV</span>
-              </button>
-            }
-          />
-        </RevealOnScroll>
+        <PageHeader
+          index="01"
+          crumb="About & CV"
+          title={about.heading}
+          description="Profile, tech stack, experience, and educational background."
+          aside={
+            <button
+              type="button"
+              onClick={openPrintCv}
+              className="btn-tactile inline-flex items-center gap-2 rounded-full bg-slate-950 px-4 py-2.5 font-mono text-xs font-semibold text-white hover:bg-sky-600 dark:bg-white dark:text-slate-950 dark:hover:bg-sky-400"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              <span>Print / Save CV</span>
+            </button>
+          }
+        />
 
-        {/* Row 1 */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column */}
-          <RevealOnScroll className="space-y-8 lg:col-span-6" delayMs={60}>
-            <div className="space-y-3 text-base leading-relaxed text-slate-700 dark:text-slate-300">
-              {about.paragraphs.map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
-            </div>
-
-            {/* 3D Interactive Tech Stack */}
-            <div className="border-t border-slate-900/10 pt-6 dark:border-white/10">
-              <div className="mb-4 flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] text-slate-900 uppercase dark:text-slate-100">
-                  <Code2 className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
-                  Tech Stack
-                </span>
-                <span className="font-mono text-[11px] text-slate-400">
-                  {String(techStack.length).padStart(2, "0")} TOOLS
-                </span>
+        {/* Row 1: Bio + Experience (Left) | Curriculum Vitae Dossier (Right) */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="space-y-6 lg:col-span-5">
+            <div className="surface-card rounded-2xl border border-slate-900/10 p-6 dark:border-white/10">
+              <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-sky-600 uppercase dark:text-sky-400">
+                Overview
               </div>
-              <TechStack3D items={techStack} />
+              <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-700 sm:text-[15px] dark:text-slate-300">
+                {about.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
             </div>
 
-            {/* Experience */}
             {experience.length > 0 && (
-              <div className="border-t border-slate-900/10 pt-6 dark:border-white/10">
-                <div className="mb-4 inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] text-slate-900 uppercase dark:text-slate-100">
+              <div className="surface-card rounded-2xl border border-slate-900/10 p-6 dark:border-white/10">
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-slate-900 uppercase dark:text-slate-100">
                   <Briefcase className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
                   Experience
                 </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {experience.map((exp) => (
-                    <div
-                      key={exp.role}
-                      className="card-lift surface-card rounded-2xl border border-slate-900/10 p-5 hover:border-sky-600/45 dark:border-white/10 dark:hover:border-sky-400/45"
-                    >
+                <div className="mt-4 divide-y divide-slate-900/8 dark:divide-white/8">
+                  {experience.map((exp, idx) => (
+                    <div key={exp.role} className={idx === 0 ? "pb-4" : "pt-4"}>
                       <div className="font-[family-name:var(--font-space-grotesk)] text-base font-bold text-slate-950 dark:text-white">
                         {exp.role}
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-400">
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-400">
                         {exp.summary}
                       </p>
                     </div>
@@ -126,11 +110,10 @@ export function AboutSection({ onOpenPrintCv }: AboutSectionProps) {
                 </div>
               </div>
             )}
-          </RevealOnScroll>
+          </div>
 
-          {/* Right Column: Personal Dossier + Expandable CV */}
-          <RevealOnScroll className="lg:col-span-6" delayMs={100}>
-            <div className="card-lift surface-card overflow-hidden rounded-2xl border border-slate-900/10 hover:border-sky-600/40 dark:border-white/10 dark:hover:border-sky-400/40">
+          <div className="lg:col-span-7">
+            <div className="surface-card overflow-hidden rounded-2xl border border-slate-900/10 dark:border-white/10">
               <div className="flex items-center justify-between border-b border-slate-900/10 bg-[#f8f9fb] px-5 py-3.5 font-mono text-[11px] tracking-[0.14em] text-slate-600 uppercase dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300">
                 <span className="inline-flex items-center gap-2">
                   <UserCheck className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
@@ -166,7 +149,6 @@ export function AboutSection({ onOpenPrintCv }: AboutSectionProps) {
                 ))}
               </dl>
 
-              {/* Expandable Full Personal Data */}
               <div className="border-t border-slate-900/10 dark:border-white/10">
                 <button
                   type="button"
@@ -203,15 +185,26 @@ export function AboutSection({ onOpenPrintCv }: AboutSectionProps) {
                 )}
               </div>
             </div>
-          </RevealOnScroll>
+          </div>
         </div>
 
-        {/* Row 2: Educational Background */}
-        <RevealOnScroll delayMs={80}>
-          <div
-            id="education"
-            className="card-lift surface-card mt-12 scroll-mt-24 overflow-hidden rounded-2xl border border-slate-900/10 hover:border-sky-600/40 dark:border-white/10 dark:hover:border-sky-400/40"
-          >
+        {/* Row 2: Full-Width Symmetrical 5-Column 3D Tech Stack */}
+        <RevealOnScroll className="mt-12" delayMs={60}>
+          <div className="mb-4 flex items-center justify-between">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] text-slate-900 uppercase dark:text-slate-100">
+              <Code2 className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+              Tech Stack
+            </span>
+            <span className="font-mono text-[11px] text-slate-400">
+              {String(techStack.length).padStart(2, "0")} TOOLS
+            </span>
+          </div>
+          <TechStack3D items={techStack} />
+        </RevealOnScroll>
+
+        {/* Row 3: Education Timeline */}
+        <RevealOnScroll className="mt-12" delayMs={80}>
+          <div className="surface-card overflow-hidden rounded-2xl border border-slate-900/10 dark:border-white/10">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/10 bg-[#f8f9fb] px-5 py-3.5 sm:px-6 dark:border-white/10 dark:bg-white/[0.03]">
               <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] text-slate-800 uppercase dark:text-slate-200">
                 <GraduationCap className="h-4 w-4 text-sky-600 dark:text-sky-400" />
@@ -226,7 +219,7 @@ export function AboutSection({ onOpenPrintCv }: AboutSectionProps) {
               {education.map((edu, idx) => (
                 <div
                   key={`${edu.school}-${edu.period}`}
-                  className="group grid grid-cols-1 gap-2 px-5 py-4 transition-colors hover:bg-slate-900/[0.02] sm:grid-cols-12 sm:items-center sm:gap-4 sm:px-6 dark:hover:bg-white/[0.02]"
+                  className="grid grid-cols-1 gap-2 px-5 py-4 transition-colors hover:bg-slate-900/[0.02] sm:grid-cols-12 sm:items-center sm:gap-4 sm:px-6 dark:hover:bg-white/[0.02]"
                 >
                   <div className="sm:col-span-2">
                     <span
@@ -262,6 +255,11 @@ export function AboutSection({ onOpenPrintCv }: AboutSectionProps) {
             </div>
           </div>
         </RevealOnScroll>
+
+        <PageNav
+          prev={{ href: "/", label: "Home" }}
+          next={{ href: "/jairosoft", label: "Jairosoft Inc.", caption: "Visit 01" }}
+        />
       </div>
     </section>
   );
