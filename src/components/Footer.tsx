@@ -13,21 +13,13 @@ export function Footer() {
   };
 
   return (
-    <footer className="no-print border-t border-purple-950/10 bg-white/80 py-8 backdrop-blur-md dark:border-white/10 dark:bg-[#0e091b]">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-4 sm:flex-row sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-1 sm:items-start">
-          <Link
-            href="/"
-            className="link-slide font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-[0.14em] text-[#120d21] uppercase dark:text-white"
-          >
-            {personal.brandMark} {"//"} {personal.edition}
-          </Link>
-          <p className="text-xs text-[#5a5270] dark:text-[#a89ec0]">
-            © {new Date().getFullYear()} {personal.fullName}
-          </p>
-        </div>
+    <footer className="no-print border-t border-purple-950/10 bg-[#f7f5fc] py-8 dark:border-white/10 dark:bg-[#0b0714]">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
+        <p className="text-xs text-[#5a5270] dark:text-[#a89ec0]">
+          © {new Date().getFullYear()} {personal.fullName} · {personal.shortLocation}
+        </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-[#5a5270] dark:text-[#a89ec0]">
+        <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-[#5a5270] dark:text-[#a89ec0]">
           {[...NAV_ROUTES, { href: "/contact", label: "Contact" }].map((item) => (
             <Link
               key={item.href}
@@ -43,9 +35,9 @@ export function Footer() {
           type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="btn-nudge inline-flex h-9 w-9 items-center justify-center rounded-xl border border-purple-950/12 bg-[#f7f5fc] text-[#120d21] hover:border-purple-500 hover:bg-purple-600 hover:text-white dark:border-white/12 dark:bg-[#171128] dark:text-white dark:hover:border-purple-400 dark:hover:bg-purple-600"
+          className="btn-nudge inline-flex h-8 w-8 items-center justify-center rounded-lg border border-purple-950/12 bg-white text-[#5a5270] hover:border-purple-500 hover:text-purple-600 dark:border-white/12 dark:bg-[#140e24] dark:text-[#a89ec0] dark:hover:border-purple-400 dark:hover:text-purple-400"
         >
-          <ArrowUp className="h-4 w-4" />
+          <ArrowUp className="h-3.5 w-3.5" />
         </button>
       </div>
     </footer>

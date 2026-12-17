@@ -92,7 +92,7 @@ export function SiteShell({ children }: SiteShellProps) {
           onOpenCommandPalette={() => setPaletteOpen(true)}
         />
 
-        <main className="no-print relative z-10 flex-1 pt-24">{children}</main>
+        <main className="no-print relative z-10 flex-1 pt-16">{children}</main>
 
         <Footer />
 
@@ -116,7 +116,7 @@ export function SiteShell({ children }: SiteShellProps) {
             aria-live="polite"
             className="no-print animate-fade-up fixed bottom-6 left-1/2 z-[80] -translate-x-1/2"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-[#140e24] px-4 py-2 font-mono text-xs text-white shadow-xl dark:border-purple-400/30 dark:bg-white dark:text-[#120d21]">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-purple-500/30 bg-[#140e24] px-4 py-2 font-mono text-xs text-white shadow-xl dark:border-purple-400/30 dark:bg-white dark:text-[#120d21]">
               <CheckCircle2 className="h-3.5 w-3.5 text-purple-400 dark:text-purple-600" />
               <span>{toast}</span>
             </div>
