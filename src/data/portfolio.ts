@@ -99,8 +99,7 @@ export interface TourDocumentItem {
 }
 
 export const portfolioData = {
-  // Replace with your deployed Vercel URL once live
-  siteUrl: "https://your-portfolio.vercel.app",
+  siteUrl: "https://toongadv103.vercel.app",
 
   personal: {
     brandMark: "TOONG",
