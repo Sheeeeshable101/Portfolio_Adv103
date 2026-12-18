@@ -21,7 +21,8 @@ const LINE_FRAG = `
   varying float vDepth;
 
   void main() {
-    gl_FragColor = vec4(uColor, uAlpha * vDepth);
+    float a = clamp(uAlpha * vDepth, 0.0, 1.0);
+    gl_FragColor = vec4(uColor * a, a);
   }
 `;
 
@@ -53,7 +54,8 @@ const POINT_FRAG = `
     float halo = smoothstep(0.5, 0.08, dist);
     float core = smoothstep(0.24, 0.0, dist);
     float intensity = halo * 0.65 + core * 0.55;
-    gl_FragColor = vec4(uColor, uAlpha * vDepth * intensity);
+    float a = clamp(uAlpha * vDepth * intensity, 0.0, 1.0);
+    gl_FragColor = vec4(uColor * a, a);
   }
 `;
 
@@ -567,7 +569,7 @@ export function AmbientTech3DCanvas() {
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
       const aspect = canvas.width / Math.max(canvas.height, 1);
       const proj = mat4Perspective((46 * Math.PI) / 180, aspect, 0.1, 40);
@@ -585,15 +587,15 @@ export function AmbientTech3DCanvas() {
       const vp = mat4Multiply(proj, mat4Multiply(camPos, mat4Multiply(camPitch, camYaw)));
 
       const primaryCol: [number, number, number] = isDark
-        ? [0.14, 0.83, 0.94]
-        : [0.03, 0.56, 0.69];
+        ? [0.16, 0.86, 0.96]
+        : [0.02, 0.38, 0.52];
       const secondaryCol: [number, number, number] = isDark
-        ? [0.22, 0.74, 0.97]
-        : [0.01, 0.52, 0.78];
+        ? [0.26, 0.78, 0.98]
+        : [0.01, 0.32, 0.54];
       const deepCol: [number, number, number] = isDark
-        ? [0.06, 0.5, 0.68]
-        : [0.04, 0.44, 0.58];
-      const themeScale = isDark ? 1.0 : 0.68;
+        ? [0.08, 0.58, 0.76]
+        : [0.03, 0.28, 0.42];
+      const themeScale = isDark ? 1.28 : 1.22;
 
       gl.useProgram(lineProgram);
 

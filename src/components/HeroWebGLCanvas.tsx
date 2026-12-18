@@ -42,7 +42,8 @@ const SHEET_FRAG = `
   void main() {
     float mixAmt = clamp(vElevation * 2.4 + 0.45, 0.0, 1.0);
     vec3 col = mix(uColorA, uColorB, mixAmt);
-    gl_FragColor = vec4(col, uAlpha * vDepth);
+    float a = clamp(uAlpha * vDepth, 0.0, 1.0);
+    gl_FragColor = vec4(col * a, a);
   }
 `;
 
@@ -65,7 +66,8 @@ const SHAPE_FRAG = `
   varying float vDepth;
 
   void main() {
-    gl_FragColor = vec4(uColor, uAlpha * vDepth);
+    float a = clamp(uAlpha * vDepth, 0.0, 1.0);
+    gl_FragColor = vec4(uColor * a, a);
   }
 `;
 
@@ -366,7 +368,7 @@ export function HeroWebGLCanvas() {
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
       const aspect = canvas.width / Math.max(canvas.height, 1);
       const proj = mat4Perspective((46 * Math.PI) / 180, aspect, 0.1, 30);
@@ -388,20 +390,20 @@ export function HeroWebGLCanvas() {
       gl.uniformMatrix4fv(sheetAttrs.uMvp, false, vp);
 
       if (isDark) {
-        gl.uniform3f(sheetAttrs.uColorA, 0.06, 0.45, 0.62);
-        gl.uniform3f(sheetAttrs.uColorB, 0.14, 0.83, 0.94);
-        gl.uniform1f(sheetAttrs.uAlpha, 0.28);
+        gl.uniform3f(sheetAttrs.uColorA, 0.06, 0.56, 0.74);
+        gl.uniform3f(sheetAttrs.uColorB, 0.16, 0.86, 0.96);
+        gl.uniform1f(sheetAttrs.uAlpha, 0.42);
       } else {
-        gl.uniform3f(sheetAttrs.uColorA, 0.05, 0.46, 0.58);
-        gl.uniform3f(sheetAttrs.uColorB, 0.03, 0.62, 0.76);
-        gl.uniform1f(sheetAttrs.uAlpha, 0.18);
+        gl.uniform3f(sheetAttrs.uColorA, 0.02, 0.34, 0.48);
+        gl.uniform3f(sheetAttrs.uColorB, 0.01, 0.44, 0.62);
+        gl.uniform1f(sheetAttrs.uAlpha, 0.38);
       }
 
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gridIdxBuf);
       gl.drawElements(gl.LINES, grid.lineIndices.length, gl.UNSIGNED_SHORT, 0);
 
       // Subtle glowing lattice points along sheet intersections
-      gl.uniform1f(sheetAttrs.uAlpha, isDark ? 0.5 : 0.3);
+      gl.uniform1f(sheetAttrs.uAlpha, isDark ? 0.68 : 0.56);
       gl.drawArrays(gl.POINTS, 0, grid.vertexCount);
 
       // 2. Floating low-poly 3D wireframe octahedrons rising with the sheet
@@ -411,11 +413,11 @@ export function HeroWebGLCanvas() {
       gl.vertexAttribPointer(shapeAttrs.aPos, 3, gl.FLOAT, false, 0, 0);
 
       if (isDark) {
-        gl.uniform3f(shapeAttrs.uColor, 0.22, 0.85, 0.96);
-        gl.uniform1f(shapeAttrs.uAlpha, 0.34 * intro);
+        gl.uniform3f(shapeAttrs.uColor, 0.22, 0.88, 0.98);
+        gl.uniform1f(shapeAttrs.uAlpha, 0.5 * intro);
       } else {
-        gl.uniform3f(shapeAttrs.uColor, 0.04, 0.56, 0.7);
-        gl.uniform1f(shapeAttrs.uAlpha, 0.22 * intro);
+        gl.uniform3f(shapeAttrs.uColor, 0.01, 0.38, 0.54);
+        gl.uniform1f(shapeAttrs.uAlpha, 0.48 * intro);
       }
 
       for (const s of floatingShapes) {
