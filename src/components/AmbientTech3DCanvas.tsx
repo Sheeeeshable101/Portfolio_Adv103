@@ -1,6 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import {
+  buildOctahedronLines,
+  createProgram,
+  mat4Multiply,
+  mat4Perspective,
+  mat4RotateX,
+  mat4RotateY,
+  mat4RotateZ,
+  mat4ScaleXYZ,
+  mat4Translate,
+} from "@/lib/webgl";
 
 const LINE_VERT = `
   attribute vec3 aPos;
@@ -58,126 +69,6 @@ const POINT_FRAG = `
     gl_FragColor = vec4(uColor * a, a);
   }
 `;
-
-function compileShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, src);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    gl.deleteShader(shader);
-    return null;
-  }
-  return shader;
-}
-
-function createProgram(
-  gl: WebGLRenderingContext,
-  vertSrc: string,
-  fragSrc: string
-): WebGLProgram | null {
-  const vs = compileShader(gl, gl.VERTEX_SHADER, vertSrc);
-  const fs = compileShader(gl, gl.FRAGMENT_SHADER, fragSrc);
-  if (!vs || !fs) return null;
-  const program = gl.createProgram();
-  if (!program) return null;
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  gl.deleteShader(vs);
-  gl.deleteShader(fs);
-  return program;
-}
-
-function mat4Multiply(a: Float32Array, b: Float32Array): Float32Array {
-  const out = new Float32Array(16);
-  for (let col = 0; col < 4; col++) {
-    for (let row = 0; row < 4; row++) {
-      out[col * 4 + row] =
-        a[0 * 4 + row] * b[col * 4 + 0] +
-        a[1 * 4 + row] * b[col * 4 + 1] +
-        a[2 * 4 + row] * b[col * 4 + 2] +
-        a[3 * 4 + row] * b[col * 4 + 3];
-    }
-  }
-  return out;
-}
-
-function mat4Perspective(fovRad: number, aspect: number, near: number, far: number): Float32Array {
-  const f = 1.0 / Math.tan(fovRad / 2);
-  const nf = 1 / (near - far);
-  const out = new Float32Array(16);
-  out[0] = f / aspect;
-  out[5] = f;
-  out[10] = (far + near) * nf;
-  out[11] = -1;
-  out[14] = 2 * far * near * nf;
-  return out;
-}
-
-function mat4Translate(x: number, y: number, z: number): Float32Array {
-  const out = new Float32Array(16);
-  out[0] = 1;
-  out[5] = 1;
-  out[10] = 1;
-  out[15] = 1;
-  out[12] = x;
-  out[13] = y;
-  out[14] = z;
-  return out;
-}
-
-function mat4RotateX(rad: number): Float32Array {
-  const c = Math.cos(rad);
-  const s = Math.sin(rad);
-  const out = new Float32Array(16);
-  out[0] = 1;
-  out[5] = c;
-  out[6] = s;
-  out[9] = -s;
-  out[10] = c;
-  out[15] = 1;
-  return out;
-}
-
-function mat4RotateY(rad: number): Float32Array {
-  const c = Math.cos(rad);
-  const s = Math.sin(rad);
-  const out = new Float32Array(16);
-  out[0] = c;
-  out[2] = -s;
-  out[5] = 1;
-  out[8] = s;
-  out[10] = c;
-  out[15] = 1;
-  return out;
-}
-
-function mat4RotateZ(rad: number): Float32Array {
-  const c = Math.cos(rad);
-  const s = Math.sin(rad);
-  const out = new Float32Array(16);
-  out[0] = c;
-  out[1] = s;
-  out[4] = -s;
-  out[5] = c;
-  out[10] = 1;
-  out[15] = 1;
-  return out;
-}
-
-function mat4ScaleXYZ(sx: number, sy: number, sz: number): Float32Array {
-  const out = new Float32Array(16);
-  out[0] = sx;
-  out[5] = sy;
-  out[10] = sz;
-  out[15] = 1;
-  return out;
-}
 
 // Golden-ratio 3D Icosahedron wireframe (30 edges)
 function buildIcosahedronLines(): Float32Array {
@@ -238,34 +129,6 @@ function buildIcosahedronLines(): Float32Array {
       out.push(...raw[u], ...raw[v]);
     }
   }
-  return new Float32Array(out);
-}
-
-function buildOctahedronLines(): Float32Array {
-  const v = [
-    [0, 1, 0],
-    [1, 0, 0],
-    [0, 0, 1],
-    [-1, 0, 0],
-    [0, 0, -1],
-    [0, -1, 0],
-  ];
-  const edges = [
-    [0, 1],
-    [0, 2],
-    [0, 3],
-    [0, 4],
-    [5, 1],
-    [5, 2],
-    [5, 3],
-    [5, 4],
-    [1, 2],
-    [2, 3],
-    [3, 4],
-    [4, 1],
-  ];
-  const out: number[] = [];
-  for (const [a, b] of edges) out.push(...v[a], ...v[b]);
   return new Float32Array(out);
 }
 
@@ -398,7 +261,11 @@ export function AmbientTech3DCanvas() {
 
     const lineProgram = createProgram(gl, LINE_VERT, LINE_FRAG);
     const pointProgram = createProgram(gl, POINT_VERT, POINT_FRAG);
-    if (!lineProgram || !pointProgram) return;
+    if (!lineProgram || !pointProgram) {
+      if (lineProgram) gl.deleteProgram(lineProgram);
+      if (pointProgram) gl.deleteProgram(pointProgram);
+      return;
+    }
 
     const createStaticBuf = (data: Float32Array) => {
       const buf = gl!.createBuffer();
@@ -529,7 +396,11 @@ export function AmbientTech3DCanvas() {
     const onVisChange = () => {
       isDocVisible = !document.hidden;
     };
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+    };
     document.addEventListener("visibilitychange", onVisChange);
+    canvas.addEventListener("webglcontextlost", onContextLost);
 
     // 3D Data-Center Monolith Towers (Middle Section — Background & Company Visits)
     const monoliths = [
@@ -559,7 +430,7 @@ export function AmbientTech3DCanvas() {
     };
 
     const renderFrame = (now: number) => {
-      if (!gl) return;
+      if (!gl || gl.isContextLost()) return;
       const t = prefersReduced ? 1.2 : (now - startTime) * 0.001;
 
       mouse.x += (mouse.tx - mouse.x) * 0.045;
@@ -863,18 +734,21 @@ export function AmbientTech3DCanvas() {
       window.removeEventListener("scroll", updateScrollTarget);
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("visibilitychange", onVisChange);
+      canvas.removeEventListener("webglcontextlost", onContextLost);
       themeObserver.disconnect();
-      gl?.deleteBuffer(icosa.buf);
-      gl?.deleteBuffer(octa.buf);
-      gl?.deleteBuffer(cube.buf);
-      gl?.deleteBuffer(ring.buf);
-      gl?.deleteBuffer(helix.buf);
-      gl?.deleteBuffer(waveGrid.buf);
-      gl?.deleteBuffer(particlePosBuf);
-      gl?.deleteBuffer(particleSizeBuf);
-      gl?.deleteBuffer(connBuf);
-      gl?.deleteProgram(lineProgram);
-      gl?.deleteProgram(pointProgram);
+      if (!gl.isContextLost()) {
+        gl.deleteBuffer(icosa.buf);
+        gl.deleteBuffer(octa.buf);
+        gl.deleteBuffer(cube.buf);
+        gl.deleteBuffer(ring.buf);
+        gl.deleteBuffer(helix.buf);
+        gl.deleteBuffer(waveGrid.buf);
+        gl.deleteBuffer(particlePosBuf);
+        gl.deleteBuffer(particleSizeBuf);
+        gl.deleteBuffer(connBuf);
+        gl.deleteProgram(lineProgram);
+        gl.deleteProgram(pointProgram);
+      }
     };
   }, []);
 

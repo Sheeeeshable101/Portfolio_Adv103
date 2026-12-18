@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -13,6 +13,13 @@ import {
   Send,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { copyToClipboard } from "@/lib/clipboard";
+import {
+  CONTACT_LIMITS,
+  isSafeHttpUrl,
+  validateContactFields,
+  type SanitizedContactData,
+} from "@/lib/contact";
 import { GitHubIcon, LinkedInIcon, XIcon } from "./BrandIcons";
 import { usePortfolio } from "./PortfolioContext";
 import { RevealOnScroll } from "./RevealOnScroll";
@@ -24,6 +31,7 @@ export function ContactSection() {
   const { personal } = portfolioData;
   const { notify } = usePortfolio();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -34,102 +42,126 @@ export function ContactSection() {
   const [feedback, setFeedback] = useState("");
   const [lastMailtoHref, setLastMailtoHref] = useState<string | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
   const socialLinks = [
     { label: "GitHub", href: personal.socials.github, icon: GitHubIcon },
     { label: "LinkedIn", href: personal.socials.linkedin, icon: LinkedInIcon },
     { label: "X / Twitter", href: personal.socials.x, icon: XIcon },
-  ].filter((item) => Boolean(item.href));
+  ].filter((item) => isSafeHttpUrl(item.href));
 
   const handleCopy = async (key: string, value: string) => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(value);
-      } else {
-        const temp = document.createElement("textarea");
-        temp.value = value;
-        temp.style.position = "fixed";
-        temp.style.opacity = "0";
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-      }
-      setCopiedKey(key);
-      notify(`Copied ${value}`);
-      setTimeout(() => setCopiedKey(null), 2000);
-    } catch {
+    const copied = await copyToClipboard(value);
+    if (!copied) {
       notify("Copy not supported in this browser");
+      return;
     }
+    setCopiedKey(key);
+    notify(`Copied ${value}`);
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => setCopiedKey(null), 2000);
   };
 
-  const sendViaBrowserFormSubmit = async (payload: {
-    name: string;
-    email: string;
-    subject: string;
-    message: string;
-  }): Promise<{ ok: boolean; message: string }> => {
-    const res = await fetch(
-      `https://formsubmit.co/ajax/${encodeURIComponent(personal.email)}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: payload.name,
-          email: payload.email,
-          subject: payload.subject || "Portfolio Inquiry",
-          message: payload.message,
-          _subject: `[Portfolio] ${payload.subject || "New Inquiry"} — from ${payload.name}`,
-          _replyto: payload.email,
-          _template: "table",
-          _captcha: "false",
-          _url: `${portfolioData.siteUrl}/#contact`,
-        }),
+  const sendViaBrowserFormSubmit = async (
+    payload: SanitizedContactData
+  ): Promise<{ ok: boolean; message: string }> => {
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 10_000);
+
+    try {
+      const res = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(personal.email)}`,
+        {
+          method: "POST",
+          signal: controller.signal,
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: payload.name,
+            email: payload.email,
+            subject: payload.subject || "Portfolio Inquiry",
+            message: payload.message,
+            _subject: `[Portfolio] ${payload.subject || "New Inquiry"} — from ${payload.name}`,
+            _replyto: payload.email,
+            _template: "table",
+            _captcha: "false",
+            _url: `${portfolioData.siteUrl}/#contact`,
+          }),
+        }
+      );
+
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.toLowerCase().includes("application/json")) {
+        return {
+          ok: false,
+          message: "Unable to send message right now. Use Open in Email App below.",
+        };
       }
-    );
 
-    const data = (await res.json()) as {
-      success?: boolean | string;
-      message?: string;
-    };
-
-    const succeeded = data.success === true || data.success === "true";
-    const msg = typeof data.message === "string" ? data.message : "";
-
-    if (succeeded) {
-      return {
-        ok: true,
-        message: `Message sent to ${personal.email}. I'll get back to you soon.`,
+      const data = (await res.json()) as {
+        success?: boolean | string;
+        message?: string;
       };
-    }
 
-    if (msg.toLowerCase().includes("activat")) {
+      const succeeded = data.success === true || data.success === "true";
+      const upstreamMsg = typeof data.message === "string" ? data.message : "";
+
+      if (succeeded) {
+        return {
+          ok: true,
+          message: `Message sent to ${personal.email}. I'll get back to you soon.`,
+        };
+      }
+
+      if (upstreamMsg.toLowerCase().includes("activat")) {
+        return {
+          ok: true,
+          message: `One-time activation email sent to ${personal.email}. Open Gmail and click "Activate Form" to receive all future messages automatically.`,
+        };
+      }
+
       return {
-        ok: true,
-        message: `One-time activation email sent to ${personal.email}. Open Gmail and click "Activate Form" to receive all future messages automatically.`,
+        ok: false,
+        message: "Unable to send message right now. Use Open in Email App below.",
       };
+    } finally {
+      window.clearTimeout(timeoutId);
     }
-
-    return {
-      ok: false,
-      message: msg || "Unable to send message right now. Use Open in Email App below.",
-    };
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("submitting");
     setFeedback("");
 
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedSubject = subject.trim();
-    const trimmedMessage = message.trim();
+    if (website.trim().length > 0) {
+      setStatus("success");
+      setFeedback(`Message sent to ${personal.email}. I'll get back to you soon.`);
+      setName("");
+      setEmail("");
+      setSubject("");
+      setMessage("");
+      return;
+    }
 
-    const submittedSubject = trimmedSubject || `Portfolio Inquiry from ${trimmedName}`;
-    const submittedBody = `From: ${trimmedName} (${trimmedEmail})\n\n${trimmedMessage}`;
+    const validation = validateContactFields({ name, email, subject, message });
+    if (!validation.ok) {
+      setStatus("error");
+      setFeedback(validation.error);
+      return;
+    }
+
+    const sanitized = validation.data;
+    setStatus("submitting");
+
+    const submittedSubject =
+      sanitized.subject || `Portfolio Inquiry from ${sanitized.name}`;
+    const submittedBody = `From: ${sanitized.name} (${sanitized.email})\n\n${sanitized.message}`;
     const mailtoUrl = `mailto:${personal.email}?subject=${encodeURIComponent(
       submittedSubject
     )}&body=${encodeURIComponent(submittedBody)}`;
@@ -140,10 +172,7 @@ export function ContactSection() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: trimmedName,
-          email: trimmedEmail,
-          subject: trimmedSubject,
-          message: trimmedMessage,
+          ...sanitized,
           website,
         }),
       });
@@ -166,13 +195,8 @@ export function ContactSection() {
         return;
       }
 
-      if (data.fallbackClient && !website) {
-        const direct = await sendViaBrowserFormSubmit({
-          name: trimmedName,
-          email: trimmedEmail,
-          subject: trimmedSubject,
-          message: trimmedMessage,
-        });
+      if (data.fallbackClient) {
+        const direct = await sendViaBrowserFormSubmit(sanitized);
 
         if (direct.ok) {
           setStatus("success");
@@ -194,12 +218,7 @@ export function ContactSection() {
       setFeedback(data.error || "Unable to send message. Please try again.");
     } catch {
       try {
-        const direct = await sendViaBrowserFormSubmit({
-          name: trimmedName,
-          email: trimmedEmail,
-          subject: trimmedSubject,
-          message: trimmedMessage,
-        });
+        const direct = await sendViaBrowserFormSubmit(sanitized);
         if (direct.ok) {
           setStatus("success");
           setFeedback(direct.message);
@@ -214,7 +233,9 @@ export function ContactSection() {
         // Fall through to error message with mailto fallback
       }
       setStatus("error");
-      setFeedback("Network error while sending. You can send it directly via your email app below.");
+      setFeedback(
+        "Network error while sending. You can send it directly via your email app below."
+      );
     }
   };
 
@@ -373,8 +394,8 @@ export function ContactSection() {
                       name="name"
                       type="text"
                       required
-                      minLength={2}
-                      maxLength={100}
+                      minLength={CONTACT_LIMITS.nameMin}
+                      maxLength={CONTACT_LIMITS.nameMax}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
@@ -393,7 +414,7 @@ export function ContactSection() {
                       name="email"
                       type="email"
                       required
-                      maxLength={150}
+                      maxLength={CONTACT_LIMITS.emailMax}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
@@ -413,7 +434,7 @@ export function ContactSection() {
                     id="contact-subject"
                     name="subject"
                     type="text"
-                    maxLength={150}
+                    maxLength={CONTACT_LIMITS.subjectMax}
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Subject"
@@ -433,8 +454,8 @@ export function ContactSection() {
                     name="message"
                     required
                     rows={4}
-                    minLength={10}
-                    maxLength={2500}
+                    minLength={CONTACT_LIMITS.messageMin}
+                    maxLength={CONTACT_LIMITS.messageMax}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Write your message..."

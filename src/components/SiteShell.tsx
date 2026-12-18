@@ -111,28 +111,39 @@ export function SiteShell({ children }: SiteShellProps) {
       }
 
       const displayLabel = label || "Section";
+      window.dispatchEvent(
+        new CustomEvent("portfolio:navigate-section", { detail: { sectionId } })
+      );
+
       triggerWipe(displayLabel, "section", () => {
         const html = document.documentElement;
         const prevBehavior = html.style.scrollBehavior;
         html.style.scrollBehavior = "auto";
 
-        if (sectionId === "top") {
-          window.scrollTo(0, 0);
-          window.history.replaceState(null, "", "/");
-        } else {
-          const el = document.getElementById(sectionId);
-          if (el) {
-            const topOffset = window.innerWidth < 1024 ? 64 : 16;
-            const y = el.getBoundingClientRect().top + window.scrollY - topOffset;
-            window.scrollTo(0, Math.max(0, y));
-            window.history.replaceState(null, "", `/#${sectionId}`);
+        const scrollToTarget = () => {
+          if (sectionId === "top") {
+            window.scrollTo(0, 0);
+            window.history.replaceState(null, "", "/");
+          } else {
+            const el = document.getElementById(sectionId);
+            if (el) {
+              const topOffset = window.innerWidth < 1024 ? 64 : 16;
+              const y = el.getBoundingClientRect().top + window.scrollY - topOffset;
+              window.scrollTo(0, Math.max(0, y));
+              window.history.replaceState(null, "", `/#${sectionId}`);
+            }
           }
-        }
+          window.dispatchEvent(new Event("scroll"));
+          window.requestAnimationFrame(() => {
+            html.style.scrollBehavior = prevBehavior;
+          });
+        };
 
-        window.dispatchEvent(new Event("scroll"));
-        window.requestAnimationFrame(() => {
-          html.style.scrollBehavior = prevBehavior;
-        });
+        if (sectionId !== "top" && !document.getElementById(sectionId)) {
+          window.requestAnimationFrame(scrollToTarget);
+        } else {
+          scrollToTarget();
+        }
       });
     },
     [router, triggerWipe]
@@ -180,20 +191,22 @@ export function SiteShell({ children }: SiteShellProps) {
             onNotify={notify}
           />
 
-          <div className="no-print flex min-w-0 flex-1 flex-col">
+          <div className="flex min-w-0 flex-1 flex-col">
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
         </div>
 
-        <CommandPalette
-          isOpen={paletteOpen}
-          theme={theme}
-          onClose={() => setPaletteOpen(false)}
-          onToggleTheme={toggleTheme}
-          onNavigateSection={navigateToSection}
-          onNotify={notify}
-        />
+        {paletteOpen && (
+          <CommandPalette
+            isOpen={paletteOpen}
+            theme={theme}
+            onClose={() => setPaletteOpen(false)}
+            onToggleTheme={toggleTheme}
+            onNavigateSection={navigateToSection}
+            onNotify={notify}
+          />
+        )}
 
         {toast && (
           <div

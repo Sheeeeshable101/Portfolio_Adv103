@@ -160,7 +160,7 @@ body {
   box-shadow: 0 4px 12px -6px rgba(6, 182, 212, 0.35);
 }
 
-/* Pixel-Stepped Hover Sweep Accent (vs-goods.store inspired) */
+/* Pixel-Stepped Hover Sweep Accent */
 .btn-pixel-sweep {
   position: relative;
   overflow: hidden;
@@ -186,10 +186,6 @@ body {
 }
 
 /* Restrained Chromatic Glitch Pulse on Loader Title */
-.glitch-text {
-  position: relative;
-}
-
 @keyframes microGlitch {
   0%,
   78%,
@@ -212,6 +208,7 @@ body {
 }
 
 .glitch-text {
+  position: relative;
   animation: microGlitch 1.6s steps(2, end) infinite;
 }
 
@@ -388,21 +385,6 @@ body {
   animation: pulseSoft 2.2s ease-in-out infinite;
 }
 
-@keyframes caretBlink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.animate-caret {
-  animation: caretBlink 1.1s steps(1, end) infinite;
-}
-
 @keyframes loaderSweep {
   0% {
     transform: translateX(-100%);
@@ -427,7 +409,6 @@ body {
   .animate-tab-3d,
   .animate-fade-up,
   .animate-pulse-soft,
-  .animate-caret,
   .animate-loader-sweep,
   .animate-float-3d,
   .animate-modal-3d,
@@ -463,7 +444,7 @@ body {
   background: rgba(34, 211, 238, 0.55);
 }
 
-/* Print Stylesheet for Printable CV Export */
+/* Print Stylesheet */
 @media print {
   @page {
     size: A4;
@@ -479,15 +460,9 @@ body {
     display: none !important;
   }
 
-  .print-only-cv {
-    display: block !important;
-    position: static !important;
-    background: #ffffff !important;
-    color: #0a101f !important;
-    box-shadow: none !important;
-    border: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    max-width: 100% !important;
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 }

@@ -1,6 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import {
+  buildOctahedronLines,
+  createProgram,
+  mat4Multiply,
+  mat4Perspective,
+  mat4RotateX,
+  mat4RotateY,
+  mat4Scale,
+  mat4Translate,
+} from "@/lib/webgl";
 
 const SHEET_VERT = `
   attribute vec3 aPos;
@@ -71,113 +81,6 @@ const SHAPE_FRAG = `
   }
 `;
 
-function compileShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, src);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    gl.deleteShader(shader);
-    return null;
-  }
-  return shader;
-}
-
-function createProgram(
-  gl: WebGLRenderingContext,
-  vertSrc: string,
-  fragSrc: string
-): WebGLProgram | null {
-  const vs = compileShader(gl, gl.VERTEX_SHADER, vertSrc);
-  const fs = compileShader(gl, gl.FRAGMENT_SHADER, fragSrc);
-  if (!vs || !fs) return null;
-  const program = gl.createProgram();
-  if (!program) return null;
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  gl.deleteShader(vs);
-  gl.deleteShader(fs);
-  return program;
-}
-
-function mat4Multiply(a: Float32Array, b: Float32Array): Float32Array {
-  const out = new Float32Array(16);
-  for (let col = 0; col < 4; col++) {
-    for (let row = 0; row < 4; row++) {
-      out[col * 4 + row] =
-        a[0 * 4 + row] * b[col * 4 + 0] +
-        a[1 * 4 + row] * b[col * 4 + 1] +
-        a[2 * 4 + row] * b[col * 4 + 2] +
-        a[3 * 4 + row] * b[col * 4 + 3];
-    }
-  }
-  return out;
-}
-
-function mat4Perspective(fovRad: number, aspect: number, near: number, far: number): Float32Array {
-  const f = 1.0 / Math.tan(fovRad / 2);
-  const nf = 1 / (near - far);
-  const out = new Float32Array(16);
-  out[0] = f / aspect;
-  out[5] = f;
-  out[10] = (far + near) * nf;
-  out[11] = -1;
-  out[14] = 2 * far * near * nf;
-  return out;
-}
-
-function mat4Translate(x: number, y: number, z: number): Float32Array {
-  const out = new Float32Array(16);
-  out[0] = 1;
-  out[5] = 1;
-  out[10] = 1;
-  out[15] = 1;
-  out[12] = x;
-  out[13] = y;
-  out[14] = z;
-  return out;
-}
-
-function mat4RotateX(rad: number): Float32Array {
-  const c = Math.cos(rad);
-  const s = Math.sin(rad);
-  const out = new Float32Array(16);
-  out[0] = 1;
-  out[5] = c;
-  out[6] = s;
-  out[9] = -s;
-  out[10] = c;
-  out[15] = 1;
-  return out;
-}
-
-function mat4RotateY(rad: number): Float32Array {
-  const c = Math.cos(rad);
-  const s = Math.sin(rad);
-  const out = new Float32Array(16);
-  out[0] = c;
-  out[2] = -s;
-  out[5] = 1;
-  out[8] = s;
-  out[10] = c;
-  out[15] = 1;
-  return out;
-}
-
-function mat4Scale(s: number): Float32Array {
-  const out = new Float32Array(16);
-  out[0] = s;
-  out[5] = s;
-  out[10] = s;
-  out[15] = 1;
-  return out;
-}
-
 function buildGridMesh(cols: number, rows: number, width: number, depth: number) {
   const positions: number[] = [];
   const lineIndices: number[] = [];
@@ -210,36 +113,6 @@ function buildGridMesh(cols: number, rows: number, width: number, depth: number)
   };
 }
 
-function buildOctahedronWireframe() {
-  const v = [
-    [0, 1, 0],
-    [1, 0, 0],
-    [0, 0, 1],
-    [-1, 0, 0],
-    [0, 0, -1],
-    [0, -1, 0],
-  ];
-  const edges = [
-    [0, 1],
-    [0, 2],
-    [0, 3],
-    [0, 4],
-    [5, 1],
-    [5, 2],
-    [5, 3],
-    [5, 4],
-    [1, 2],
-    [2, 3],
-    [3, 4],
-    [4, 1],
-  ];
-  const out: number[] = [];
-  for (const [a, b] of edges) {
-    out.push(...v[a], ...v[b]);
-  }
-  return new Float32Array(out);
-}
-
 export function HeroWebGLCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -261,7 +134,11 @@ export function HeroWebGLCanvas() {
 
     const sheetProgram = createProgram(gl, SHEET_VERT, SHEET_FRAG);
     const shapeProgram = createProgram(gl, SHAPE_VERT, SHAPE_FRAG);
-    if (!sheetProgram || !shapeProgram) return;
+    if (!sheetProgram || !shapeProgram) {
+      if (sheetProgram) gl.deleteProgram(sheetProgram);
+      if (shapeProgram) gl.deleteProgram(shapeProgram);
+      return;
+    }
 
     const grid = buildGridMesh(36, 22, 11.5, 7.6);
     const gridPosBuf = gl.createBuffer();
@@ -272,7 +149,7 @@ export function HeroWebGLCanvas() {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gridIdxBuf);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, grid.lineIndices, gl.STATIC_DRAW);
 
-    const octaVerts = buildOctahedronWireframe();
+    const octaVerts = buildOctahedronLines();
     const octaBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, octaBuf);
     gl.bufferData(gl.ARRAY_BUFFER, octaVerts, gl.STATIC_DRAW);
@@ -346,7 +223,11 @@ export function HeroWebGLCanvas() {
     const onVisChange = () => {
       isDocVisible = !document.hidden;
     };
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+    };
     document.addEventListener("visibilitychange", onVisChange);
+    canvas.addEventListener("webglcontextlost", onContextLost);
 
     const floatingShapes = [
       { x: -2.55, y: 0.85, z: -0.9, scale: 0.38, speed: 0.45, phase: 0.2 },
@@ -357,7 +238,7 @@ export function HeroWebGLCanvas() {
     const startTime = performance.now();
 
     const renderFrame = (now: number) => {
-      if (!gl) return;
+      if (!gl || gl.isContextLost()) return;
       const elapsedSec = (now - startTime) * 0.001;
       const introRaw = prefersReduced ? 1 : Math.min(elapsedSec / 1.15, 1);
       const intro = 1 - Math.pow(1 - introRaw, 3);
@@ -459,13 +340,16 @@ export function HeroWebGLCanvas() {
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("visibilitychange", onVisChange);
+      canvas.removeEventListener("webglcontextlost", onContextLost);
       themeObserver.disconnect();
       io.disconnect();
-      gl?.deleteBuffer(gridPosBuf);
-      gl?.deleteBuffer(gridIdxBuf);
-      gl?.deleteBuffer(octaBuf);
-      gl?.deleteProgram(sheetProgram);
-      gl?.deleteProgram(shapeProgram);
+      if (!gl.isContextLost()) {
+        gl.deleteBuffer(gridPosBuf);
+        gl.deleteBuffer(gridIdxBuf);
+        gl.deleteBuffer(octaBuf);
+        gl.deleteProgram(sheetProgram);
+        gl.deleteProgram(shapeProgram);
+      }
     };
   }, []);
 
@@ -473,7 +357,7 @@ export function HeroWebGLCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-95"
+      className="no-print pointer-events-none absolute inset-0 z-0 h-full w-full opacity-95"
     />
   );
 }

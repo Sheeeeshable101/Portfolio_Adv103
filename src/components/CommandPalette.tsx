@@ -14,9 +14,11 @@ import {
   Search,
   Sun,
   User,
+  Utensils,
   X,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { copyToClipboard } from "@/lib/clipboard";
 
 interface CommandAction {
   id: string;
@@ -150,8 +152,9 @@ export function CommandPalette({
         hint: "Copy",
         keywords: "copy email mail gmail",
         perform: () => {
-          navigator.clipboard?.writeText(personal.email).catch(() => {});
-          onNotify(`Copied ${personal.email}`);
+          void copyToClipboard(personal.email).then((ok) => {
+            onNotify(ok ? `Copied ${personal.email}` : "Copy unavailable");
+          });
           onClose();
         },
       });
@@ -165,8 +168,9 @@ export function CommandPalette({
         hint: "Copy",
         keywords: "copy phone number mobile contact",
         perform: () => {
-          navigator.clipboard?.writeText(personal.phone).catch(() => {});
-          onNotify(`Copied ${personal.phone}`);
+          void copyToClipboard(personal.phone).then((ok) => {
+            onNotify(ok ? `Copied ${personal.phone}` : "Copy unavailable");
+          });
           onClose();
         },
       });
@@ -228,6 +232,9 @@ export function CommandPalette({
     if (action.id === "sec-about") return <User className={cls} />;
     if (action.id === "sec-skills") return <Code2 className={cls} />;
     if (action.id === "sec-background") return <Briefcase className={cls} />;
+    if (action.id === `visit-${portfolioData.tourLunchStop.id}`) {
+      return <Utensils className={cls} />;
+    }
     if (action.id.startsWith("visit-")) return <Building2 className={cls} />;
     if (action.id === "sec-certificate") return <Award className={cls} />;
     if (action.id === "sec-documents") return <FileText className={cls} />;
@@ -314,7 +321,7 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-900/10 bg-[#f3f6fb] px-4 py-2 text-[11px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#05080f] dark:text-[#8496b2]">
+        <div className="flex items-center justify-between border-t border-slate-900/10 bg-[#e9eff7] px-4 py-2 text-[11px] text-[#4b5870] dark:border-cyan-400/15 dark:bg-[#05080f] dark:text-[#8496b2]">
           <div className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
             <span>↵ Open</span>

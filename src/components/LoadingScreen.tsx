@@ -140,7 +140,7 @@ export function LoadingScreen() {
         ctx.fillStyle = grad;
         ctx.fillRect(0, sweepY - 60, width, 120);
 
-        // Restrained nclud-style canvas glitch slices (pulsed briefly)
+        // Restrained canvas glitch slices (pulsed briefly)
         const glitchWindow = Math.sin(t * Math.PI * 5);
         if (glitchWindow > 0.32 && t < 0.92) {
           const sliceCount = 5;
@@ -184,7 +184,7 @@ export function LoadingScreen() {
         return;
       }
 
-      // Phase 2: Diagonal pixel-fill dissolve transition (vs-goods.store inspired)
+      // Phase 2: Diagonal pixel-fill dissolve transition
       if (!enteredExit) {
         enteredExit = true;
         setProgress(100);
@@ -280,10 +280,7 @@ export function LoadingScreen() {
         className="tech-panel tech-brackets relative z-10 w-full max-w-xs rounded-xl border border-cyan-600/30 p-5 shadow-2xl dark:border-cyan-400/30"
       >
         <div className="flex items-center justify-between text-xs">
-          <span
-            className="glitch-text inline-flex items-center gap-2 font-semibold text-[#0a101f] dark:text-[#edf4ff]"
-            data-text={portfolioData.personal.fullName}
-          >
+          <span className="glitch-text inline-flex items-center gap-2 font-semibold text-[#0a101f] dark:text-[#edf4ff]">
             <span className="h-2 w-2 rounded-full bg-cyan-500 shadow-[0_0_8px_rgba(34,211,238,0.85)]" />
             Alfonz Toong
           </span>

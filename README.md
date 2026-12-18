@@ -1,16 +1,15 @@
-# Alfonz Viene R. Toong — Educational Tour & Tech Portfolio
+# Alfonz Viene R. Toong — BSIT & Educational Tour Portfolio
 
-A minimalist editorial **Light / Dark** portfolio built with **Next.js App Router**, **TypeScript**, and **Tailwind CSS**, showcasing the Davao City Educational Tour (**Jairosoft Inc.** & **PLDT VITRO Inc.** reflections, photography spreads, and verified **Completion Certificate**) and configured for permanent free hosting on **Vercel**.
+A portfolio built with **Next.js App Router**, **TypeScript**, and **Tailwind CSS**, featuring scroll-reactive **3D WebGL** backgrounds, Light & Dark modes, curriculum vitae, tech stack, and the **Davao City Educational Tour** archive (**Jairosoft Inc.**, **Lunch at Buffet 101 SM Lanang**, **PLDT VITRO Inc.**, Completion Certificate, and Tour Documents).
 
 ## Highlights
 
-- **Swiss Editorial Light & Dark Theme** — Crisp high-contrast light mode (`#f8f8f6`) and matte obsidian dark mode (`#09090b`) with persistent toggle in the navbar and `Ctrl+K` quick index.
-- **Profile, Tech Stack & Curriculum Vitae (`#about`, `#education`)** — Full biography, core tech stack (`HTML`, `CSS`, `JavaScript`, `C++`, `GitHub`), experience (`School Librarian`), expandable CV personal details, and educational background timeline.
-- **Showcase Hero** — Interactive spotlight, display masthead, and instant preview cards jumping straight to **Jairosoft Inc.**, **PLDT VITRO Inc.**, and the **Completion Certificate**.
-- **Magazine Gallery Spreads** — Dedicated sections for **Jairosoft Inc.** (`#jairosoft`) and **PLDT VITRO Inc.** (`#pldt`) pairing lead photography, reflection journals, secondary gallery spreads, and a keyboard-navigable lightbox (`←`, `→`, `Esc`).
-- **Archival Certificate Exhibition (`#certificates`)** — Uncropped matted display of the official Educational Tour Completion Certificate with specification table and full-resolution zoom.
-- **Learning Journal Scans & Tour Documents (`#documents`)** — Filterable archival showcase for the HCDC Learning Journal cover & handwritten notes (Jairosoft & PLDT), Educational Tour Evaluation Survey confirmation, and validated Final Examination Permit with full-resolution lightbox.
-- **Contact Form API (`POST /api/contact`)** — Server-validated correspondence form with optional Resend email delivery on Vercel.
+- **Fullscreen Tech Hero & Scroll-Reactive 3D WebGL** — High-contrast Light (`#e8f0f8`) and Dark (`#05080f`) modes with persistent theme toggle, animated WebGL wireframe landscapes, frosted surface panels, and `Ctrl+K` quick search.
+- **Profile, Tech Stack & Background (`#about`, `#skills`, `#background`)** — Biography, structured CV table with expandable personal information, interactive 3D tech stack cards (`HTML`, `CSS`, `JavaScript`, `C++`, `GitHub`), experience (`School Librarian`, `Clerk`), and education timeline.
+- **Educational Tour Archive (`#visits`)** — Filterable showcase covering **Jairosoft Inc.** (`#jairosoft`), **Lunch at Buffet 101** (`#buffet101`), and **PLDT VITRO Inc.** (`#pldt`), complete with field galleries, technical learnings, reflections, and a keyboard-navigable lightbox (`←`, `→`, `+`, `-`, `Esc`).
+- **Completion Certificate (`#certificate`)** — Full-resolution matted view of the official Educational Tour Completion Certificate with metadata and download support.
+- **Journal, Evaluation & Permit (`#documents`)** — Filterable scans for the HCDC Learning Journal cover and handwritten notes, Educational Tour Evaluation Survey confirmation, and Final Examination Permit.
+- **Hardened Contact Form (`POST /api/contact`)** — Shared client/server input sanitization, honeypot protection, per-IP rate limiting, payload size checks, and email delivery via optional Resend API or zero-config FormSubmit.
 
 ---
 
@@ -23,26 +22,41 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
----
-
-## Updating Your Reflections or Bio
-
-Edit [`src/data/portfolio.ts`](src/data/portfolio.ts):
-- `about.paragraphs` — Personal bio
-- `tourJournals` → `jairosoft` & `pldt` → `reflection` & `highlights`
-- `personal.email` / `personal.socials` — Optional direct email & social links
-
----
-
-## Deploying Permanently to Vercel
+## Verification
 
 ```bash
-git init
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+---
+
+## Updating Content
+
+Edit [`src/data/portfolio.ts`](src/data/portfolio.ts):
+- `personal` & `about.paragraphs` — Profile details and bio
+- `techStack`, `experience`, `education` — Skills and background
+- `tourJournals`, `tourLunchStop`, `tourCertificates`, `tourDocuments` — Tour entries, reflections, photos, and scans
+
+---
+
+## Environment Variables (Optional)
+
+Copy `.env.example` to `.env.local` or configure in Vercel Project Settings to send contact form emails via [Resend](https://resend.com):
+
+- `RESEND_API_KEY` — Resend API key
+- `CONTACT_TO_EMAIL` — Destination email address
+- `CONTACT_FROM_EMAIL` — Verified sender address
+
+---
+
+## Deploying to Vercel
+
+```bash
 git add .
-git commit -m "Educational tour portfolio"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
+git commit -m "Finalize portfolio"
+git push origin main
 ```
 
 Import the repository at [vercel.com/new](https://vercel.com/new) and click **Deploy**.

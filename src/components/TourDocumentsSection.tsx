@@ -104,7 +104,7 @@ export function TourDocumentsSection() {
                 />
 
                 <span className="absolute bottom-2 left-2 rounded border border-cyan-400/35 bg-[#05080f]/85 px-2 py-0.5 text-[10px] font-medium text-cyan-200 backdrop-blur-sm">
-                  Document 0{idx + 1}
+                  Document {String(idx + 1).padStart(2, "0")}
                 </span>
 
                 <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-cyan-500/95 px-2 py-1 font-mono text-[10px] font-semibold text-[#05080f] opacity-0 transition-opacity duration-200 group-hover:opacity-100">

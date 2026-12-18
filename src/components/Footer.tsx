@@ -23,7 +23,8 @@ export function Footer() {
     <footer className="no-print border-t border-slate-900/10 px-5 py-6 sm:px-8 lg:px-10 xl:px-12 dark:border-cyan-400/14">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 sm:flex-row">
         <p className="text-xs text-[#4b5870] dark:text-[#8496b2]">
-          © {new Date().getFullYear()} {personal.fullName} · {personal.shortLocation}
+          © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
+          {personal.fullName} · {personal.shortLocation}
         </p>
 
         <div className="flex items-center gap-4 text-xs font-medium text-[#4b5870] dark:text-[#8496b2]">

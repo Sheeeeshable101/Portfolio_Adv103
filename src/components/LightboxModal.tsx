@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -35,6 +35,7 @@ export function LightboxModal({
   labelPrefix = "ITEM",
 }: LightboxModalProps) {
   const [zoomed, setZoomed] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const isOpen = index !== null && items[index] !== undefined;
   const activeItem = isOpen ? items[index] : null;
@@ -58,9 +59,20 @@ export function LightboxModal({
 
   useEffect(() => {
     if (!isOpen) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const focusTimer = window.setTimeout(() => closeButtonRef.current?.focus(), 0);
 
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus?.();
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") handleClose();
       else if (e.key === "ArrowLeft") showPrev();
@@ -71,7 +83,6 @@ export function LightboxModal({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, handleClose, showPrev, showNext]);
@@ -134,6 +145,7 @@ export function LightboxModal({
             </a>
 
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={handleClose}
               aria-label="Close viewer"
@@ -157,7 +169,7 @@ export function LightboxModal({
             alt={activeItem.alt}
             onClick={() => setZoomed((z) => !z)}
             style={{
-              transform: zoomed ? "scale(1.65)" : "scale(1)",
+              transform: zoomed ? "scale(1.75)" : "scale(1)",
               transformOrigin: "center center",
             }}
             className={`max-h-[62vh] w-auto max-w-full rounded-lg object-contain transition-transform duration-300 ease-out ${

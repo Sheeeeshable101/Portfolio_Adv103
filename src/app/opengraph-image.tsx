@@ -6,7 +6,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
-  const { personal } = portfolioData;
+  const { personal, siteUrl } = portfolioData;
+  const siteHost = new URL(siteUrl).host;
 
   return new ImageResponse(
     (
@@ -20,7 +21,7 @@ export default function OpenGraphImage() {
           padding: "64px",
           backgroundColor: "#05080f",
           color: "#edf4ff",
-          fontFamily: "monospace",
+          fontFamily: "sans-serif",
           border: "8px solid #06b6d4",
         }}
       >
@@ -34,10 +35,10 @@ export default function OpenGraphImage() {
             color: "#8496b2",
           }}
         >
-          <span style={{ fontWeight: 700, color: "#22d3ee", fontFamily: "sans-serif" }}>
+          <span style={{ fontWeight: 700, color: "#22d3ee" }}>
             BSIT PORTFOLIO · {personal.brandMark}
           </span>
-          <span style={{ fontFamily: "sans-serif" }}>{personal.shortLocation}</span>
+          <span>{personal.shortLocation}</span>
         </div>
 
         <div
@@ -53,10 +54,9 @@ export default function OpenGraphImage() {
               fontWeight: 600,
               letterSpacing: "0.08em",
               color: "#22d3ee",
-              fontFamily: "sans-serif",
             }}
           >
-            BSIT STUDENT · ASPIRING DEVELOPER
+            {personal.role.toUpperCase()}
           </div>
           <div
             style={{
@@ -65,7 +65,6 @@ export default function OpenGraphImage() {
               lineHeight: 1.04,
               letterSpacing: "-0.03em",
               color: "#edf4ff",
-              fontFamily: "sans-serif",
             }}
           >
             {personal.fullName}
@@ -74,7 +73,6 @@ export default function OpenGraphImage() {
             style={{
               fontSize: "24px",
               color: "#8496b2",
-              fontFamily: "sans-serif",
             }}
           >
             Jairosoft Inc. · PLDT VITRO Inc. · Davao Educational Tour Archive
@@ -92,10 +90,8 @@ export default function OpenGraphImage() {
             color: "#8496b2",
           }}
         >
-          <span style={{ fontFamily: "sans-serif" }}>Holy Cross of Davao College</span>
-          <span style={{ color: "#34d399", fontFamily: "sans-serif" }}>
-            toongadv103.vercel.app
-          </span>
+          <span>Holy Cross of Davao College</span>
+          <span style={{ color: "#34d399" }}>{siteHost}</span>
         </div>
       </div>
     ),

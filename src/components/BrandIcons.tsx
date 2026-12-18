@@ -23,11 +23,3 @@ export function XIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
-
-export function VercelIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M12 2 23 21H1L12 2Z" />
-    </svg>
-  );
-}

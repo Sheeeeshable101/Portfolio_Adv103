@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Calendar, Download, Expand, MapPin, Utensils } from "lucide-react";
 import { portfolioData, type TourJournalEntry } from "@/data/portfolio";
 import { LightboxModal, type LightboxItem } from "./LightboxModal";
@@ -16,6 +16,26 @@ export function TourVisitsSection() {
   const { tourJournals, tourLunchStop } = portfolioData;
   const [selectedId, setSelectedId] = useState<string>("all");
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+
+  useEffect(() => {
+    const validIds = new Set([
+      ...tourJournals.map((entry) => entry.id),
+      tourLunchStop.id,
+    ]);
+    const handleNavigate = (event: Event) => {
+      const sectionId = (event as CustomEvent<{ sectionId?: string }>).detail
+        ?.sectionId;
+      if (sectionId && validIds.has(sectionId)) {
+        setSelectedId((prev) =>
+          prev !== "all" && prev !== sectionId ? "all" : prev
+        );
+      }
+    };
+    window.addEventListener("portfolio:navigate-section", handleNavigate);
+    return () => {
+      window.removeEventListener("portfolio:navigate-section", handleNavigate);
+    };
+  }, [tourJournals, tourLunchStop.id]);
 
   const visibleVisits =
     selectedId === "all"
@@ -310,7 +330,7 @@ export function TourVisitsSection() {
                               }`}
                             />
                             <span className="absolute bottom-2 left-2 rounded border border-cyan-400/35 bg-[#05080f]/85 px-2 py-0.5 text-[10px] font-medium text-cyan-200 backdrop-blur-sm">
-                              Photo 0{idx + 1}
+                              Photo {String(idx + 1).padStart(2, "0")}
                             </span>
                             <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded bg-cyan-500/95 px-2 py-1 font-mono text-[10px] font-semibold text-[#05080f] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                               <Expand className="h-3 w-3" />

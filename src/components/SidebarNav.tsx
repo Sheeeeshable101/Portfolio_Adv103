@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Check,
   Clock,
@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { copyToClipboard } from "@/lib/clipboard";
 
 interface SidebarNavProps {
   theme: "light" | "dark";
@@ -46,6 +47,22 @@ export function SidebarNav({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [localTime, setLocalTime] = useState("--:--:--");
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   useEffect(() => {
     const updateClock = () => {
@@ -103,14 +120,15 @@ export function SidebarNav({
   }, [tourJournals, tourLunchStop.id]);
 
   const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard?.writeText(personal.email);
-      setCopiedEmail(true);
-      onNotify(`Copied ${personal.email}`);
-      window.setTimeout(() => setCopiedEmail(false), 1800);
-    } catch {
+    const copied = await copyToClipboard(personal.email);
+    if (!copied) {
       onNotify("Copy unavailable");
+      return;
     }
+    setCopiedEmail(true);
+    onNotify(`Copied ${personal.email}`);
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => setCopiedEmail(false), 1800);
   };
 
   const handleNavClick = (
@@ -181,7 +199,7 @@ export function SidebarNav({
         {mobileOpen && (
           <nav
             aria-label="Mobile section navigation"
-            className="border-t border-slate-900/10 bg-[#f3f6fb] px-4 py-3.5 dark:border-cyan-400/15 dark:bg-[#05080f]"
+            className="border-t border-slate-900/10 bg-[#e8f0f8] px-4 py-3.5 dark:border-cyan-400/15 dark:bg-[#05080f]"
           >
             <div className="space-y-0.5">
               {WORKSPACE_SECTIONS.map((sec) => {
