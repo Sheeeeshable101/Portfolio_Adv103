@@ -6,11 +6,20 @@ import { HeroWebGLCanvas } from "./HeroWebGLCanvas";
 import { usePortfolio } from "./PortfolioContext";
 
 export function HeroBanner() {
-  const { personal, experience, techStack, tourJournals, tourCertificates, tourDocuments } =
-    portfolioData;
+  const {
+    personal,
+    experience,
+    techStack,
+    tourJournals,
+    tourLunchStop,
+    tourCertificates,
+    tourDocuments,
+  } = portfolioData;
   const { navigateToSection } = usePortfolio();
 
-  const totalPhotos = tourJournals.reduce((sum, entry) => sum + entry.photos.length, 0);
+  const totalPhotos =
+    tourJournals.reduce((sum, entry) => sum + entry.photos.length, 0) +
+    (tourLunchStop ? 1 : 0);
 
   const summaryCards = [
     {

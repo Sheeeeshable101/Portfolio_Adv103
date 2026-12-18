@@ -41,7 +41,7 @@ export function SidebarNav({
   onNavigateSection,
   onNotify,
 }: SidebarNavProps) {
-  const { personal, tourJournals } = portfolioData;
+  const { personal, tourJournals, tourLunchStop } = portfolioData;
   const [activeId, setActiveId] = useState<string>("top");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [localTime, setLocalTime] = useState("--:--:--");
@@ -72,6 +72,7 @@ export function SidebarNav({
     const observedIds = [
       ...WORKSPACE_SECTIONS.map((s) => s.id),
       ...tourJournals.map((j) => j.id),
+      tourLunchStop.id,
     ];
 
     const observer = new IntersectionObserver(
@@ -99,7 +100,7 @@ export function SidebarNav({
       observer.disconnect();
       window.removeEventListener("scroll", onScrollTop);
     };
-  }, [tourJournals]);
+  }, [tourJournals, tourLunchStop.id]);
 
   const handleCopyEmail = async () => {
     try {
@@ -125,7 +126,9 @@ export function SidebarNav({
   };
 
   const isVisitActive =
-    activeId === "visits" || tourJournals.some((j) => j.id === activeId);
+    activeId === "visits" ||
+    activeId === tourLunchStop.id ||
+    tourJournals.some((j) => j.id === activeId);
 
   return (
     <>
@@ -284,8 +287,9 @@ export function SidebarNav({
 
                     {sec.id === "visits" && tourJournals.length > 0 && (
                       <ul className="mt-0.5 ml-3.5 space-y-0.5 border-l border-cyan-500/20 pl-2.5">
-                        {tourJournals.map((visit) => {
+                        {tourJournals.map((visit, visitIdx) => {
                           const subActive = activeId === visit.id;
+                          const lunchActive = activeId === tourLunchStop.id;
                           return (
                             <li key={visit.id}>
                               <Link
@@ -299,6 +303,21 @@ export function SidebarNav({
                               >
                                 {visit.title}
                               </Link>
+                              {visitIdx === 0 && (
+                                <Link
+                                  href={`/#${tourLunchStop.id}`}
+                                  onClick={(e) =>
+                                    handleNavClick(e, tourLunchStop.id, tourLunchStop.title)
+                                  }
+                                  className={`mt-0.5 block rounded-md px-2 py-1 text-xs transition-colors ${
+                                    lunchActive
+                                      ? "font-semibold text-cyan-700 dark:text-cyan-300"
+                                      : "text-[#4b5870] hover:text-[#0a101f] dark:text-[#8496b2] dark:hover:text-[#edf4ff]"
+                                  }`}
+                                >
+                                  Buffet 101 (Lunch)
+                                </Link>
+                              )}
                             </li>
                           );
                         })}

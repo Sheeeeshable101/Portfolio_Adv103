@@ -64,6 +64,17 @@ export interface TourJournalEntry {
   photos: TourPhoto[];
 }
 
+export interface TourLunchStop {
+  id: string;
+  badge: string;
+  title: string;
+  venue: string;
+  location: string;
+  date: string;
+  description: string;
+  photo: TourPhoto;
+}
+
 export interface TourCertificateItem {
   id: string;
   title: string;
@@ -403,6 +414,23 @@ export const portfolioData = {
       ],
     },
   ] as TourJournalEntry[],
+
+  tourLunchStop: {
+    id: "buffet101",
+    badge: "Lunch Break",
+    title: "Lunch at Buffet 101",
+    venue: "Buffet 101",
+    location: "SM Lanang, Davao City",
+    date: "November 25, 2026",
+    description:
+      "Educational tour lunch break with classmates at Buffet 101, SM Lanang.",
+    photo: {
+      src: "/tour/buffet101-sm-lanang.jpg",
+      alt: "Lunch at Buffet 101, SM Lanang during the Davao Educational Tour",
+      caption: "Lunch with classmates at Buffet 101, SM Lanang.",
+      tag: "BUFFET 101 · SM LANANG",
+    },
+  } as TourLunchStop,
 
   tourCertificates: [
     {

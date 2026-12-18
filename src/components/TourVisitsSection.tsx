@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Calendar, Expand, MapPin } from "lucide-react";
+import { Fragment, useState } from "react";
+import { Calendar, Download, Expand, MapPin, Utensils } from "lucide-react";
 import { portfolioData, type TourJournalEntry } from "@/data/portfolio";
 import { LightboxModal, type LightboxItem } from "./LightboxModal";
 import { RevealOnScroll } from "./RevealOnScroll";
@@ -13,14 +13,19 @@ interface LightboxState {
 }
 
 export function TourVisitsSection() {
-  const { tourJournals } = portfolioData;
+  const { tourJournals, tourLunchStop } = portfolioData;
   const [selectedId, setSelectedId] = useState<string>("all");
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
 
   const visibleVisits =
     selectedId === "all"
       ? tourJournals
-      : tourJournals.filter((entry) => entry.id === selectedId);
+      : selectedId === tourLunchStop.id
+        ? []
+        : tourJournals.filter((entry) => entry.id === selectedId);
+
+  const showLunchStop =
+    selectedId === "all" || selectedId === tourLunchStop.id;
 
   const openVisitLightbox = (entry: TourJournalEntry, startIndex: number) => {
     setLightbox({
@@ -34,6 +39,134 @@ export function TourVisitsSection() {
       })),
     });
   };
+
+  const openLunchLightbox = () => {
+    setLightbox({
+      index: 0,
+      items: [
+        {
+          src: tourLunchStop.photo.src,
+          alt: tourLunchStop.photo.alt,
+          title: tourLunchStop.title,
+          subtitle: `${tourLunchStop.location} · ${tourLunchStop.date}`,
+          caption: tourLunchStop.photo.caption,
+        },
+      ],
+    });
+  };
+
+  const renderLunchCard = () => (
+    <RevealOnScroll
+      key={`${selectedId}-${tourLunchStop.id}`}
+      variant="sheet3d"
+      delayMs={70}
+    >
+      <article
+        id={tourLunchStop.id}
+        className="animate-tab-3d tech-panel tech-brackets scroll-mt-20 overflow-hidden rounded-xl border border-slate-900/10 lg:scroll-mt-6 dark:border-cyan-400/20"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/10 bg-[#e9eff7] px-5 py-2.5 text-xs dark:border-cyan-400/15 dark:bg-[#0e1626]">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-cyan-500 shadow-[0_0_8px_rgba(34,211,238,0.85)]" />
+            <span className="font-semibold text-[#0a101f] dark:text-[#edf4ff]">
+              {tourLunchStop.badge}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#4b5870] dark:text-[#8496b2]">
+            <span className="inline-flex items-center gap-1">
+              <Calendar className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
+              {tourLunchStop.date}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
+              {tourLunchStop.location}
+            </span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 items-center gap-6 p-5 sm:p-7 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <button
+              type="button"
+              onClick={openLunchLightbox}
+              className="card-lift group relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-900/10 bg-[#e9eff7] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-cyan-400/18 dark:bg-[#111a2b]"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={tourLunchStop.photo.src}
+                alt={tourLunchStop.photo.alt}
+                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+              <span className="absolute bottom-2.5 left-2.5 rounded border border-cyan-400/35 bg-[#05080f]/85 px-2.5 py-0.5 text-[10px] font-medium text-cyan-200 backdrop-blur-sm">
+                SM Lanang
+              </span>
+              <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-cyan-500/95 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#05080f] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <Expand className="h-3 w-3" />
+                Zoom
+              </span>
+            </button>
+          </div>
+
+          <div className="flex flex-col justify-between lg:col-span-5">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3 py-0.5 text-[11px] font-medium text-cyan-700 dark:text-cyan-300">
+                <Utensils className="h-3 w-3" />
+                <span>Educational Tour Stop</span>
+              </span>
+
+              <h3 className="mt-3 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight text-[#0a101f] dark:text-[#edf4ff]">
+                {tourLunchStop.title}
+              </h3>
+
+              <p className="mt-2 text-sm leading-relaxed text-[#4b5870] dark:text-[#8496b2]">
+                {tourLunchStop.description}
+              </p>
+
+              <dl className="mt-5 divide-y divide-slate-900/8 border-t border-b border-slate-900/8 text-xs dark:divide-cyan-400/10 dark:border-cyan-400/10">
+                <div className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-[#4b5870] dark:text-[#8496b2]">Venue</dt>
+                  <dd className="text-right font-medium text-[#0a101f] dark:text-[#edf4ff]">
+                    {tourLunchStop.venue}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-[#4b5870] dark:text-[#8496b2]">Location</dt>
+                  <dd className="text-right font-medium text-[#0a101f] dark:text-[#edf4ff]">
+                    {tourLunchStop.location}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-[#4b5870] dark:text-[#8496b2]">Date</dt>
+                  <dd className="text-right font-medium text-[#0a101f] dark:text-[#edf4ff]">
+                    {tourLunchStop.date}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={openLunchLightbox}
+                className="btn-tactile btn-pixel-sweep inline-flex items-center gap-2 rounded-lg bg-cyan-600 px-4 py-2 text-xs font-semibold text-white hover:bg-cyan-500 dark:bg-cyan-400 dark:text-[#05080f] dark:hover:bg-cyan-300"
+              >
+                <Expand className="h-3.5 w-3.5" />
+                View Full
+              </button>
+              <a
+                href={tourLunchStop.photo.src}
+                download="Buffet101-SM-Lanang-Tour-Lunch.jpg"
+                className="btn-nudge inline-flex items-center gap-1.5 rounded-lg border border-slate-900/12 bg-white px-3.5 py-2 text-xs font-medium text-[#0a101f] hover:border-cyan-500 hover:text-cyan-700 dark:border-cyan-400/20 dark:bg-[#05080f] dark:text-[#edf4ff] dark:hover:border-cyan-400 dark:hover:text-cyan-300"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Save
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </RevealOnScroll>
+  );
 
   return (
     <section
@@ -64,7 +197,7 @@ export function TourVisitsSection() {
                       : "text-[#4b5870] hover:text-[#0a101f] dark:text-[#8496b2] dark:hover:text-[#edf4ff]"
                   }`}
                 >
-                  All ({tourJournals.length})
+                  All ({tourJournals.length + 1})
                 </button>
                 {tourJournals.map((entry) => {
                   const active = selectedId === entry.id;
@@ -85,6 +218,19 @@ export function TourVisitsSection() {
                     </button>
                   );
                 })}
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedId === tourLunchStop.id}
+                  onClick={() => setSelectedId(tourLunchStop.id)}
+                  className={`rounded-md px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+                    selectedId === tourLunchStop.id
+                      ? "bg-cyan-600 text-white dark:bg-cyan-400 dark:text-[#05080f]"
+                      : "text-[#4b5870] hover:text-[#0a101f] dark:text-[#8496b2] dark:hover:text-[#edf4ff]"
+                  }`}
+                >
+                  Buffet 101
+                </button>
               </div>
             }
           />
@@ -99,15 +245,12 @@ export function TourVisitsSection() {
                 : "md:grid-cols-2";
 
             return (
-              <RevealOnScroll
-                key={`${selectedId}-${entry.id}`}
-                variant="sheet3d"
-                delayMs={visitIdx * 70}
-              >
-                <article
-                  id={entry.id}
-                  className="animate-tab-3d tech-panel tech-brackets scroll-mt-20 overflow-hidden rounded-xl border border-slate-900/10 lg:scroll-mt-6 dark:border-cyan-400/20"
-                >
+              <Fragment key={`${selectedId}-${entry.id}`}>
+                <RevealOnScroll variant="sheet3d" delayMs={visitIdx * 70}>
+                  <article
+                    id={entry.id}
+                    className="animate-tab-3d tech-panel tech-brackets scroll-mt-20 overflow-hidden rounded-xl border border-slate-900/10 lg:scroll-mt-6 dark:border-cyan-400/20"
+                  >
                 {/* Visit Header Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/10 bg-[#e9eff7] px-5 py-2.5 text-xs dark:border-cyan-400/15 dark:bg-[#0e1626]">
                   <div className="flex items-center gap-2">
@@ -283,10 +426,13 @@ export function TourVisitsSection() {
                     </div>
                   )}
                 </div>
-                </article>
-              </RevealOnScroll>
+                  </article>
+                </RevealOnScroll>
+                {selectedId === "all" && visitIdx === 0 && renderLunchCard()}
+              </Fragment>
             );
           })}
+          {selectedId === tourLunchStop.id && showLunchStop && renderLunchCard()}
         </div>
       </div>
 

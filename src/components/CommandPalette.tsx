@@ -49,7 +49,7 @@ export function CommandPalette({
   const inputRef = useRef<HTMLInputElement>(null);
 
   const actions = useMemo<CommandAction[]>(() => {
-    const { personal, tourJournals } = portfolioData;
+    const { personal, tourJournals, tourLunchStop } = portfolioData;
 
     const jumpTo = (id: string, label: string) => {
       onClose();
@@ -97,6 +97,14 @@ export function CommandPalette({
         keywords: `${visit.title} ${visit.subtitle} ${visit.location} photos reflection`,
         perform: () => jumpTo(visit.id, visit.title),
       })),
+      {
+        id: `visit-${tourLunchStop.id}`,
+        group: "Sections" as const,
+        label: `${tourLunchStop.title} — ${tourLunchStop.location}`,
+        hint: "Lunch",
+        keywords: "lunch buffet 101 buffet101 sm lanang food tour break",
+        perform: () => jumpTo(tourLunchStop.id, tourLunchStop.title),
+      },
       {
         id: "sec-certificate",
         group: "Sections",
