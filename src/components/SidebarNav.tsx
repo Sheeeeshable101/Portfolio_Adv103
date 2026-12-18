@@ -133,7 +133,7 @@ export function SidebarNav({
   return (
     <>
       {/* Mobile / Tablet Top Tech Bar (< lg) */}
-      <header className="no-print sticky top-0 z-40 border-b border-cyan-900/12 bg-[#f3f6fb]/92 backdrop-blur-xl lg:hidden dark:border-cyan-400/15 dark:bg-[#05080f]/92">
+      <header className="no-print sticky top-0 z-40 border-b border-cyan-900/15 bg-[#e8f0f8]/92 backdrop-blur-xl lg:hidden dark:border-cyan-400/15 dark:bg-[#05080f]/92">
         <div className="flex h-14 items-center justify-between px-4 sm:px-6">
           <Link
             href="/#top"
@@ -211,7 +211,7 @@ export function SidebarNav({
       {/* Desktop Sticky Left IDE Sidebar (>= lg) */}
       <aside
         aria-label="Portfolio navigation sidebar"
-        className="no-print hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-slate-900/10 lg:bg-[#f3f6fb]/86 lg:px-4 lg:py-5 lg:backdrop-blur-xl xl:w-72 xl:px-5 dark:lg:border-cyan-400/14 dark:lg:bg-[#070b14]/86"
+        className="no-print hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-cyan-900/15 lg:bg-[#e8f0f8]/86 lg:px-4 lg:py-5 lg:backdrop-blur-xl xl:w-72 xl:px-5 dark:lg:border-cyan-400/14 dark:lg:bg-[#070b14]/86"
       >
         <div className="min-h-0 flex-1 overflow-y-auto pr-0.5">
           {/* Identity Block */}

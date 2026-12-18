@@ -164,7 +164,7 @@ export function SiteShell({ children }: SiteShellProps) {
     <PortfolioContext.Provider value={contextValue}>
       <div
         id="top"
-        className="relative min-h-screen bg-[#f3f6fb] text-[#0a101f] transition-colors duration-300 dark:bg-[#05080f] dark:text-[#edf4ff]"
+        className="bg-tech-grid relative min-h-screen bg-[#e8f0f8] text-[#0a101f] transition-colors duration-300 dark:bg-[#05080f] dark:text-[#edf4ff]"
       >
         <AmbientTech3DCanvas />
         <LoadingScreen />

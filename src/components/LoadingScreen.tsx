@@ -52,11 +52,11 @@ export function LoadingScreen() {
     }
 
     const isDark = document.documentElement.classList.contains("dark");
-    const bgHex = isDark ? "#05080f" : "#f3f6fb";
-    const cellStroke = isDark ? "rgba(34, 211, 238, 0.14)" : "rgba(8, 145, 178, 0.14)";
+    const bgHex = isDark ? "#05080f" : "#e8f0f8";
+    const cellStroke = isDark ? "rgba(34, 211, 238, 0.14)" : "rgba(14, 116, 144, 0.22)";
     const accentPrimary = isDark ? "#22d3ee" : "#0891b2";
     const accentSecondary = isDark ? "#38bdf8" : "#0284c7";
-    const scanColor = isDark ? "rgba(34, 211, 238, 0.045)" : "rgba(8, 145, 178, 0.04)";
+    const scanColor = isDark ? "rgba(34, 211, 238, 0.045)" : "rgba(14, 116, 144, 0.09)";
 
     let width = window.innerWidth;
     let height = window.innerHeight;

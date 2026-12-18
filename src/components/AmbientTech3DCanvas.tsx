@@ -10,7 +10,7 @@ const LINE_VERT = `
   void main() {
     vec4 clip = uMvp * vec4(aPos, 1.0);
     gl_Position = clip;
-    vDepth = clamp(1.0 - (clip.z - 1.5) / 14.0, 0.14, 1.0);
+    vDepth = clamp(1.0 - (clip.z - 1.5) / 14.0, 0.38, 1.0);
   }
 `;
 
@@ -36,9 +36,9 @@ const POINT_VERT = `
   void main() {
     vec4 clip = uMvp * vec4(aPos, 1.0);
     gl_Position = clip;
-    float depthScale = clamp(7.5 / max(clip.z, 1.2), 0.45, 2.2);
+    float depthScale = clamp(7.5 / max(clip.z, 1.2), 0.55, 2.4);
     gl_PointSize = aSize * depthScale * uPixelRatio;
-    vDepth = clamp(1.0 - (clip.z - 1.5) / 15.0, 0.12, 1.0);
+    vDepth = clamp(1.0 - (clip.z - 1.5) / 15.0, 0.34, 1.0);
   }
 `;
 
@@ -588,14 +588,14 @@ export function AmbientTech3DCanvas() {
 
       const primaryCol: [number, number, number] = isDark
         ? [0.16, 0.86, 0.96]
-        : [0.02, 0.38, 0.52];
+        : [0.01, 0.28, 0.46];
       const secondaryCol: [number, number, number] = isDark
         ? [0.26, 0.78, 0.98]
-        : [0.01, 0.32, 0.54];
+        : [0.02, 0.22, 0.44];
       const deepCol: [number, number, number] = isDark
         ? [0.08, 0.58, 0.76]
-        : [0.03, 0.28, 0.42];
-      const themeScale = isDark ? 1.28 : 1.22;
+        : [0.04, 0.26, 0.4];
+      const themeScale = isDark ? 1.28 : 2.15;
 
       gl.useProgram(lineProgram);
 
@@ -838,7 +838,7 @@ export function AmbientTech3DCanvas() {
       gl.uniformMatrix4fv(pointLocs.uMvp, false, vp);
       gl.uniform1f(pointLocs.uPixelRatio, dpr);
       gl.uniform3f(pointLocs.uColor, primaryCol[0], primaryCol[1], primaryCol[2]);
-      gl.uniform1f(pointLocs.uAlpha, 0.62 * themeScale);
+      gl.uniform1f(pointLocs.uAlpha, isDark ? 0.76 : 0.88);
       gl.drawArrays(gl.POINTS, 0, particleCount);
     };
 
