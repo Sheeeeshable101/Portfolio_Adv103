@@ -208,7 +208,7 @@ export function SidebarNav({
       {/* Desktop Sticky Left IDE Sidebar (>= lg) */}
       <aside
         aria-label="Portfolio navigation sidebar"
-        className="no-print hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-slate-900/10 lg:bg-[#f3f6fb] lg:px-4 lg:py-5 xl:w-72 xl:px-5 dark:lg:border-cyan-400/14 dark:lg:bg-[#070b14]"
+        className="no-print hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-slate-900/10 lg:bg-[#f3f6fb]/86 lg:px-4 lg:py-5 lg:backdrop-blur-xl xl:w-72 xl:px-5 dark:lg:border-cyan-400/14 dark:lg:bg-[#070b14]/86"
       >
         <div className="min-h-0 flex-1 overflow-y-auto pr-0.5">
           {/* Identity Block */}

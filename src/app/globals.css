@@ -4,7 +4,7 @@
 
 :root {
   --bg-page: #f3f6fb;
-  --bg-panel: #ffffff;
+  --bg-panel: rgba(255, 255, 255, 0.84);
   --bg-subtle: #e9eff7;
   --text-main: #0a101f;
   --text-muted: #4b5870;
@@ -16,7 +16,7 @@
 
 .dark {
   --bg-page: #05080f;
-  --bg-panel: #0b111d;
+  --bg-panel: rgba(11, 17, 29, 0.80);
   --bg-subtle: #111a2b;
   --text-main: #edf4ff;
   --text-muted: #8496b2;
@@ -58,9 +58,11 @@ body {
   background-size: 16px 16px;
 }
 
-/* Tech Surface Panel */
+/* Tech Surface Panel (Frosted Translucent Glass over 3D WebGL Scene) */
 .tech-panel {
   background-color: var(--bg-panel);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 /* Precision HUD Corner Reticles */

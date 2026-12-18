@@ -44,7 +44,7 @@ export function HeroBanner() {
   ];
 
   return (
-    <section className="bg-tech-grid relative overflow-hidden border-b border-slate-900/10 px-5 py-9 sm:px-8 sm:py-11 lg:px-10 xl:px-12 dark:border-cyan-400/14">
+    <section className="bg-tech-grid relative overflow-hidden border-b border-slate-900/10 bg-[#f3f6fb]/94 px-5 py-9 sm:px-8 sm:py-11 lg:px-10 xl:px-12 dark:border-cyan-400/14 dark:bg-[#05080f]/94">
       <HeroWebGLCanvas />
 
       <div

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
+import { AmbientTech3DCanvas } from "./AmbientTech3DCanvas";
 import { CommandPalette } from "./CommandPalette";
 import { Footer } from "./Footer";
 import { LoadingScreen } from "./LoadingScreen";
@@ -165,11 +166,12 @@ export function SiteShell({ children }: SiteShellProps) {
         id="top"
         className="relative min-h-screen bg-[#f3f6fb] text-[#0a101f] transition-colors duration-300 dark:bg-[#05080f] dark:text-[#edf4ff]"
       >
+        <AmbientTech3DCanvas />
         <LoadingScreen />
         <TransitionCurtain request={wipeRequest} onComplete={clearWipe} />
         <ScrollProgressBar />
 
-        <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col lg:flex-row">
+        <div className="relative z-10 mx-auto flex min-h-screen max-w-[1440px] flex-col lg:flex-row">
           <SidebarNav
             theme={theme}
             onToggleTheme={toggleTheme}
