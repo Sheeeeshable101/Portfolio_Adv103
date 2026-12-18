@@ -50,7 +50,7 @@ export function TourDocumentsSection() {
             index="06"
             label="Documents"
             title="Journal, Evaluation & Permit"
-            description="HCDC Learning Journal scans, evaluation survey confirmation, and validated final exam permit."
+            description="HCDC Learning Journal scans, evaluation survey confirmation, and final exam permit."
             aside={
               <div
                 role="tablist"

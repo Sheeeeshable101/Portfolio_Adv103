@@ -134,9 +134,11 @@ export function TourVisitsSection() {
                     <h3 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight text-[#0a101f] dark:text-[#edf4ff]">
                       {entry.title}
                     </h3>
-                    <p className="mt-1 text-xs text-[#4b5870] sm:text-sm dark:text-[#8496b2]">
-                      {entry.subtitle}
-                    </p>
+                    {entry.subtitle ? (
+                      <p className="mt-1 text-xs text-[#4b5870] sm:text-sm dark:text-[#8496b2]">
+                        {entry.subtitle}
+                      </p>
+                    ) : null}
                   </div>
 
                   {/* 1. Unified 3-Photo Field Gallery */}

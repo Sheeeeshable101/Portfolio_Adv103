@@ -20,7 +20,7 @@ export function TourCertificatesSection() {
           alt: c.title,
           title: c.title,
           subtitle: `${c.issuer} · ${c.date}`,
-          caption: c.description,
+          caption: c.description || undefined,
           whiteBg: true,
         })),
     [tourCertificates]
@@ -75,9 +75,11 @@ export function TourCertificatesSection() {
                     <h3 className="mt-3 font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-tight text-[#0a101f] dark:text-[#edf4ff]">
                       {cert.title}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#4b5870] sm:text-sm dark:text-[#8496b2]">
-                      {cert.description}
-                    </p>
+                    {cert.description ? (
+                      <p className="mt-2 text-xs leading-relaxed text-[#4b5870] sm:text-sm dark:text-[#8496b2]">
+                        {cert.description}
+                      </p>
+                    ) : null}
 
                     <dl className="mt-5 divide-y divide-slate-900/8 border-t border-b border-slate-900/8 text-xs dark:divide-cyan-400/10 dark:border-cyan-400/10">
                       <div className="flex justify-between gap-4 py-2.5">
