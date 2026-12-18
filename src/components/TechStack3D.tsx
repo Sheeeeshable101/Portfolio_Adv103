@@ -200,9 +200,6 @@ function TechStack3DCard({ item, index }: { item: TechStackItem; index: number }
           <div className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-[#0a101f] dark:text-[#edf4ff]">
             {item.name}
           </div>
-          <div className="mt-0.5 font-mono text-[10px] text-[#4b5870] dark:text-[#8496b2]">
-            {item.category}
-          </div>
         </div>
       </div>
     </div>

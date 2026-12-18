@@ -77,7 +77,7 @@ export function HeroBanner() {
             </p>
 
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#4b5870] dark:text-[#8496b2]">
-              Bachelor of Science in Information Technology student at Holy Cross of Davao College. Scroll down to view my curriculum vitae, 3D tech stack, experience, and Davao Educational Tour archive.
+              Bachelor of Science in Information Technology student at Holy Cross of Davao College. Scroll down to view my curriculum vitae, tech stack, experience, and Davao Educational Tour archive.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-2.5">

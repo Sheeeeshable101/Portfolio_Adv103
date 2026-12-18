@@ -19,7 +19,6 @@ export function SkillsSection() {
             index="02"
             label="Tech Stack"
             title="Technical Skills"
-            description="Interactive 3D cards showcasing core technologies and tools."
             aside={
               <span className="text-xs font-semibold text-cyan-700 dark:text-cyan-400">
                 My {techStack.length} confident tech stack

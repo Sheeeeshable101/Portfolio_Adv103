@@ -76,7 +76,7 @@ export function CommandPalette({
       {
         id: "sec-skills",
         group: "Sections",
-        label: "Tech Stack (3D)",
+        label: "Tech Stack",
         hint: "Section",
         keywords: "tech stack skills html css javascript c++ github",
         perform: () => jumpTo("skills", "Tech Stack"),
