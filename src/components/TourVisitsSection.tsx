@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useState } from "react";
-import { Calendar, Download, Expand, MapPin, Utensils } from "lucide-react";
+import { Calendar, Expand, MapPin, Utensils } from "lucide-react";
 import { portfolioData, type TourJournalEntry } from "@/data/portfolio";
 import { LightboxModal, type LightboxItem } from "./LightboxModal";
 import { RevealOnScroll } from "./RevealOnScroll";
@@ -172,14 +172,6 @@ export function TourVisitsSection() {
                 <Expand className="h-3.5 w-3.5" />
                 View Full
               </button>
-              <a
-                href={tourLunchStop.photo.src}
-                download="Buffet101-SM-Lanang-Tour-Lunch.jpg"
-                className="btn-nudge inline-flex items-center gap-1.5 rounded-lg border border-slate-900/12 bg-white px-3.5 py-2 text-xs font-medium text-[#0a101f] hover:border-cyan-500 hover:text-cyan-700 dark:border-cyan-400/20 dark:bg-[#05080f] dark:text-[#edf4ff] dark:hover:border-cyan-400 dark:hover:text-cyan-300"
-              >
-                <Download className="h-3.5 w-3.5" />
-                Save
-              </a>
             </div>
           </div>
         </div>
