@@ -119,7 +119,6 @@ export const portfolioData = {
     tourDate: "November 25, 2026",
     organizer: "World of Adventures Travel and Tours",
     timezone: "Asia/Manila",
-    timezoneLabel: "UTC+8",
     phone: "09762548163",
     email: "alvienetoong@gmail.com",
     schoolEmail: "alfonzviene.toong@hcdc.edu.ph",
@@ -139,7 +138,7 @@ export const portfolioData = {
       { label: "Weight", value: "60 kg" },
       { label: "Blood Type", value: "B+" },
       { label: "Languages", value: "Bisaya, Tagalog, English" },
-      { label: "Location", value: "Davao City, Philippines (UTC+8)" },
+      { label: "Location", value: "Davao City, Philippines" },
     ],
   },
 

@@ -131,9 +131,6 @@ export function HeroBanner() {
                     <GraduationCap className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400" />
                     <span>Portfolio Highlights</span>
                   </span>
-                  <span className="text-[11px] font-medium text-cyan-800 dark:text-cyan-400">
-                    Class of {personal.edition}
-                  </span>
                 </div>
 
                 <div className="divide-y divide-slate-900/8 px-5 py-1 text-xs sm:text-[13px] dark:divide-cyan-400/10">

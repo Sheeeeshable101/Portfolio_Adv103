@@ -327,9 +327,7 @@ export function ContactSection() {
 
                 <div className="flex items-center gap-2 px-5 py-3.5 text-xs text-[#4b5870] dark:text-[#8496b2]">
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-cyan-600 dark:text-cyan-400" />
-                  <span>
-                    {personal.shortLocation} ({personal.timezoneLabel})
-                  </span>
+                  <span>{personal.shortLocation}</span>
                 </div>
               </div>
 
