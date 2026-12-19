@@ -205,7 +205,7 @@ export const portfolioData = {
       id: "jairosoft",
       index: "02",
       title: "Jairosoft Inc.",
-      subtitle: "R&D, Low-Code/No-Code, and AI Integration",
+      subtitle: "",
       category: "Company Visit 01",
       date: "November 25, 2026",
       location: "Buhangin, Davao City",

@@ -19,7 +19,6 @@ export function BackgroundSection() {
             index="03"
             label="Background"
             title="Experience & Education"
-            description="Work experience and chronological academic background."
           />
         </RevealOnScroll>
 

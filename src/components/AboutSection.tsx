@@ -36,7 +36,6 @@ export function AboutSection() {
             index="01"
             label="Profile"
             title={about.heading}
-            description="Student profile and structured curriculum vitae."
           />
         </RevealOnScroll>
 
