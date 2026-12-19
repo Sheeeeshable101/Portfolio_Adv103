@@ -28,7 +28,7 @@ export function TourDocumentsSection() {
         alt: doc.title,
         title: doc.title,
         subtitle: doc.subtitle,
-        caption: doc.description,
+        caption: doc.description || undefined,
         whiteBg: true,
       })),
     [filteredDocs]
@@ -50,7 +50,6 @@ export function TourDocumentsSection() {
             index="06"
             label="Documents"
             title="Journal, Evaluation & Permit"
-            description="HCDC Learning Journal scans, evaluation survey confirmation, and final exam permit."
             aside={
               <div
                 role="tablist"
@@ -121,9 +120,11 @@ export function TourDocumentsSection() {
                   <h3 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-sm font-semibold tracking-tight text-[#0a101f] sm:text-base dark:text-[#edf4ff]">
                     {doc.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#4b5870] dark:text-[#8496b2]">
-                    {doc.description}
-                  </p>
+                  {doc.description ? (
+                    <p className="mt-1 text-xs leading-relaxed text-[#4b5870] dark:text-[#8496b2]">
+                      {doc.description}
+                    </p>
+                  ) : null}
                 </div>
 
                 <div className="mt-4 flex items-center justify-between border-t border-slate-900/8 pt-3 dark:border-cyan-400/10">

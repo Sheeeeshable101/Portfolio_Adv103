@@ -274,7 +274,6 @@ export function ContactSection() {
             index="07"
             label="Contact"
             title="Get in Touch"
-            description={`Messages sent here are forwarded directly to ${personal.email}.`}
           />
         </RevealOnScroll>
 
@@ -363,9 +362,6 @@ export function ContactSection() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/8 bg-[#e9eff7] px-5 py-3 text-xs dark:border-cyan-400/15 dark:bg-[#0e1626]">
                 <span className="font-semibold text-[#0a101f] dark:text-[#edf4ff]">
                   Send a Message
-                </span>
-                <span className="text-[11px] text-[#4b5870] dark:text-[#8496b2]">
-                  Delivered to {personal.email}
                 </span>
               </div>
 

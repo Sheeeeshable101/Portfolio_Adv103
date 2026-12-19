@@ -43,9 +43,11 @@ export function BackgroundSection() {
                         Experience {String(idx + 1).padStart(2, "0")}
                       </span>
                     </div>
-                    <p className="mt-2.5 text-xs leading-relaxed text-[#4b5870] sm:text-sm dark:text-[#8496b2]">
-                      {exp.summary}
-                    </p>
+                    {exp.summary ? (
+                      <p className="mt-2.5 text-xs leading-relaxed text-[#4b5870] sm:text-sm dark:text-[#8496b2]">
+                        {exp.summary}
+                      </p>
+                    ) : null}
                   </div>
                 </RevealOnScroll>
               ))}

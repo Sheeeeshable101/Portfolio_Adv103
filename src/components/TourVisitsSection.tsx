@@ -138,9 +138,11 @@ export function TourVisitsSection() {
                 {tourLunchStop.title}
               </h3>
 
-              <p className="mt-2 text-sm leading-relaxed text-[#4b5870] dark:text-[#8496b2]">
-                {tourLunchStop.description}
-              </p>
+              {tourLunchStop.description ? (
+                <p className="mt-2 text-sm leading-relaxed text-[#4b5870] dark:text-[#8496b2]">
+                  {tourLunchStop.description}
+                </p>
+              ) : null}
 
               <dl className="mt-5 divide-y divide-slate-900/8 border-t border-b border-slate-900/8 text-xs dark:divide-cyan-400/10 dark:border-cyan-400/10">
                 <div className="flex justify-between gap-4 py-2.5">
@@ -199,7 +201,6 @@ export function TourVisitsSection() {
             index="04"
             label="Educational Tour"
             title="Company Visits"
-            description="Field photographs, technical learnings, and personal reflections from Davao industry visits."
             aside={
               <div
                 role="tablist"
@@ -329,9 +330,6 @@ export function TourVisitsSection() {
                                   : "object-cover"
                               }`}
                             />
-                            <span className="absolute bottom-2 left-2 rounded border border-cyan-400/35 bg-[#05080f]/85 px-2 py-0.5 text-[10px] font-medium text-cyan-200 backdrop-blur-sm">
-                              Photo {String(idx + 1).padStart(2, "0")}
-                            </span>
                             <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded bg-cyan-500/95 px-2 py-1 font-mono text-[10px] font-semibold text-[#05080f] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                               <Expand className="h-3 w-3" />
                               Zoom
@@ -424,9 +422,11 @@ export function TourVisitsSection() {
                             <h4 className="mt-1.5 font-[family-name:var(--font-space-grotesk)] text-base font-semibold text-[#0a101f] dark:text-[#edf4ff]">
                               {topic.title}
                             </h4>
-                            <p className="mt-1 text-xs leading-relaxed text-[#4b5870] dark:text-[#8496b2]">
-                              {topic.summary}
-                            </p>
+                            {topic.summary ? (
+                              <p className="mt-1 text-xs leading-relaxed text-[#4b5870] dark:text-[#8496b2]">
+                                {topic.summary}
+                              </p>
+                            ) : null}
                             <ul className="mt-3 space-y-2 border-t border-slate-900/8 pt-3 text-xs leading-relaxed text-[#253045] sm:text-[13px] dark:border-cyan-400/10 dark:text-[#c9d6ea]">
                               {topic.points.map((point) => (
                                 <li key={point.label} className="flex items-start gap-2">

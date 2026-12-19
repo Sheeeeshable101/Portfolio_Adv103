@@ -43,7 +43,6 @@ export function TourCertificatesSection() {
             index="05"
             label="Certificate"
             title="Educational Tour Certificate"
-            description="Official Certificate of Completion for the Davao City Educational Tour."
           />
         </RevealOnScroll>
 

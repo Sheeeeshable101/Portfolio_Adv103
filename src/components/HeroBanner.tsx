@@ -14,8 +14,6 @@ import { usePortfolio } from "./PortfolioContext";
 export function HeroBanner() {
   const {
     personal,
-    experience,
-    techStack,
     tourJournals,
     tourLunchStop,
     tourCertificates,
@@ -151,27 +149,6 @@ export function HeroBanner() {
                     <span className="text-right font-medium text-[#0a101f] dark:text-[#edf4ff]">
                       Holy Cross of Davao College
                     </span>
-                  </div>
-
-                  <div className="flex items-baseline justify-between gap-4 py-2.5">
-                    <span className="text-[#4b5870] dark:text-[#8496b2]">Experience</span>
-                    <span className="text-right font-medium text-[#0a101f] dark:text-[#edf4ff]">
-                      {experience.map((e) => e.role).join(" · ")}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-                    <span className="text-[#4b5870] dark:text-[#8496b2]">Tech Stack</span>
-                    <div className="flex flex-wrap justify-end gap-1.5">
-                      {techStack.map((item) => (
-                        <span
-                          key={item.name}
-                          className="rounded-md border border-cyan-700/20 bg-cyan-600/10 px-2 py-0.5 text-[11px] font-medium text-cyan-900 dark:border-cyan-400/20 dark:bg-cyan-400/10 dark:text-cyan-300"
-                        >
-                          {item.name}
-                        </span>
-                      ))}
-                    </div>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">

@@ -21,7 +21,7 @@ export interface LearningPoint {
 export interface LearningTopic {
   number: string;
   title: string;
-  summary: string;
+  summary?: string;
   points: LearningPoint[];
 }
 
@@ -37,7 +37,7 @@ export interface TechStackItem {
 
 export interface ExperienceItem {
   role: string;
-  summary: string;
+  summary?: string;
 }
 
 export interface EducationEntry {
@@ -71,7 +71,7 @@ export interface TourLunchStop {
   venue: string;
   location: string;
   date: string;
-  description: string;
+  description?: string;
   photo: TourPhoto;
 }
 
@@ -98,7 +98,7 @@ export interface TourDocumentItem {
   category: DocumentCategory;
   tag: string;
   subtitle: string;
-  description: string;
+  description?: string;
   image: string;
   orientation: "portrait" | "landscape";
 }
@@ -160,13 +160,9 @@ export const portfolioData = {
   experience: [
     {
       role: "School Librarian",
-      summary:
-        "Assisted students and faculty with academic resources and maintained organized library records.",
     },
     {
       role: "Clerk",
-      summary:
-        "Handled filing, documentation, data entry, and day-to-day administrative support tasks.",
     },
   ] as ExperienceItem[],
 
@@ -224,7 +220,6 @@ export const portfolioData = {
         {
           number: "01",
           title: "Full-Stack with Bubble",
-          summary: "Visual drag-and-drop development for production web apps:",
           points: [
             {
               label: "Versatility",
@@ -243,7 +238,6 @@ export const portfolioData = {
         {
           number: "02",
           title: "AI as an Assistant",
-          summary: "Practical perspective on Artificial Intelligence in engineering:",
           points: [
             {
               label: "Productivity Tool",
@@ -259,7 +253,6 @@ export const portfolioData = {
         {
           number: "03",
           title: "Mindset & Soft Skills",
-          summary: "Core habits emphasized beyond frameworks:",
           points: [
             {
               label: "Persistence",
@@ -280,21 +273,18 @@ export const portfolioData = {
         {
           src: "/jairosoft/photo-2.jpg",
           alt: "Group photo outside Jairosoft Inc.",
-          caption: "Outside the Jairosoft / JIT building.",
           tag: "JAIROSOFT",
           objectPosition: "center 40%",
         },
         {
           src: "/jairosoft/photo-3.jpg",
           alt: "Students at the Jairosoft entrance",
-          caption: "Tour delegation at the Jairosoft entrance.",
           tag: "GROUP VISIT",
           objectPosition: "center 45%",
         },
         {
           src: "/jairosoft/photo-1.jpg",
           alt: "Arrival at Jairosoft tour stop",
-          caption: "Arrival by the tour buses.",
           tag: "TOUR STOP",
           objectPosition: "center 35%",
         },
@@ -319,7 +309,6 @@ export const portfolioData = {
         {
           number: "01",
           title: "Cabling & EMI Prevention",
-          summary: "Strict separation between power and data lines:",
           points: [
             {
               label: "45 cm Raised Floor",
@@ -334,7 +323,6 @@ export const portfolioData = {
         {
           number: "02",
           title: "Power Redundancy & UPS",
-          summary: "Keeping server power continuous and stable:",
           points: [
             {
               label: "Dual UPS",
@@ -353,7 +341,6 @@ export const portfolioData = {
         {
           number: "03",
           title: "Cooling & Airflow",
-          summary: "Maintaining stable server room temperatures:",
           points: [
             {
               label: "Controlled Airflow",
@@ -368,7 +355,6 @@ export const portfolioData = {
         {
           number: "04",
           title: "Fire Safety & Security",
-          summary: "Protecting hardware from hazards and unauthorized entry:",
           points: [
             {
               label: "Gas Suppression",
@@ -393,21 +379,18 @@ export const portfolioData = {
         {
           src: "/pldt/photo-1.jpg",
           alt: "Group photo inside VITRO Davao ePLDT",
-          caption: "Inside VITRO Davao — ePLDT.",
           tag: "VITRO ePLDT",
           objectPosition: "center 40%",
         },
         {
           src: "/pldt/photo-3.jpg",
           alt: "Technical briefing at PLDT Innolab",
-          caption: "Briefing session at PLDT Innolab.",
           tag: "PLDT INNOLAB",
           objectPosition: "center 35%",
         },
         {
           src: "/pldt/photo-2.jpg",
           alt: "Outside PLDT Smart Davao building",
-          caption: "Outside the PLDT / Smart facility.",
           tag: "PLDT SMART",
           fit: "contain",
         },
@@ -422,12 +405,9 @@ export const portfolioData = {
     venue: "Buffet 101",
     location: "SM Lanang, Davao City",
     date: "November 25, 2026",
-    description:
-      "Educational tour lunch break with classmates at Buffet 101, SM Lanang.",
     photo: {
       src: "/tour/buffet101-sm-lanang.jpg",
       alt: "Lunch at Buffet 101, SM Lanang during the Davao Educational Tour",
-      caption: "Lunch with classmates at Buffet 101, SM Lanang.",
       tag: "BUFFET 101 · SM LANANG",
     },
   } as TourLunchStop,
@@ -454,7 +434,6 @@ export const portfolioData = {
       category: "Learning Journal",
       tag: "COVER",
       subtitle: "Holy Cross of Davao College",
-      description: "Official HCDC Learning Journal booklet cover.",
       image: "/documents/hcdc-learning-journal-cover.jpg",
       orientation: "portrait",
     },
@@ -464,7 +443,6 @@ export const portfolioData = {
       category: "Learning Journal",
       tag: "JAIROSOFT",
       subtitle: "Learning Journal Page",
-      description: "Handwritten notes from the Jairosoft Inc. session.",
       image: "/documents/jairosoft-journal-notes.jpg",
       orientation: "portrait",
     },
@@ -474,7 +452,6 @@ export const portfolioData = {
       category: "Learning Journal",
       tag: "PLDT",
       subtitle: "Learning Journal Page",
-      description: "Handwritten notes from the PLDT Data Center tour.",
       image: "/documents/pldt-journal-notes.jpg",
       orientation: "portrait",
     },
@@ -484,7 +461,6 @@ export const portfolioData = {
       category: "Survey & Permit",
       tag: "EVALUATION",
       subtitle: "HCDC Google Forms · Recorded",
-      description: "Confirmation of completed Educational Tour Evaluation Survey.",
       image: "/documents/tour-evaluation-survey.png",
       orientation: "landscape",
     },
@@ -494,7 +470,6 @@ export const portfolioData = {
       category: "Survey & Permit",
       tag: "PERMIT",
       subtitle: "HCDC · BSIT 3 · 1st Sem",
-      description: "Final Examination Permit Slip.",
       image: "/documents/final-exam-permit.jpg",
       orientation: "portrait",
     },
