@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Download, Expand } from "lucide-react";
+import { Expand } from "lucide-react";
 import { portfolioData, type DocumentCategory } from "@/data/portfolio";
 import { LightboxModal, type LightboxItem } from "./LightboxModal";
 import { RevealOnScroll } from "./RevealOnScroll";
@@ -128,14 +128,6 @@ export function TourDocumentsSection() {
                   >
                     Inspect
                   </button>
-                  <a
-                    href={doc.image}
-                    download
-                    className="inline-flex items-center gap-1 font-mono text-[11px] text-[#4b5870] transition-colors hover:text-cyan-700 dark:text-[#8496b2] dark:hover:text-cyan-300"
-                  >
-                    <Download className="h-3 w-3" />
-                    Save
-                  </a>
                 </div>
               </div>
             </article>

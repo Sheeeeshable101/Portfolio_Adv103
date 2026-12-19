@@ -117,9 +117,6 @@ export function TourVisitsSection() {
                 alt={tourLunchStop.photo.alt}
                 className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
-              <span className="absolute bottom-2.5 left-2.5 rounded border border-cyan-400/35 bg-[#05080f]/85 px-2.5 py-0.5 text-[10px] font-medium text-cyan-200 backdrop-blur-sm">
-                SM Lanang
-              </span>
               <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-cyan-500/95 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#05080f] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                 <Expand className="h-3 w-3" />
                 Zoom
