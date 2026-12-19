@@ -27,7 +27,7 @@ export function TourDocumentsSection() {
         src: doc.image,
         alt: doc.title,
         title: doc.title,
-        subtitle: doc.subtitle,
+        subtitle: doc.subtitle || undefined,
         caption: doc.description || undefined,
         whiteBg: true,
       })),
@@ -110,10 +110,7 @@ export function TourDocumentsSection() {
 
               <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
-                  <div className="font-mono text-[10px] font-medium text-cyan-700 uppercase dark:text-cyan-400">
-                    {doc.subtitle}
-                  </div>
-                  <h3 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-sm font-semibold tracking-tight text-[#0a101f] sm:text-base dark:text-[#edf4ff]">
+                  <h3 className="font-[family-name:var(--font-space-grotesk)] text-sm font-semibold tracking-tight text-[#0a101f] sm:text-base dark:text-[#edf4ff]">
                     {doc.title}
                   </h3>
                   {doc.description ? (

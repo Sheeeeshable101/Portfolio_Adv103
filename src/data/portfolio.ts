@@ -97,7 +97,7 @@ export interface TourDocumentItem {
   title: string;
   category: DocumentCategory;
   tag: string;
-  subtitle: string;
+  subtitle?: string;
   description?: string;
   image: string;
   orientation: "portrait" | "landscape";
@@ -139,6 +139,7 @@ export const portfolioData = {
       { label: "Weight", value: "60 kg" },
       { label: "Blood Type", value: "B+" },
       { label: "Languages", value: "Bisaya, Tagalog, English" },
+      { label: "Location", value: "Davao City, Philippines (UTC+8)" },
     ],
   },
 
@@ -433,7 +434,6 @@ export const portfolioData = {
       title: "HCDC Learning Journal — Cover",
       category: "Learning Journal",
       tag: "COVER",
-      subtitle: "Holy Cross of Davao College",
       image: "/documents/hcdc-learning-journal-cover.jpg",
       orientation: "portrait",
     },
@@ -442,7 +442,6 @@ export const portfolioData = {
       title: "Jairosoft — Handwritten Notes",
       category: "Learning Journal",
       tag: "JAIROSOFT",
-      subtitle: "Learning Journal Page",
       image: "/documents/jairosoft-journal-notes.jpg",
       orientation: "portrait",
     },
@@ -451,7 +450,6 @@ export const portfolioData = {
       title: "PLDT — Handwritten Notes",
       category: "Learning Journal",
       tag: "PLDT",
-      subtitle: "Learning Journal Page",
       image: "/documents/pldt-journal-notes.jpg",
       orientation: "portrait",
     },
@@ -460,7 +458,6 @@ export const portfolioData = {
       title: "Tour Evaluation Survey",
       category: "Survey & Permit",
       tag: "EVALUATION",
-      subtitle: "HCDC Google Forms · Recorded",
       image: "/documents/tour-evaluation-survey.png",
       orientation: "landscape",
     },
@@ -469,7 +466,6 @@ export const portfolioData = {
       title: "Final Examination Permit",
       category: "Survey & Permit",
       tag: "PERMIT",
-      subtitle: "HCDC · BSIT 3 · 1st Sem",
       image: "/documents/final-exam-permit.jpg",
       orientation: "portrait",
     },

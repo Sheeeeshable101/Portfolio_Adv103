@@ -416,10 +416,7 @@ export function TourVisitsSection() {
                             key={topic.number}
                             className="rounded-xl border border-slate-900/8 bg-[#f3f6fb] p-4 dark:border-cyan-400/12 dark:bg-[#070c16]"
                           >
-                            <div className="text-[11px] font-semibold text-cyan-700 dark:text-cyan-400">
-                              Topic {topic.number}
-                            </div>
-                            <h4 className="mt-1.5 font-[family-name:var(--font-space-grotesk)] text-base font-semibold text-[#0a101f] dark:text-[#edf4ff]">
+                            <h4 className="font-[family-name:var(--font-space-grotesk)] text-base font-semibold text-[#0a101f] dark:text-[#edf4ff]">
                               {topic.title}
                             </h4>
                             {topic.summary ? (
